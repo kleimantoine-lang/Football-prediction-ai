@@ -3,189 +3,462 @@ import sqlite3
 import math
 from pathlib import Path
 
+
 ROOT = Path(__file__).resolve().parents[2]
 DB = ROOT / "data" / "database" / "football.db"
 
+RECENT_MATCHES = 10
+MIN_RECENT_MATCHES = 5
+MIN_VENUE_MATCHES = 3
+MAX_GOALS = 15
 
-def get_team_name(cursor, name):
+
+def get_team(cursor, name):
+    """Recherche une équipe sans accepter les correspondances ambiguës."""
+
     row = cursor.execute(
-        "SELECT name FROM teams WHERE name LIKE ? COLLATE NOCASE LIMIT 1",
-        (f"%{name}%",)
+        """
+        SELECT id, name
+        FROM teams
+        WHERE name = ? COLLATE NOCASE
+        """,
+        (name,)
     ).fetchone()
 
-    if not row:
+    if row:
+        return row
+
+    rows = cursor.execute(
+        """
+        SELECT id, name
+        FROM teams
+        WHERE name LIKE ? COLLATE NOCASE
+        ORDER BY name
+        """,
+        (f"%{name}%",)
+    ).fetchall()
+
+    if not rows:
         raise ValueError(f"Équipe introuvable : {name}")
 
-    return row[0]
+    if len(rows) > 1:
+        choices = ", ".join(row[1] for row in rows)
+        raise ValueError(
+            f"Recherche ambiguë pour '{name}' : {choices}"
+        )
+
+    return rows[0]
 
 
-def get_recent_matches(cursor, team, limit=5, venue=None):
+def get_recent_matches(cursor, team_id, competition, limit=10, venue=None):
+    """Récupère les derniers matchs d'une équipe."""
+
     query = """
         SELECT
+            m.match_date,
             m.home_goals,
             m.away_goals,
-            h.name,
-            a.name
+            m.home_team_id,
+            m.away_team_id
         FROM matches m
-        JOIN teams h ON h.id = m.home_team_id
-        JOIN teams a ON a.id = m.away_team_id
-        WHERE (h.name = ? OR a.name = ?)
-        AND m.home_goals IS NOT NULL
-        AND m.away_goals IS NOT NULL
+        WHERE
+            (m.home_team_id = ? OR m.away_team_id = ?)
+            AND m.competition = ?
+            AND m.home_goals IS NOT NULL
+            AND m.away_goals IS NOT NULL
     """
 
-    params = [team, team]
+    params = [team_id, team_id, competition]
 
     if venue == "home":
-        query += " AND h.name = ?"
-        params.append(team)
-    elif venue == "away":
-        query += " AND a.name = ?"
-        params.append(team)
+        query += " AND m.home_team_id = ?"
+        params.append(team_id)
 
-    query += " ORDER BY m.match_date DESC, m.id DESC LIMIT ?"
+    elif venue == "away":
+        query += " AND m.away_team_id = ?"
+        params.append(team_id)
+
+    query += """
+        ORDER BY m.match_date DESC, m.id DESC
+        LIMIT ?
+    """
+
     params.append(limit)
 
     return cursor.execute(query, params).fetchall()
 
 
-def team_statistics(matches, team):
+def team_statistics(matches, team_id):
+    """Calcule les moyennes de buts d'une équipe."""
+
     if not matches:
         return None
 
-    scored = []
-    conceded = []
+    goals_scored = []
+    goals_conceded = []
 
-    for hg, ag, home, away in matches:
-        if home == team:
-            scored.append(hg)
-            conceded.append(ag)
+    for date, hg, ag, home_id, away_id in matches:
+
+        if home_id == team_id:
+            goals_scored.append(hg)
+            goals_conceded.append(ag)
+
         else:
-            scored.append(ag)
-            conceded.append(hg)
+            goals_scored.append(ag)
+            goals_conceded.append(hg)
+
+    total = len(matches)
 
     return {
-        "matches": len(matches),
-        "scored": sum(scored) / len(scored),
-        "conceded": sum(conceded) / len(conceded)
+        "matches": total,
+        "scored": sum(goals_scored) / total,
+        "conceded": sum(goals_conceded) / total
+    }
+
+
+def get_league_averages(cursor, competition):
+    """Calcule les moyennes de buts du championnat."""
+
+    result = cursor.execute(
+        """
+        SELECT
+            AVG(home_goals),
+            AVG(away_goals),
+            COUNT(*)
+        FROM matches
+        WHERE competition = ?
+          AND home_goals IS NOT NULL
+          AND away_goals IS NOT NULL
+        """,
+        (competition,)
+    ).fetchone()
+
+    avg_home, avg_away, total = result
+
+    if not avg_home or not avg_away or total == 0:
+        raise ValueError(
+            f"Moyennes indisponibles pour {competition}"
+        )
+
+    return {
+        "home": avg_home,
+        "away": avg_away,
+        "matches": total
     }
 
 
 def poisson_probability(lam, goals):
-    return math.exp(-lam) * (lam ** goals) / math.factorial(goals)
+    """Probabilité de marquer un nombre donné de buts."""
+
+    return (
+        math.exp(-lam)
+        * (lam ** goals)
+        / math.factorial(goals)
+    )
 
 
-def compare_teams(home_name, away_name):
+def calculate_probabilities(lambda_home, lambda_away):
+    """Calcule les probabilités de scores, Over/Under et BTTS."""
+
+    home_probs = [
+        poisson_probability(lambda_home, goals)
+        for goals in range(MAX_GOALS + 1)
+    ]
+
+    away_probs = [
+        poisson_probability(lambda_away, goals)
+        for goals in range(MAX_GOALS + 1)
+    ]
+
+    score_probs = []
+
+    for home_goals in range(MAX_GOALS + 1):
+        for away_goals in range(MAX_GOALS + 1):
+
+            probability = (
+                home_probs[home_goals]
+                * away_probs[away_goals]
+            )
+
+            score_probs.append(
+                (home_goals, away_goals, probability)
+            )
+
+    # Normalisation de la distribution tronquée
+    total_probability = sum(
+        probability
+        for _, _, probability in score_probs
+    )
+
+    score_probs = [
+        (home, away, probability / total_probability)
+        for home, away, probability in score_probs
+    ]
+
+    # Over / Under
+    over_under = {}
+
+    for line in (1.5, 2.5, 3.5, 4.5):
+
+        over_probability = sum(
+            probability
+            for home, away, probability in score_probs
+            if home + away > line
+        )
+
+        over_under[line] = {
+            "over": over_probability,
+            "under": 1 - over_probability
+        }
+
+    # BTTS
+    btts_yes = sum(
+        probability
+        for home, away, probability in score_probs
+        if home > 0 and away > 0
+    )
+
+    # Chaque équipe marque
+    home_scores = sum(
+        probability
+        for home, away, probability in score_probs
+        if home > 0
+    )
+
+    away_scores = sum(
+        probability
+        for home, away, probability in score_probs
+        if away > 0
+    )
+
+    # Top 5 des scores exacts
+    best_scores = sorted(
+        score_probs,
+        key=lambda item: item[2],
+        reverse=True
+    )[:5]
+
+    return {
+        "over_under": over_under,
+        "btts_yes": btts_yes,
+        "btts_no": 1 - btts_yes,
+        "home_scores": home_scores,
+        "away_scores": away_scores,
+        "best_scores": best_scores
+    }
+
+
+def compare_teams(home_name, away_name, competition):
+    """Compare deux équipes dans un championnat précis."""
+
+    if not competition or not competition.strip():
+        raise ValueError("Le championnat doit être renseigné.")
+
+    if home_name.strip().casefold() == away_name.strip().casefold():
+        raise ValueError("Les deux équipes doivent être différentes.")
+
     with sqlite3.connect(DB) as conn:
+
         cursor = conn.cursor()
 
-        home = get_team_name(cursor, home_name)
-        away = get_team_name(cursor, away_name)
+        # 1. Identification des équipes
+        home_id, home = get_team(cursor, home_name)
+        away_id, away = get_team(cursor, away_name)
 
+        if home_id == away_id:
+            raise ValueError(
+                "Les deux noms correspondent à la même équipe."
+            )
+
+        # 2. Vérification de la présence dans le championnat
+        league_averages = get_league_averages(
+            cursor, competition
+        )
+
+        # 3. Récupération des matchs
+        home_recent_matches = get_recent_matches(
+            cursor, home_id, competition, RECENT_MATCHES
+        )
+
+        away_recent_matches = get_recent_matches(
+            cursor, away_id, competition, RECENT_MATCHES
+        )
+
+        home_home_matches = get_recent_matches(
+            cursor, home_id, competition,
+            RECENT_MATCHES, venue="home"
+        )
+
+        away_away_matches = get_recent_matches(
+            cursor, away_id, competition,
+            RECENT_MATCHES, venue="away"
+        )
+
+        # 4. Statistiques
         home_recent = team_statistics(
-            get_recent_matches(cursor, home), home
+            home_recent_matches, home_id
         )
 
         away_recent = team_statistics(
-            get_recent_matches(cursor, away), away
+            away_recent_matches, away_id
         )
 
         home_home = team_statistics(
-            get_recent_matches(cursor, home, venue="home"), home
+            home_home_matches, home_id
         )
 
         away_away = team_statistics(
-            get_recent_matches(cursor, away, venue="away"), away
+            away_away_matches, away_id
         )
 
-        if not all([home_recent, away_recent, home_home, away_away]):
-            print("Pas assez de données pour comparer ces équipes.")
-            return
+        # 5. Contrôle de la quantité de données
+        if not home_recent or not away_recent:
+            raise ValueError(
+                "Historique insuffisant dans ce championnat."
+            )
 
-        # Estimation initiale des buts attendus
-        league_average = cursor.execute("""
-            SELECT AVG(home_goals), AVG(away_goals)
-            FROM matches
-            WHERE home_goals IS NOT NULL
-              AND away_goals IS NOT NULL
-        """).fetchone()
+        if home_recent["matches"] < MIN_RECENT_MATCHES:
+            raise ValueError(
+                f"Pas assez de matchs récents pour {home}."
+            )
 
-        avg_home, avg_away = league_average
+        if away_recent["matches"] < MIN_RECENT_MATCHES:
+            raise ValueError(
+                f"Pas assez de matchs récents pour {away}."
+            )
 
-        # Combinaison forme récente et contexte domicile/extérieur
+        if not home_home or home_home["matches"] < MIN_VENUE_MATCHES:
+            raise ValueError(
+                f"Pas assez de matchs à domicile pour {home}."
+            )
+
+        if not away_away or away_away["matches"] < MIN_VENUE_MATCHES:
+            raise ValueError(
+                f"Pas assez de matchs à l'extérieur pour {away}."
+            )
+
+        # 6. Calcul des forces offensives et défensives
+        # Pondération : 60 % situation domicile/extérieur,
+        # 40 % forme générale.
+
+        home_attack = (
+            0.6 * home_home["scored"]
+            + 0.4 * home_recent["scored"]
+        )
+
+        away_defence = (
+            0.6 * away_away["conceded"]
+            + 0.4 * away_recent["conceded"]
+        )
+
+        away_attack = (
+            0.6 * away_away["scored"]
+            + 0.4 * away_recent["scored"]
+        )
+
+        home_defence = (
+            0.6 * home_home["conceded"]
+            + 0.4 * home_recent["conceded"]
+        )
+
+        # 7. Buts attendus selon les moyennes du championnat
         lambda_home = (
-            (home_recent["scored"] + home_home["scored"]) / 2
-            * (away_recent["conceded"] + away_away["conceded"]) / 2
-            / avg_home
+            home_attack
+            * away_defence
+            / league_averages["home"]
         )
 
         lambda_away = (
-            (away_recent["scored"] + away_away["scored"]) / 2
-            * (home_recent["conceded"] + home_home["conceded"]) / 2
-            / avg_away
+            away_attack
+            * home_defence
+            / league_averages["away"]
         )
 
-        # Distribution de Poisson de 0 à 10 buts
-        home_probs = [
-            poisson_probability(lambda_home, g)
-            for g in range(11)
-        ]
-
-        away_probs = [
-            poisson_probability(lambda_away, g)
-            for g in range(11)
-        ]
-
-        score_probs = [
-            (h, a, home_probs[h] * away_probs[a])
-            for h in range(11)
-            for a in range(11)
-        ]
-
-        over = {
-            line: sum(
-                p for h, a, p in score_probs if h + a > line
-            )
-            for line in (0, 1, 2, 3)
-        }
-
-        btts_yes = sum(
-            p for h, a, p in score_probs if h > 0 and a > 0
+        # 8. Calcul des probabilités
+        probabilities = calculate_probabilities(
+            lambda_home,
+            lambda_away
         )
 
-        home_scores = sum(home_probs[1:])
-        away_scores = sum(away_probs[1:])
+    # 9. Affichage
+    print("\n========== FOOTBALL AI ==========")
 
-        best_score = max(score_probs, key=lambda x: x[2])
+    print(f"\nChampionnat : {competition}")
+    print(f"{home} VS {away}")
 
-        print("\n===== COMPARATEUR FOOTBALL AI =====")
-        print(f"\n{home} VS {away}")
+    print("\n--- DONNÉES UTILISÉES ---")
+    print(
+        f"{home} : {home_recent['matches']} matchs récents"
+    )
+    print(
+        f"{home} à domicile : {home_home['matches']} matchs"
+    )
+    print(
+        f"{away} : {away_recent['matches']} matchs récents"
+    )
+    print(
+        f"{away} à l'extérieur : {away_away['matches']} matchs"
+    )
 
-        print("\n--- BUTS ATTENDUS ---")
-        print(f"{home} : {lambda_home:.2f}")
-        print(f"{away} : {lambda_away:.2f}")
-        print(f"Total : {lambda_home + lambda_away:.2f}")
+    print("\n--- BUTS ATTENDUS ---")
+    print(f"{home} : {lambda_home:.2f}")
+    print(f"{away} : {lambda_away:.2f}")
+    print(f"Total : {lambda_home + lambda_away:.2f}")
 
-        print("\n--- OVER / UNDER ---")
-        for line in (1, 2, 3):
-            probability = over[line] * 100
-            print(f"Over {line + 1}.5 : {probability:.1f}%")
-            print(f"Under {line + 1}.5 : {100 - probability:.1f}%")
+    print("\n--- OVER / UNDER ---")
 
-        print("\n--- BTTS ---")
-        print(f"Oui : {btts_yes * 100:.1f}%")
-        print(f"Non : {(1 - btts_yes) * 100:.1f}%")
-
-        print("\n--- BUTS PAR ÉQUIPE ---")
-        print(f"{home} marque : {home_scores * 100:.1f}%")
-        print(f"{away} marque : {away_scores * 100:.1f}%")
-
-        print("\n--- SCORE EXACT LE PLUS PROBABLE ---")
+    for line, values in probabilities["over_under"].items():
         print(
-            f"{best_score[0]} - {best_score[1]} "
-            f"({best_score[2] * 100:.1f}%)"
+            f"Over {line} : {values['over'] * 100:.1f}%"
         )
+        print(
+            f"Under {line} : {values['under'] * 100:.1f}%"
+        )
+
+    print("\n--- BTTS ---")
+    print(
+        f"Oui : {probabilities['btts_yes'] * 100:.1f}%"
+    )
+    print(
+        f"Non : {probabilities['btts_no'] * 100:.1f}%"
+    )
+
+    print("\n--- CHAQUE ÉQUIPE MARQUE ---")
+    print(
+        f"{home} : {probabilities['home_scores'] * 100:.1f}%"
+    )
+    print(
+        f"{away} : {probabilities['away_scores'] * 100:.1f}%"
+    )
+
+    print("\n--- TOP 5 SCORES EXACTS ---")
+
+    for home_goals, away_goals, probability in probabilities["best_scores"]:
+        print(
+            f"{home_goals} - {away_goals} : "
+            f"{probability * 100:.2f}%"
+        )
+
+    print("\n=================================")
+
+    return {
+        "home_team": home,
+        "away_team": away,
+        "competition": competition,
+        "lambda_home": lambda_home,
+        "lambda_away": lambda_away,
+        "probabilities": probabilities
+    }
 
 
 if __name__ == "__main__":
-    compare_teams("Arsenal", "Manchester City")
+
+    try:
+        compare_teams(
+            "Arsenal",
+            "Manchester City",
+            competition="Premier League"
+        )
+
+    except ValueError as error:
+        print(f"\nErreur : {error}")
