@@ -34,11 +34,20 @@ def save_prediction(
 ):
     """Store an immutable prediction snapshot before the match is played."""
     ensure_prediction_history_schema(connection)
-    odds = {
-        market: float(value)
-        for market, value in bookmaker_odds.items()
-        if value is not None and float(value) > 1.0
-    }
+    # New format: bookmaker -> market -> decimal odds. Keep legacy flat
+    # dictionaries readable so older prediction snapshots remain compatible.
+    odds = {}
+    for bookmaker, markets in bookmaker_odds.items():
+        if isinstance(markets, dict):
+            clean_markets = {
+                market: float(value)
+                for market, value in markets.items()
+                if value is not None and float(value) > 1.0
+            }
+            if clean_markets:
+                odds[str(bookmaker)] = clean_markets
+        elif markets is not None and float(markets) > 1.0:
+            odds[str(bookmaker)] = float(markets)
     with connection.cursor() as cursor:
         cursor.execute(
             """
@@ -97,10 +106,21 @@ def settle_finished_predictions(connection):
         }
         odds = json.loads(odds_json or "{}")
         profits = {}
-        for market, won in outcomes.items():
-            price = odds.get(market)
-            if price is not None and float(price) > 1.0:
-                profits[market] = round(float(price) - 1.0, 6) if won else -1.0
+        for bookmaker, markets in odds.items():
+            if isinstance(markets, dict):
+                bookmaker_profits = {}
+                for market, price in markets.items():
+                    if market in outcomes and float(price) > 1.0:
+                        won = outcomes[market]
+                        bookmaker_profits[market] = (
+                            round(float(price) - 1.0, 6) if won else -1.0
+                        )
+                if bookmaker_profits:
+                    profits[bookmaker] = bookmaker_profits
+            elif bookmaker in outcomes and float(markets) > 1.0:
+                # Legacy format: market -> odds.
+                won = outcomes[bookmaker]
+                profits[bookmaker] = round(float(markets) - 1.0, 6) if won else -1.0
 
         with connection.cursor() as cursor:
             cursor.execute(
