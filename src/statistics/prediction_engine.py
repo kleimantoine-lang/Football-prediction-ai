@@ -92,6 +92,11 @@ def calculate_weighted_statistics(matches, team_id):
 
         _, home_goals, away_goals, home_id, away_id = match
 
+        # PostgreSQL renvoie les colonnes numériques sous forme Decimal.
+        # Le moteur utilise des float pour ses pondérations.
+        home_goals = float(home_goals)
+        away_goals = float(away_goals)
+
         weight = RECENCY_DECAY ** index
 
         if home_id == team_id:
@@ -147,6 +152,10 @@ def get_league_averages(cursor, competition, as_of_date=None):
 
     if avg_home is None or avg_away is None:
         raise ValueError("Moyennes du championnat indisponibles.")
+
+    # AVG() PostgreSQL renvoie Decimal : conversion pour les calculs float.
+    avg_home = float(avg_home)
+    avg_away = float(avg_away)
 
     if avg_home <= 0 or avg_away <= 0:
         raise ValueError("Moyennes de buts invalides.")
