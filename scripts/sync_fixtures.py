@@ -10,9 +10,12 @@ import urllib.error
 import urllib.request
 from datetime import date
 from pathlib import Path
+import sys
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 DB_PATH = ROOT_DIR / "data" / "database" / "football.db"
+sys.path.insert(0, str(ROOT_DIR))
+from src.statistics.prediction_history import settle_finished_predictions
 BASE_URL = "https://raw.githubusercontent.com/openfootball/football.json/master"
 
 LEAGUES = {
@@ -153,6 +156,9 @@ def main():
                     totals[outcome] += 1
                 connection.commit()
                 print(f"{competition} {season}: {season_counts}")
+
+        settled_predictions = settle_finished_predictions(connection)
+        print(f"Predictions automatically settled: {settled_predictions}")
 
     if successful_sources == 0:
         raise RuntimeError("No OpenFootball season file could be downloaded.")
