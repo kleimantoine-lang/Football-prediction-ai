@@ -55,7 +55,21 @@ def _expand_market_rows(predictions):
                 "probability": probability,
                 "outcome": outcome,
                 "brier": (probability - outcome) ** 2,
-                "profit": float(profits[market]) if market in profits else None,
+                "profit": (
+                    float(profits[market])
+                    if market in profits and not isinstance(profits[market], dict)
+                    else None
+                ),
+                "profit_winamax": (
+                    float(profits["Winamax"][market])
+                    if isinstance(profits.get("Winamax"), dict)
+                    and market in profits["Winamax"] else None
+                ),
+                "profit_betclic": (
+                    float(profits["Betclic"][market])
+                    if isinstance(profits.get("Betclic"), dict)
+                    and market in profits["Betclic"] else None
+                ),
             })
     return pd.DataFrame(rows)
 
@@ -128,6 +142,37 @@ def render_prediction_performance(db_path):
             "ROI": f"{roi:.1%}" if roi is not None else "—",
         })
     st.dataframe(pd.DataFrame(market_rows), use_container_width=True, hide_index=True)
+
+    st.markdown("---")
+    st.subheader("💶 Rentabilité par bookmaker")
+    bookmaker_rows = []
+    for bookmaker, profit_column in (
+        ("Winamax", "profit_winamax"),
+        ("Betclic", "profit_betclic"),
+    ):
+        priced_book = data.dropna(subset=[profit_column])
+        bookmaker_rows.append({
+            "Bookmaker": bookmaker,
+            "Paris réglés": len(priced_book),
+            "Profit net (unités)": (
+                f"{priced_book[profit_column].sum():+.2f}"
+                if not priced_book.empty else "—"
+            ),
+            "ROI (mise fixe 1 unité)": (
+                f"{priced_book[profit_column].mean():.1%}"
+                if not priced_book.empty else "—"
+            ),
+        })
+    st.dataframe(
+        pd.DataFrame(bookmaker_rows),
+        use_container_width=True,
+        hide_index=True,
+    )
+    st.caption(
+        "Les résultats historiques enregistrés avant ce changement restent "
+        "compatibles. Les nouvelles performances sont ventilées séparément "
+        "pour Winamax et Betclic."
+    )
 
     st.markdown("---")
     st.subheader("🧪 Calibration : probabilités annoncées vs résultats")
