@@ -1,5 +1,5 @@
 
-import sqlite3
+from src.database.postgres import postgres_connection
 
 
 # ==========================================
@@ -41,8 +41,8 @@ def get_recent_matches(
             m.away_team_id
         FROM matches m
         WHERE
-            (m.home_team_id = ? OR m.away_team_id = ?)
-            AND m.competition = ?
+            (m.home_team_id = %s OR m.away_team_id = %s)
+            AND m.competition = %s
             AND m.home_goals IS NOT NULL
             AND m.away_goals IS NOT NULL
     """
@@ -50,20 +50,20 @@ def get_recent_matches(
     params = [team_id, team_id, competition]
 
     if as_of_date is not None:
-        query += " AND m.match_date < ?"
+        query += " AND m.match_date < %s"
         params.append(as_of_date)
 
     if venue == "home":
-        query += " AND m.home_team_id = ?"
+        query += " AND m.home_team_id = %s"
         params.append(team_id)
 
     elif venue == "away":
-        query += " AND m.away_team_id = ?"
+        query += " AND m.away_team_id = %s"
         params.append(team_id)
 
     query += """
         ORDER BY m.match_date DESC, m.id DESC
-        LIMIT ?
+        LIMIT %s
     """
 
     params.append(RECENT_MATCHES)
@@ -125,7 +125,7 @@ def get_league_averages(cursor, competition, as_of_date=None):
             AVG(away_goals),
             COUNT(*)
         FROM matches
-        WHERE competition = ?
+        WHERE competition = %s
           AND home_goals IS NOT NULL
           AND away_goals IS NOT NULL
     """
@@ -133,7 +133,7 @@ def get_league_averages(cursor, competition, as_of_date=None):
     params = [competition]
 
     if as_of_date is not None:
-        query += " AND match_date < ?"
+        query += " AND match_date < %s"
         params.append(as_of_date)
 
     result = cursor.execute(query, params).fetchone()
@@ -342,35 +342,22 @@ def predict_expected_goals(
 
 
 def test_engine():
-
-    from pathlib import Path
-
-    root = Path(__file__).resolve().parents[2]
-    database = root / "data" / "database" / "football.db"
-
-    with sqlite3.connect(database) as connection:
-
+    """Run a small read-only smoke test against the configured PostgreSQL database."""
+    with postgres_connection() as connection:
         cursor = connection.cursor()
-
-        # Recherche souple des noms d'équipes
         home = cursor.execute(
             """
-            SELECT id, name
-            FROM teams
-            WHERE name LIKE ?
-            ORDER BY name
+            SELECT id, name FROM teams
+            WHERE name ILIKE %s ORDER BY name
             """,
-            ("%Arsenal%",)
+            ("%Arsenal%",),
         ).fetchall()
-
         away = cursor.execute(
             """
-            SELECT id, name
-            FROM teams
-            WHERE name LIKE ?
-            ORDER BY name
+            SELECT id, name FROM teams
+            WHERE name ILIKE %s ORDER BY name
             """,
-            ("%Manchester City%",)
+            ("%Manchester City%",),
         ).fetchall()
 
         if len(home) != 1 or len(away) != 1:
@@ -381,45 +368,12 @@ def test_engine():
 
         home_id, home_name = home[0]
         away_id, away_name = away[0]
-
         result = predict_expected_goals(
-            cursor,
-            home_id,
-            away_id,
-            "Premier League"
+            cursor, home_id, away_id, "Premier League"
         )
-
-        print("\n========== NOUVEAU MOTEUR ==========")
-        print(f"{home_name} VS {away_name}")
-
-        print("\n--- FORCES OFFENSIVES ---")
-        print(
-            f"{home_name} : "
-            f"{result['home_strengths']['attack_strength']:.2f}"
-        )
-        print(
-            f"{away_name} : "
-            f"{result['away_strengths']['attack_strength']:.2f}"
-        )
-
-        print("\n--- FAIBLESSES DEFENSIVES ---")
-        print(
-            f"{home_name} : "
-            f"{result['home_strengths']['defence_weakness']:.2f}"
-        )
-        print(
-            f"{away_name} : "
-            f"{result['away_strengths']['defence_weakness']:.2f}"
-        )
-
-        print("\n--- BUTS ATTENDUS ---")
-        print(f"{home_name} : {result['lambda_home']:.2f}")
-        print(f"{away_name} : {result['lambda_away']:.2f}")
-        print(
-            f"Total : {result['total_expected_goals']:.2f}"
-        )
-
-        print("\n====================================")
+        print(f"\\n{home_name} VS {away_name}")
+        print(f"Buts attendus : {result['lambda_home']:.2f} - {result['lambda_away']:.2f}")
+        print(f"Total : {result['total_expected_goals']:.2f}")
 
 
 if __name__ == "__main__":
