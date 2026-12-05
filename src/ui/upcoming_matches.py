@@ -1,6 +1,5 @@
 """Streamlit page for upcoming fixtures and match predictions."""
 import sqlite3
-from datetime import date
 
 import pandas as pd
 import streamlit as st
@@ -29,6 +28,51 @@ def load_upcoming_matches(db_path, competition=None, limit=250):
 
     with sqlite3.connect(db_path) as connection:
         return pd.read_sql_query(query, connection, params=params)
+
+
+def _render_team_statistics(result, home_team, away_team):
+    """Affiche les moyennes pondérées et les tailles d'échantillon."""
+    stats = result["team_statistics"]
+    rows = []
+
+    for team_label, key in ((home_team, "home"), (away_team, "away")):
+        team = stats[key]
+        rows.append({
+            "Équipe": team_label,
+            "Matchs récents utilisés": team["recent_matches"],
+            "Buts marqués / match (récents)": f"{team['recent_scored']:.2f}",
+            "Buts encaissés / match (récents)": f"{team['recent_conceded']:.2f}",
+            "Matchs au même emplacement": team["venue_matches"],
+            "Buts marqués / match (domicile/extérieur)": f"{team['venue_scored']:.2f}",
+            "Buts encaissés / match (domicile/extérieur)": f"{team['venue_conceded']:.2f}",
+        })
+
+    st.subheader("📊 Statistiques historiques des équipes")
+    st.caption(
+        "Moyennes pondérées : les matchs les plus récents comptent davantage. "
+        "La colonne domicile/extérieur ne retient que les matchs joués dans le même contexte que la rencontre à analyser."
+    )
+    st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+
+
+def _render_data_coverage(result):
+    """Affiche la couverture historique sans la présenter comme une probabilité."""
+    coverage = result["data_coverage"]
+    st.subheader("🧭 Couverture des données historiques")
+
+    if coverage["level"] == "Élevée":
+        st.success(f"Couverture {coverage['level'].lower()}")
+    elif coverage["level"] == "Moyenne":
+        st.info(f"Couverture {coverage['level'].lower()}")
+    else:
+        st.warning(f"Couverture {coverage['level'].lower()}")
+
+    st.write(coverage["explanation"])
+    st.caption(
+        f"Échantillon du championnat : {coverage['league_matches']} matchs terminés "
+        f"avant le {result['as_of_date']}. Cet indicateur mesure le volume de données, "
+        "pas les chances de réussite du pronostic."
+    )
 
 
 def render_upcoming_matches(db_path, registry):
@@ -96,14 +140,22 @@ def render_upcoming_matches(db_path, registry):
                         registry=registry,
                     )
 
-            st.subheader(
-                f"{selected.home_team} — {selected.away_team}"
+            st.subheader(f"{selected.home_team} — {selected.away_team}")
+            st.caption(
+                f"{result['competition']} · Historique arrêté au {result['as_of_date']} "
+                "(seuls les matchs antérieurs sont utilisés)"
             )
+
             c1, c2, c3 = st.columns(3)
             c1.metric("Buts attendus domicile", f"{result['lambda_home']:.2f}")
             c2.metric("Buts attendus extérieur", f"{result['lambda_away']:.2f}")
             c3.metric("Total attendu", f"{result['total_expected_goals']:.2f}")
 
+            _render_team_statistics(result, selected.home_team, selected.away_team)
+            _render_data_coverage(result)
+
+            st.markdown("---")
+            st.subheader("🎯 Probabilités des marchés")
             labels = {
                 "over_1.5": "Over 1,5 buts",
                 "over_2.5": "Over 2,5 buts",
@@ -120,10 +172,11 @@ def render_upcoming_matches(db_path, registry):
                     "Probabilité calibrée": f"{calibrated:.1%}",
                 })
             st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+
             st.info(
                 "Une probabilité est une estimation, pas une garantie. "
-                "Si l'historique est insuffisant, le moteur refusera de produire "
-                "une prédiction plutôt que d'inventer une confiance."
+                "La couverture historique indique la quantité de données disponible, "
+                "pas la fiabilité statistique du modèle."
             )
         except Exception as error:
             st.warning(f"Analyse indisponible pour ce match : {error}")
