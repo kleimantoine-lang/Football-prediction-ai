@@ -1,46 +1,25 @@
-"""Persist match predictions and settle them when final scores arrive."""
+"""Persist prediction snapshots and settle them against Supabase match results."""
 import json
 from datetime import datetime, timezone
-
 
 MARKETS = ("over_1.5", "over_2.5", "over_3.5", "btts")
 
 
 def ensure_prediction_history_schema(connection):
-    """Create the prediction history table if it does not exist yet."""
-    connection.execute(
-        """
-        CREATE TABLE IF NOT EXISTS prediction_history (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            match_id INTEGER NOT NULL,
-            created_at TEXT NOT NULL,
-            competition TEXT NOT NULL,
-            home_team TEXT NOT NULL,
-            away_team TEXT NOT NULL,
-            as_of_date TEXT,
-            lambda_home REAL NOT NULL,
-            lambda_away REAL NOT NULL,
-            raw_probabilities_json TEXT NOT NULL,
-            calibrated_probabilities_json TEXT NOT NULL,
-            bookmaker_odds_json TEXT NOT NULL,
-            actual_home_goals INTEGER,
-            actual_away_goals INTEGER,
-            outcomes_json TEXT,
-            profit_units_json TEXT,
-            settled_at TEXT,
-            FOREIGN KEY(match_id) REFERENCES matches(id)
+    """Check that the migrated prediction table is present; schema is managed in Supabase."""
+    with connection.cursor() as cursor:
+        cursor.execute(
+            """
+            SELECT 1
+            FROM information_schema.tables
+            WHERE table_schema = 'public'
+              AND table_name = 'prediction_history'
+            """
         )
-        """
-    )
-    connection.execute(
-        "CREATE INDEX IF NOT EXISTS idx_prediction_history_match "
-        "ON prediction_history(match_id)"
-    )
-    connection.execute(
-        "CREATE INDEX IF NOT EXISTS idx_prediction_history_created "
-        "ON prediction_history(created_at)"
-    )
-    connection.commit()
+        if cursor.fetchone() is None:
+            raise RuntimeError(
+                "La table public.prediction_history est absente de Supabase."
+            )
 
 
 def save_prediction(
@@ -60,52 +39,54 @@ def save_prediction(
         for market, value in bookmaker_odds.items()
         if value is not None and float(value) > 1.0
     }
-    cursor = connection.execute(
-        """
-        INSERT INTO prediction_history (
-            match_id, created_at, competition, home_team, away_team,
-            as_of_date, lambda_home, lambda_away,
-            raw_probabilities_json, calibrated_probabilities_json,
-            bookmaker_odds_json
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        """,
-        (
-            int(match_id),
-            datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            competition,
-            home_team,
-            away_team,
-            as_of_date,
-            float(result["lambda_home"]),
-            float(result["lambda_away"]),
-            json.dumps(result["raw_probabilities"], sort_keys=True),
-            json.dumps(result["calibrated_probabilities"], sort_keys=True),
-            json.dumps(odds, sort_keys=True),
-        ),
-    )
+    with connection.cursor() as cursor:
+        cursor.execute(
+            """
+            INSERT INTO public.prediction_history (
+                match_id, created_at, competition, home_team, away_team,
+                as_of_date, lambda_home, lambda_away,
+                raw_probabilities_json, calibrated_probabilities_json,
+                bookmaker_odds_json
+            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            RETURNING id
+            """,
+            (
+                int(match_id),
+                datetime.now(timezone.utc),
+                competition,
+                home_team,
+                away_team,
+                as_of_date,
+                float(result["lambda_home"]),
+                float(result["lambda_away"]),
+                json.dumps(result["raw_probabilities"], sort_keys=True),
+                json.dumps(result["calibrated_probabilities"], sort_keys=True),
+                json.dumps(odds, sort_keys=True),
+            ),
+        )
+        prediction_id = cursor.fetchone()[0]
     connection.commit()
-    return cursor.lastrowid
+    return prediction_id
 
 
 def settle_finished_predictions(connection):
-    """
-    Settle all stored forecasts whose match now has a final score.
-    Profit is expressed in units for a flat one-unit stake per recorded price.
-    """
+    """Settle stored forecasts whose match now has a final score."""
     ensure_prediction_history_schema(connection)
-    rows = connection.execute(
-        """
-        SELECT p.id, p.bookmaker_odds_json, m.home_goals, m.away_goals
-        FROM prediction_history AS p
-        JOIN matches AS m ON m.id = p.match_id
-        WHERE p.settled_at IS NULL
-          AND m.home_goals IS NOT NULL
-          AND m.away_goals IS NOT NULL
-        """
-    ).fetchall()
+    with connection.cursor() as cursor:
+        cursor.execute(
+            """
+            SELECT p.id, p.bookmaker_odds_json, m.home_goals, m.away_goals
+            FROM public.prediction_history AS p
+            JOIN public.matches AS m ON m.id = p.match_id
+            WHERE p.settled_at IS NULL
+              AND m.home_goals IS NOT NULL
+              AND m.away_goals IS NOT NULL
+            """
+        )
+        rows = cursor.fetchall()
 
     settled = 0
-    settled_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    settled_at = datetime.now(timezone.utc)
     for prediction_id, odds_json, home_goals, away_goals in rows:
         total_goals = int(home_goals) + int(away_goals)
         outcomes = {
@@ -121,26 +102,26 @@ def settle_finished_predictions(connection):
             if price is not None and float(price) > 1.0:
                 profits[market] = round(float(price) - 1.0, 6) if won else -1.0
 
-        connection.execute(
-            """
-            UPDATE prediction_history
-            SET actual_home_goals = ?,
-                actual_away_goals = ?,
-                outcomes_json = ?,
-                profit_units_json = ?,
-                settled_at = ?
-            WHERE id = ? AND settled_at IS NULL
-            """,
-            (
-                int(home_goals),
-                int(away_goals),
-                json.dumps(outcomes, sort_keys=True),
-                json.dumps(profits, sort_keys=True),
-                settled_at,
-                prediction_id,
-            ),
-        )
-        settled += 1
-
+        with connection.cursor() as cursor:
+            cursor.execute(
+                """
+                UPDATE public.prediction_history
+                SET actual_home_goals = %s,
+                    actual_away_goals = %s,
+                    outcomes_json = %s,
+                    profit_units_json = %s,
+                    settled_at = %s
+                WHERE id = %s AND settled_at IS NULL
+                """,
+                (
+                    int(home_goals),
+                    int(away_goals),
+                    json.dumps(outcomes, sort_keys=True),
+                    json.dumps(profits, sort_keys=True),
+                    settled_at,
+                    prediction_id,
+                ),
+            )
+            settled += cursor.rowcount
     connection.commit()
     return settled
