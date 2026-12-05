@@ -18,6 +18,59 @@ MAX_GOALS = 15
 MARKETS = ["over_1.5", "over_2.5", "over_3.5", "btts"]
 
 
+def calculate_value_bet(probability, bookmaker_odds):
+    """
+    Compare une probabilité calibrée à une cote décimale bookmaker.
+
+    EV = (probabilité * cote) - 1. Une EV positive est une valeur
+    théorique avant prise en compte de l'incertitude du modèle et
+    d'éventuelles variations de cote.
+    """
+    probability = float(probability)
+    bookmaker_odds = float(bookmaker_odds)
+
+    if not math.isfinite(probability) or not 0 < probability < 1:
+        raise ValueError("La probabilité doit être comprise entre 0 et 1.")
+    if not math.isfinite(bookmaker_odds) or bookmaker_odds <= 1:
+        raise ValueError("La cote décimale doit être supérieure à 1.")
+
+    implied_probability = 1.0 / bookmaker_odds
+    fair_odds = 1.0 / probability
+    probability_edge = probability - implied_probability
+    expected_value = probability * bookmaker_odds - 1.0
+
+    if expected_value <= 0:
+        value_label = "Négative"
+    elif expected_value < 0.03:
+        value_label = "Marginale"
+    elif expected_value < 0.07:
+        value_label = "Intéressante"
+    else:
+        value_label = "Élevée"
+
+    return {
+        "bookmaker_odds": bookmaker_odds,
+        "model_probability": probability,
+        "implied_probability": implied_probability,
+        "fair_odds": fair_odds,
+        "probability_edge": probability_edge,
+        "expected_value": expected_value,
+        "value_label": value_label,
+    }
+
+
+def calculate_value_bets(probabilities, bookmaker_odds):
+    """Calcule les indicateurs uniquement pour les cotes effectivement saisies."""
+    results = {}
+    for market, odds in bookmaker_odds.items():
+        if odds is None or float(odds) <= 1:
+            continue
+        if market not in probabilities:
+            continue
+        results[market] = calculate_value_bet(probabilities[market], odds)
+    return results
+
+
 def load_calibrators():
     """Charge les calibrateurs Platt enregistrés."""
     registry = CalibrationRegistry()
