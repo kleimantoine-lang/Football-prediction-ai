@@ -26,6 +26,7 @@ from src.statistics.calibrated_prediction import (
 )
 from src.statistics.calibration import CalibrationRegistry
 from src.ui.upcoming_matches import render_upcoming_matches
+from src.ui.performance_dashboard import render_prediction_performance
 
 
 st.set_page_config(
@@ -721,73 +722,9 @@ elif page == "Analyse de match":
 
 elif page == "Performances du modèle":
 
-    st.header("📈 Performances du modèle")
-
-    st.write(
-        "Cette section présentera les résultats "
-        "des validations historiques."
-    )
-
-    st.markdown("---")
-
-    st.subheader("Configuration actuelle")
-
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-        st.metric("Historique utilisé", "20 matchs")
-
-    with col2:
-        st.metric("Poids domicile / extérieur", "60 %")
-
-    with col3:
-        st.metric("Poids forme générale", "40 %")
-
-    st.markdown("---")
-
-    st.subheader("Calibrateurs disponibles")
-
-    if registry is not None:
-
-        st.success(
-            f"{calibrator_count} calibrateurs chargés."
-        )
-
-        calibration_data = []
-
-        for competition, market in sorted(registry.calibrators):
-
-            calibrator = registry.calibrators[
-                (competition, market)
-            ]
-
-            calibration_data.append({
-                "Compétition": competition,
-                "Marché": market,
-                "Données d'entraînement": calibrator.training_samples
-            })
-
-        st.dataframe(
-            pd.DataFrame(calibration_data),
-            use_container_width=True,
-            hide_index=True
-        )
-
-    else:
-
-        st.warning("Aucun calibrateur disponible.")
-
-    st.markdown("---")
-
-    st.info(
-        "Les résultats détaillés du backtesting et les comparaisons "
-        "avec la baseline seront ajoutés dans cette section. "
-        "Une validation historique ne garantit pas les performances futures."
-    )
+    render_prediction_performance(DB_PATH)
 
 
-# ==================================================
-# 9. PIED DE PAGE
 # ==================================================
 
 st.markdown("---")
