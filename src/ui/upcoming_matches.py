@@ -251,10 +251,10 @@ def render_upcoming_matches(db_path, registry):
     selected_label = st.selectbox("Rencontre", list(options))
     selected = options[selected_label]
 
-    st.markdown("#### 💶 Cotes bookmaker (facultatif)")
+    st.markdown("#### 💶 Cotes bookmakers (facultatif)")
     st.caption(
-        "Saisis les cotes décimales proposées par ton bookmaker. "
-        "Laisse 0,00 pour ignorer un marché. Les cotes ne sont pas récupérées automatiquement."
+        "Saisis les cotes décimales disponibles chez Winamax et Betclic. "
+        "Laisse 0,00 lorsqu'une cote n'est pas disponible. Aucune cote n'est récupérée automatiquement."
     )
     market_labels = {
         "over_1.5": "Over 1,5 buts",
@@ -262,19 +262,22 @@ def render_upcoming_matches(db_path, registry):
         "over_3.5": "Over 3,5 buts",
         "btts": "BTTS — Oui",
     }
-    odds_columns = st.columns(2)
     bookmaker_odds = {}
-    for index, (market, label) in enumerate(market_labels.items()):
-        with odds_columns[index % 2]:
-            bookmaker_odds[market] = st.number_input(
-                f"Cote {label}",
-                min_value=0.0,
-                max_value=1000.0,
-                value=0.0,
-                step=0.05,
-                format="%.2f",
-                key=f"bookmaker_odds_{selected.id}_{market}",
-            )
+    bookmaker_columns = st.columns(2)
+    for bookmaker, column in zip(("Winamax", "Betclic"), bookmaker_columns):
+        with column:
+            st.markdown(f"**{bookmaker}**")
+            bookmaker_odds[bookmaker] = {}
+            for market, label in market_labels.items():
+                bookmaker_odds[bookmaker][market] = st.number_input(
+                    f"{label}",
+                    min_value=0.0,
+                    max_value=1000.0,
+                    value=0.0,
+                    step=0.05,
+                    format="%.2f",
+                    key=f"odds_{bookmaker.lower()}_{selected.id}_{market}",
+                )
 
     if st.button("Calculer les probabilités", type="primary", use_container_width=True):
         if registry is None:
@@ -337,40 +340,47 @@ def render_upcoming_matches(db_path, registry):
                 })
             st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
 
-            value_results = calculate_value_bets(
-                result["calibrated_probabilities"],
-                bookmaker_odds,
-            )
             st.markdown("---")
-            st.subheader("💎 Analyse de valeur des cotes")
-
-            if value_results:
-                value_rows = []
+            st.subheader("💎 Comparaison Winamax / Betclic")
+            value_rows = []
+            for bookmaker, odds_by_market in bookmaker_odds.items():
+                value_results = calculate_value_bets(
+                    result["calibrated_probabilities"],
+                    odds_by_market,
+                )
                 for market, value in value_results.items():
                     value_rows.append({
+                        "Bookmaker": bookmaker,
                         "Marché": labels[market],
-                        "Cote bookmaker": f"{value['bookmaker_odds']:.2f}",
-                        "Cote théorique": f"{value['fair_odds']:.2f}",
+                        "Cote proposée": f"{value['bookmaker_odds']:.2f}",
+                        "Cote juste modèle": f"{value['fair_odds']:.2f}",
                         "Probabilité implicite": f"{value['implied_probability']:.1%}",
                         "Écart modèle / cote": f"{value['probability_edge'] * 100:+.1f} pts",
-                        "Value attendue (EV)": f"{value['expected_value'] * 100:+.1f}%",
+                        "EV théorique": f"{value['expected_value'] * 100:+.1f}%",
                         "Indicateur": value["value_label"],
                     })
+            if value_rows:
+                value_frame = pd.DataFrame(value_rows)
+                st.dataframe(value_frame, use_container_width=True, hide_index=True)
+                best_rows = (
+                    value_frame.assign(_odds=value_frame["Cote proposée"].astype(float))
+                    .sort_values("_odds", ascending=False)
+                    .drop_duplicates("Marché")
+                )
+                st.markdown("**Meilleure cote saisie par marché**")
                 st.dataframe(
-                    pd.DataFrame(value_rows),
+                    best_rows[["Marché", "Bookmaker", "Cote proposée", "EV théorique"]],
                     use_container_width=True,
                     hide_index=True,
                 )
                 st.caption(
-                    "Lecture indicative : EV négative = cote insuffisante ; "
-                    "marginale = EV de 0 à 3 % ; intéressante = 3 à 7 % ; "
-                    "élevée = au moins 7 %. Ces seuils sont des repères internes, "
-                    "pas des niveaux de confiance validés."
+                    "EV = probabilité calibrée × cote − 1, avant prise en compte "
+                    "de la marge globale du bookmaker et de l'incertitude du modèle. "
+                    "Les seuils sont des repères internes, pas une garantie."
                 )
             else:
                 st.info(
-                    "Renseigne au moins une cote décimale supérieure à 1,00 "
-                    "pour afficher l'analyse de valeur."
+                    "Saisis au moins une cote supérieure à 1,00 chez Winamax ou Betclic."
                 )
 
             st.warning(
