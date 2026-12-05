@@ -203,11 +203,10 @@ def _render_prediction_history(db_path):
 
 
 def render_upcoming_matches(db_path, registry):
-    st.header("📅 Matchs à venir")
-    st.write(
-        "Calendrier issu de la synchronisation OpenFootball. "
-        "Les statistiques et probabilités sont calculées à partir des résultats "
-        "historiques disponibles dans notre base."
+    st.markdown("## 📅 Les matchs à venir")
+    st.caption(
+        "Choisis une rencontre pour découvrir les scénarios de buts estimés par le modèle. "
+        "Les explications sont simples au départ ; les détails restent disponibles au clic."
     )
 
     competitions = [
@@ -237,12 +236,22 @@ def render_upcoming_matches(db_path, registry):
         _render_prediction_history(db_path)
         return
 
-    display = matches[["match_date", "competition", "home_team", "away_team"]].copy()
-    display.columns = ["Date", "Championnat", "Domicile", "Extérieur"]
-    st.dataframe(display, use_container_width=True, hide_index=True)
+    st.markdown("### 🗓️ Calendrier")
+    st.dataframe(
+        matches[["match_date", "competition", "home_team", "away_team"]].rename(
+            columns={
+                "match_date": "Date",
+                "competition": "Championnat",
+                "home_team": "Domicile",
+                "away_team": "Extérieur",
+            }
+        ),
+        use_container_width=True,
+        hide_index=True,
+    )
 
     st.markdown("---")
-    st.subheader("🎯 Analyser une rencontre")
+    st.subheader("🎯 Choisir un match à analyser")
 
     options = {
         f"{row.match_date} · {row.competition} · {row.home_team} - {row.away_team}": row
@@ -251,10 +260,10 @@ def render_upcoming_matches(db_path, registry):
     selected_label = st.selectbox("Rencontre", list(options))
     selected = options[selected_label]
 
-    st.markdown("#### 💶 Cotes bookmaker (facultatif)")
+    st.markdown("#### 💶 Cotes du bookmaker (facultatif)")
     st.caption(
-        "Saisis les cotes décimales proposées par ton bookmaker. "
-        "Laisse 0,00 pour ignorer un marché. Les cotes ne sont pas récupérées automatiquement."
+        "Recopie les cotes affichées chez ton bookmaker. Le site ne les récupère pas automatiquement. "
+        "Laisse 0 si tu ne les as pas : les probabilités seront tout de même calculées."
     )
     market_labels = {
         "over_1.5": "Over 1,5 buts",
@@ -303,86 +312,74 @@ def render_upcoming_matches(db_path, registry):
                         bookmaker_odds=bookmaker_odds,
                     )
 
-            st.success(f"Pronostic enregistré dans l'historique (ID {prediction_id}).")
-            st.subheader(f"{selected.home_team} — {selected.away_team}")
+            st.success("Analyse enregistrée dans ton historique.")
+            st.markdown(f"## {selected.home_team}  **VS**  {selected.away_team}")
             st.caption(
-                f"{result['competition']} · Historique arrêté au {result['as_of_date']} "
-                "(seuls les matchs antérieurs sont utilisés)"
+                f"{result['competition']} · Historique arrêté au {result['as_of_date']}"
             )
 
+            st.markdown("### ⚽ Les buts attendus")
             c1, c2, c3 = st.columns(3)
-            c1.metric("Buts attendus domicile", f"{result['lambda_home']:.2f}")
-            c2.metric("Buts attendus extérieur", f"{result['lambda_away']:.2f}")
-            c3.metric("Total attendu", f"{result['total_expected_goals']:.2f}")
+            c1.metric(selected.home_team, f"{result['lambda_home']:.2f}")
+            c2.metric(selected.away_team, f"{result['lambda_away']:.2f}")
+            c3.metric("Total estimé", f"{result['total_expected_goals']:.2f}")
+            with st.expander("Que signifient les buts attendus ?"):
+                st.write(
+                    "C'est une moyenne statistique calculée à partir des résultats passés. "
+                    "Ce n'est pas le score exact annoncé pour le match."
+                )
 
-            _render_team_statistics(result, selected.home_team, selected.away_team)
-            _render_data_coverage(result)
+            with st.expander("Voir les statistiques des équipes"):
+                _render_team_statistics(result, selected.home_team, selected.away_team)
+                _render_data_coverage(result)
 
             st.markdown("---")
-            st.subheader("🎯 Probabilités des marchés")
+            st.markdown("### 🎯 Les pronostics expliqués")
+            st.caption(
+                "Le pourcentage représente une probabilité estimée. "
+                "Une estimation élevée n'est jamais une certitude."
+            )
             labels = {
-                "over_1.5": "Over 1,5 buts",
-                "over_2.5": "Over 2,5 buts",
-                "over_3.5": "Over 3,5 buts",
-                "btts": "BTTS — Oui",
+                "over_1.5": "Plus de 1,5 but",
+                "over_2.5": "Plus de 2,5 buts",
+                "over_3.5": "Plus de 3,5 buts",
+                "btts": "Les deux équipes marquent (BTTS)",
             }
-            rows = []
-            for market, label in labels.items():
-                raw = result["raw_probabilities"][market]
-                calibrated = result["calibrated_probabilities"][market]
-                rows.append({
-                    "Marché": label,
-                    "Probabilité brute": f"{raw:.1%}",
-                    "Probabilité calibrée": f"{calibrated:.1%}",
-                })
-            st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
-
             value_results = calculate_value_bets(
                 result["calibrated_probabilities"],
                 bookmaker_odds,
             )
-            st.markdown("---")
-            st.subheader("💎 Analyse de valeur des cotes")
+            for market, label in labels.items():
+                render_market_card(
+                    market,
+                    label,
+                    result["calibrated_probabilities"][market],
+                    value_results.get(market),
+                )
+            render_probability_legend()
 
-            if value_results:
-                value_rows = []
-                for market, value in value_results.items():
-                    value_rows.append({
-                        "Marché": labels[market],
-                        "Cote bookmaker": f"{value['bookmaker_odds']:.2f}",
-                        "Cote théorique": f"{value['fair_odds']:.2f}",
-                        "Probabilité implicite": f"{value['implied_probability']:.1%}",
-                        "Écart modèle / cote": f"{value['probability_edge'] * 100:+.1f} pts",
-                        "Value attendue (EV)": f"{value['expected_value'] * 100:+.1f}%",
-                        "Indicateur": value["value_label"],
+            with st.expander("Comparer toutes les estimations"):
+                rows = []
+                for market, label in labels.items():
+                    rows.append({
+                        "Marché": label,
+                        "Estimation brute": result["raw_probabilities"][market],
+                        "Estimation calibrée": result["calibrated_probabilities"][market],
                     })
+                comparison = pd.DataFrame(rows)
                 st.dataframe(
-                    pd.DataFrame(value_rows),
+                    comparison.style.format({
+                        "Estimation brute": "{:.1%}",
+                        "Estimation calibrée": "{:.1%}",
+                    }),
                     use_container_width=True,
                     hide_index=True,
                 )
-                st.caption(
-                    "Lecture indicative : EV négative = cote insuffisante ; "
-                    "marginale = EV de 0 à 3 % ; intéressante = 3 à 7 % ; "
-                    "élevée = au moins 7 %. Ces seuils sont des repères internes, "
-                    "pas des niveaux de confiance validés."
-                )
-            else:
-                st.info(
-                    "Renseigne au moins une cote décimale supérieure à 1,00 "
-                    "pour afficher l'analyse de valeur."
-                )
 
             st.warning(
-                "La value est théorique et dépend de la justesse des probabilités du modèle. "
-                "Le calcul ne retire pas la marge globale du bookmaker et ne garantit aucun bénéfice. "
-                "Une couverture historique élevée ne garantit pas non plus une prédiction exacte."
-            )
-
-            st.info(
-                "Une probabilité est une estimation, pas une garantie. "
-                "La couverture historique indique la quantité de données disponible, "
-                "pas la fiabilité statistique du modèle."
+                "La valeur attendue dépend de la justesse des probabilités du modèle. "
+                "Les cotes saisies ne sont pas vérifiées automatiquement et la marge du bookmaker "
+                "n'est pas retirée. Aucun résultat n'est garanti."
             )
         except Exception as error:
             st.warning(f"Analyse indisponible pour ce match : {error}")
