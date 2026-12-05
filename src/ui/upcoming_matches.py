@@ -372,20 +372,71 @@ def render_upcoming_matches(db_path, registry):
         old_odds = _as_json_object(old_prediction["bookmaker_odds_json"])
 
         with st.expander("📊 Consulter l'ancienne analyse", expanded=True):
-            st.markdown("**Probabilités calibrées enregistrées**")
-            st.json(old_calibrated)
-            st.markdown("**Probabilités brutes enregistrées**")
-            st.json(old_raw)
-            st.markdown("**Cotes enregistrées à l'époque (historique)**")
-            st.json(old_odds)
-            if (
-                old_prediction["home_goals"] is not None
-                and old_prediction["away_goals"] is not None
-            ):
-                st.markdown(
-                    f"**Score réel :** {old_prediction['home_goals']} - "
-                    f"{old_prediction['away_goals']}"
-                )
+            st.markdown("### ⚽ Buts attendus lors de cette analyse")
+            goal_col1, goal_col2, goal_col3 = st.columns(3)
+            goal_col1.metric(old_prediction["home_team"], f"{float(old_prediction['lambda_home']):.2f}")
+            goal_col2.metric(old_prediction["away_team"], f"{float(old_prediction['lambda_away']):.2f}")
+            goal_col3.metric("Total estimé", f"{float(old_prediction['lambda_home']) + float(old_prediction['lambda_away']):.2f}")
+
+            labels_for_snapshot = {
+                "over_1.5": "Plus de 1,5 but",
+                "over_2.5": "Plus de 2,5 buts",
+                "over_3.5": "Plus de 3,5 buts",
+                "btts": "Les deux équipes marquent (BTTS)",
+            }
+            snapshot_values = {}
+            for bookmaker, odds_by_market in old_odds.items():
+                if isinstance(odds_by_market, dict):
+                    snapshot_values[bookmaker] = calculate_value_bets(old_calibrated, odds_by_market)
+
+            best_snapshot_value = {}
+            for bookmaker_values in snapshot_values.values():
+                for market, value in bookmaker_values.items():
+                    current = best_snapshot_value.get(market)
+                    if current is None or value["expected_value"] > current["expected_value"]:
+                        best_snapshot_value[market] = value
+
+            st.markdown("### 🎯 Probabilités enregistrées")
+            for market, label in labels_for_snapshot.items():
+                if market in old_calibrated:
+                    render_market_card(market, label, float(old_calibrated[market]), best_snapshot_value.get(market))
+            render_probability_legend()
+
+            with st.expander("Comparer probabilités brutes et calibrées"):
+                comparison_rows = []
+                for market, label in labels_for_snapshot.items():
+                    if market in old_raw or market in old_calibrated:
+                        comparison_rows.append({
+                            "Marché": label,
+                            "Estimation brute": float(old_raw[market]) if market in old_raw else None,
+                            "Estimation calibrée": float(old_calibrated[market]) if market in old_calibrated else None,
+                        })
+                if comparison_rows:
+                    st.dataframe(pd.DataFrame(comparison_rows).style.format({"Estimation brute": "{:.1%}", "Estimation calibrée": "{:.1%}"}), use_container_width=True, hide_index=True)
+
+            st.markdown("### 💶 Cotes Winamax / Betclic enregistrées")
+            odds_rows = []
+            for bookmaker, odds_by_market in old_odds.items():
+                if isinstance(odds_by_market, dict):
+                    for market, odds in odds_by_market.items():
+                        if market in labels_for_snapshot:
+                            value = snapshot_values.get(bookmaker, {}).get(market)
+                            odds_rows.append({
+                                "Bookmaker": bookmaker,
+                                "Marché": labels_for_snapshot[market],
+                                "Cote enregistrée": f"{float(odds):.2f}",
+                                "EV théorique à l'époque": f"{value['expected_value']:+.1%}" if value else "—",
+                            })
+                elif bookmaker in labels_for_snapshot:
+                    odds_rows.append({"Bookmaker": "Ancien format", "Marché": labels_for_snapshot[bookmaker], "Cote enregistrée": f"{float(odds_by_market):.2f}", "EV théorique à l'époque": "Non disponible"})
+            if odds_rows:
+                st.dataframe(pd.DataFrame(odds_rows), use_container_width=True, hide_index=True)
+            else:
+                st.info("Aucune cote bookmaker n'avait été enregistrée pour cette prédiction.")
+
+            st.caption("Cet instantané conserve les buts attendus, les probabilités et les cotes saisies au moment du pronostic. Les statistiques détaillées par équipe n'étaient pas archivées dans l'ancien format.")
+            if old_prediction["home_goals"] is not None and old_prediction["away_goals"] is not None:
+                st.markdown(f"**Score réel :** {old_prediction['home_goals']} - {old_prediction['away_goals']}")
 
         match_date = pd.Timestamp(old_prediction["match_date"]).date()
         today = pd.Timestamp.now().date()
