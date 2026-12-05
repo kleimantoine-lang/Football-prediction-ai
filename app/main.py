@@ -428,9 +428,7 @@ if page == "Dashboard":
     st.markdown("---")
 
     st.info(
-        f"Dernières données disponibles : "
-        f"{database['latest_date']}. "
-        "La base ne contient pas encore la saison 2026-2027."
+        f"Dernières données avec score disponible : {database['latest_date']}."
     )
 
     st.subheader("🧠 État du système")
