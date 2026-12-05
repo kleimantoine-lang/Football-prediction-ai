@@ -146,9 +146,16 @@ def _render_prediction_history(db_path):
             if market in outcomes:
                 summary[market]["predictions"] += 1
                 summary[market]["wins"] += int(outcomes[market])
-            if market in profits:
-                summary[market]["priced_bets"] += 1
-                summary[market]["profit"] += float(profits[market])
+            # Current format stores one profit dictionary per bookmaker.
+            # Legacy snapshots stored market -> profit directly.
+            market_profit_values = []
+            for bookmaker_profit in profits.values():
+                if isinstance(bookmaker_profit, dict) and market in bookmaker_profit:
+                    market_profit_values.append(float(bookmaker_profit[market]))
+            if market in profits and not isinstance(profits[market], dict):
+                market_profit_values.append(float(profits[market]))
+            summary[market]["priced_bets"] += len(market_profit_values)
+            summary[market]["profit"] += sum(market_profit_values)
 
     summary_rows = []
     for market, label in market_labels.items():
