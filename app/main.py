@@ -135,7 +135,7 @@ with st.sidebar:
     st.markdown("### Navigation")
     page = st.radio(
         "Menu",
-        ["Accueil", "Matchs à venir", "Analyse de match", "Performances"],
+        ["Accueil", "Analyse de match", "Performances"],
         label_visibility="collapsed",
     )
     st.markdown("---")
@@ -201,101 +201,9 @@ if page == "Accueil":
         st.write("Source calendrier et scores : synchronisation OpenFootball")
         st.caption("Une bonne couverture historique mesure le volume de données, pas la certitude d'un pronostic.")
 
-elif page == "Matchs à venir":
+elif page == "Analyse de match":
     render_upcoming_matches(DB_PATH, registry)
 
-elif page == "Analyse de match":
-    st.markdown("### 🎯 Analyser une rencontre")
-    st.caption("Choisis les équipes et la date de référence. Le moteur n'utilise que les résultats antérieurs à cette date.")
-    competition = st.selectbox("Championnat", database["competitions"])
-    teams = get_teams(competition)
-    if len(teams) < 2:
-        st.warning("Pas assez d'équipes disponibles pour ce championnat.")
-        st.stop()
-    team_options = {name: team_id for team_id, name in teams}
-    team_names = list(team_options)
-    col1, col2 = st.columns(2)
-    home_team = col1.selectbox("🏠 Équipe à domicile", team_names, key="home_team")
-    away_options = [name for name in team_names if name != home_team]
-    away_team = col2.selectbox("✈️ Équipe à l'extérieur", away_options, key="away_team")
-    latest_date = date.fromisoformat(database["latest_date"])
-    analysis_date = st.date_input(
-        "Date de référence des statistiques",
-        value=latest_date + timedelta(days=1),
-        min_value=date(2015, 1, 1),
-    )
-    with st.expander("Pourquoi choisir une date ?"):
-        st.write("Cette date fixe la limite des données historiques. Les matchs joués après cette date ne doivent pas influencer l'analyse.")
-    if st.button("⚽ Lancer l'analyse", type="primary", use_container_width=True):
-        if registry is None:
-            st.error("Les calibrateurs ne sont pas chargés.")
-        else:
-            try:
-                with postgres_connection() as connection:
-                    with st.spinner("Analyse des résultats historiques..."):
-                        result = predict_calibrated_match(
-                            cursor=connection.cursor(),
-                            home_team_id=team_options[home_team],
-                            away_team_id=team_options[away_team],
-                            competition=competition,
-                            as_of_date=analysis_date.isoformat(),
-                            registry=registry,
-                        )
-                st.session_state["last_prediction"] = {
-                    "result": result,
-                    "home_team": home_team,
-                    "away_team": away_team,
-                }
-            except Exception as error:
-                st.error(f"Analyse impossible : {error}")
-
-    if "last_prediction" in st.session_state:
-        saved = st.session_state["last_prediction"]
-        result = saved["result"]
-        st.markdown("---")
-        st.markdown(f"## {saved['home_team']}  **VS**  {saved['away_team']}")
-        st.caption(f"{result['competition']} · Données arrêtées au {result['as_of_date']}")
-        st.markdown("### ⚽ Combien de buts peut-on attendre ?")
-        a, b, c = st.columns(3)
-        a.metric(saved["home_team"], f"{result['lambda_home']:.2f}", help="Buts attendus pour l'équipe à domicile.")
-        b.metric(saved["away_team"], f"{result['lambda_away']:.2f}", help="Buts attendus pour l'équipe à l'extérieur.")
-        c.metric("Total estimé", f"{result['total_expected_goals']:.2f}", help="Somme des buts attendus des deux équipes.")
-        st.markdown("---")
-        st.markdown("### 🎯 Les scénarios de buts")
-        st.caption("Le pourcentage indique la probabilité estimée par le modèle, pas une garantie.")
-        labels = {
-            "over_1.5": "Plus de 1,5 but",
-            "over_2.5": "Plus de 2,5 buts",
-            "over_3.5": "Plus de 3,5 buts",
-            "btts": "Les deux équipes marquent (BTTS)",
-        }
-        for market, label in labels.items():
-            render_market_card(
-                market,
-                label,
-                result["calibrated_probabilities"][market],
-            )
-        render_probability_legend()
-        with st.expander("Voir les détails statistiques"):
-            rows = []
-            for market, label in labels.items():
-                rows.append({
-                    "Marché": label,
-                    "Estimation avant calibration": result["raw_probabilities"][market],
-                    "Estimation calibrée": result["calibrated_probabilities"][market],
-                })
-            detail = pd.DataFrame(rows)
-            st.dataframe(
-                detail.style.format({
-                    "Estimation avant calibration": "{:.1%}",
-                    "Estimation calibrée": "{:.1%}",
-                }),
-                use_container_width=True,
-                hide_index=True,
-            )
-            st.write("La calibration ajuste les probabilités du modèle à partir de ses erreurs observées sur des données historiques.")
-        st.info("Aucune probabilité ne garantit le résultat d'un match. Vérifie aussi la fraîcheur et la quantité des données.")
-        
 elif page == "Performances":
     render_prediction_performance(DB_PATH)
 
