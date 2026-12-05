@@ -208,6 +208,55 @@ def _render_prediction_history(db_path):
     st.markdown("#### 🧾 Derniers pronostics enregistrés")
     st.dataframe(pd.DataFrame(detail_rows), use_container_width=True, hide_index=True)
 
+    st.markdown("#### 🗑️ Supprimer un pronostic")
+    st.caption(
+        "La suppression retire uniquement la ligne choisie de l'historique des pronostics. "
+        "Elle ne modifie ni le match, ni les équipes, ni les résultats sportifs."
+    )
+    prediction_options = {
+        (
+            f"#{row[0]} · {row[2]} · {row[3]} — {row[4]} · "
+            f"{row[1].strftime('%d/%m/%Y %H:%M') if hasattr(row[1], 'strftime') else str(row[1])[:16]}"
+        ): int(row[0])
+        for row in rows
+    }
+    selected_prediction_label = st.selectbox(
+        "Pronostic à supprimer",
+        list(prediction_options),
+        key="prediction_to_delete",
+    )
+    selected_prediction_id = prediction_options[selected_prediction_label]
+    confirm_delete = st.checkbox(
+        f"Je confirme la suppression définitive du pronostic #{selected_prediction_id}",
+        key=f"confirm_delete_prediction_{selected_prediction_id}",
+    )
+    if st.button(
+        "Supprimer ce pronostic",
+        type="secondary",
+        disabled=not confirm_delete,
+        key="delete_selected_prediction",
+    ):
+        try:
+            with postgres_connection() as connection:
+                with connection.cursor() as cursor:
+                    cursor.execute(
+                        """
+                        DELETE FROM public.prediction_history
+                        WHERE id = %s
+                        RETURNING id
+                        """,
+                        (selected_prediction_id,),
+                    )
+                    deleted = cursor.fetchone()
+                connection.commit()
+            if deleted:
+                st.success(f"Pronostic #{deleted[0]} supprimé de l'historique.")
+                st.rerun()
+            else:
+                st.warning("Ce pronostic n'existe déjà plus dans l'historique.")
+        except Exception as error:
+            st.error(f"Suppression impossible : {error}")
+
 
 def render_upcoming_matches(db_path, registry):
     st.header("📅 Matchs à venir")
