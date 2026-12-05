@@ -1,5 +1,4 @@
 
-import sqlite3
 import sys
 import math
 from pathlib import Path
@@ -20,6 +19,7 @@ sys.path.insert(0, str(ROOT_DIR))
 DB_PATH = ROOT_DIR / "data" / "database" / "football.db"
 CALIBRATOR_DIR = ROOT_DIR / "models" / "calibrators"
 
+from src.database.postgres import postgres_connection
 from src.statistics import prediction_engine as engine
 from src.statistics.calibrated_prediction import (
     predict_calibrated_match
@@ -205,12 +205,7 @@ footer {
 @st.cache_data
 def get_database_information():
 
-    if not DB_PATH.exists():
-        return None
-
-    connection = sqlite3.connect(DB_PATH)
-
-    try:
+    with postgres_connection() as connection:
         cursor = connection.cursor()
 
         cursor.execute("SELECT COUNT(*) FROM matches")
@@ -226,7 +221,8 @@ def get_database_information():
               AND away_goals IS NOT NULL
         """)
 
-        latest_date = cursor.fetchone()[0]
+        latest_date_value = cursor.fetchone()[0]
+        latest_date = latest_date_value.isoformat() if latest_date_value else None
 
         cursor.execute("""
             SELECT DISTINCT competition
@@ -245,16 +241,11 @@ def get_database_information():
             "competitions": competitions
         }
 
-    finally:
-        connection.close()
-
 
 @st.cache_data
 def get_teams(competition):
 
-    connection = sqlite3.connect(DB_PATH)
-
-    try:
+    with postgres_connection() as connection:
         cursor = connection.cursor()
 
         cursor.execute("""
@@ -263,7 +254,7 @@ def get_teams(competition):
             JOIN (
                 SELECT home_team_id AS team_id
                 FROM matches
-                WHERE competition = ?
+                WHERE competition = %s
 
                 UNION
 
@@ -275,9 +266,6 @@ def get_teams(competition):
         """, (competition, competition))
 
         return cursor.fetchall()
-
-    finally:
-        connection.close()
 
 
 @st.cache_resource
@@ -340,17 +328,11 @@ st.markdown("---")
 # 5. CHARGEMENT DES DONNÉES
 # ==================================================
 
-if not DB_PATH.exists():
-
-    st.error(
-        "Base de données introuvable : "
-        "data/database/football.db"
-    )
-
+try:
+    database = get_database_information()
+except Exception as error:
+    st.error(f"Impossible de se connecter à Supabase : {error}")
     st.stop()
-
-
-database = get_database_information()
 
 if not database or not database["competitions"]:
 
@@ -568,11 +550,10 @@ elif page == "Analyse de match":
 
         else:
 
-            connection = sqlite3.connect(DB_PATH)
-
             try:
+                with postgres_connection() as connection:
 
-                with st.spinner(
+                    with st.spinner(
                     "Analyse des statistiques et calcul des probabilités..."
                 ):
 
@@ -585,19 +566,14 @@ elif page == "Analyse de match":
                         registry=registry
                     )
 
-                st.session_state["last_prediction"] = {
-                    "result": result,
-                    "home_team": home_team,
-                    "away_team": away_team
-                }
+                    st.session_state["last_prediction"] = {
+                        "result": result,
+                        "home_team": home_team,
+                        "away_team": away_team
+                    }
 
             except Exception as error:
-
                 st.error(f"Erreur pendant l'analyse : {error}")
-
-            finally:
-
-                connection.close()
 
 
     # --------------------------------------------------
