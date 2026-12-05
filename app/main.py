@@ -260,7 +260,7 @@ def get_teams(competition):
 
                 SELECT away_team_id AS team_id
                 FROM matches
-                WHERE competition = ?
+                WHERE competition = %s
             ) m ON m.team_id = t.id
             ORDER BY t.name
         """, (competition, competition))
@@ -552,25 +552,23 @@ elif page == "Analyse de match":
 
             try:
                 with postgres_connection() as connection:
-
                     with st.spinner(
-                    "Analyse des statistiques et calcul des probabilités..."
-                ):
+                        "Analyse des statistiques et calcul des probabilités..."
+                    ):
+                        result = predict_calibrated_match(
+                            cursor=connection.cursor(),
+                            home_team_id=team_options[home_team],
+                            away_team_id=team_options[away_team],
+                            competition=competition,
+                            as_of_date=analysis_date.isoformat(),
+                            registry=registry
+                        )
 
-                    result = predict_calibrated_match(
-                        cursor=connection.cursor(),
-                        home_team_id=team_options[home_team],
-                        away_team_id=team_options[away_team],
-                        competition=competition,
-                        as_of_date=analysis_date.isoformat(),
-                        registry=registry
-                    )
-
-                    st.session_state["last_prediction"] = {
-                        "result": result,
-                        "home_team": home_team,
-                        "away_team": away_team
-                    }
+                        st.session_state["last_prediction"] = {
+                            "result": result,
+                            "home_team": home_team,
+                            "away_team": away_team
+                        }
 
             except Exception as error:
                 st.error(f"Erreur pendant l'analyse : {error}")
