@@ -1,4 +1,5 @@
 """Streamlit page for upcoming fixtures and match predictions."""
+import json
 import sqlite3
 
 import pandas as pd
