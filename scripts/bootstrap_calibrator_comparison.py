@@ -73,7 +73,23 @@ def percentile(sorted_values, fraction):
 
 def bootstrap(rows, rng):
     n = len(rows)
-    observed = brier_delta(rows)
+    paired_differences = [
+        (active_p - outcome) ** 2 - (candidate_p - outcome) ** 2
+        for active_p, candidate_p, outcome in rows
+    ]
+    observed = sum(paired_differences) / n
+
+    # Les écarts flottants minuscules ne doivent pas devenir de faux gains.
+    if all(abs(delta) <= 1e-12 for delta in paired_differences):
+        return {
+            "n": n,
+            "delta": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "bootstrap_positive": None,
+            "identical": True,
+        }
+
     samples = []
     wins = 0
     for _ in range(BOOTSTRAP_REPLICATES):
@@ -88,7 +104,8 @@ def bootstrap(rows, rng):
         "delta": observed,
         "low": percentile(samples, 0.025),
         "high": percentile(samples, 0.975),
-        "prob_positive": wins / BOOTSTRAP_REPLICATES,
+        "bootstrap_positive": wins / BOOTSTRAP_REPLICATES,
+        "identical": False,
     }
 
 
@@ -97,6 +114,14 @@ def show_result(label, rows, rng):
         print(f"{label}: échantillon insuffisant (N={len(rows)})")
         return
     result = bootstrap(rows, rng)
+    if result["identical"]:
+        print(
+            f"{label:<34} N={result['n']:4d} | "
+            "gain Brier=0.000000 | IC95% [0.000000, 0.000000] | "
+            "registres identiques"
+        )
+        return
+
     verdict = (
         "IC 95 % entièrement positif"
         if result["low"] > 0
@@ -106,7 +131,7 @@ def show_result(label, rows, rng):
         f"{label:<34} N={result['n']:4d} | "
         f"gain Brier={result['delta']:+.6f} | "
         f"IC95% [{result['low']:+.6f}, {result['high']:+.6f}] | "
-        f"P(gain>0)={result['prob_positive']:.1%} | {verdict}"
+        f"bootstrap > 0={result['bootstrap_positive']:.1%} | {verdict}"
     )
 
 
@@ -188,12 +213,15 @@ def main():
     print("\n" + "=" * 90)
     print("RÉSULTATS : DIFFÉRENCE APPARIÉE DU BRIER SCORE")
     print("=" * 90)
-    print("Un intervalle entièrement positif indique un avantage statistique du candidat.")
+    print("Gain positif = amélioration du candidat. L'IC bootstrap décrit l'incertitude.")
+    print("Le taux de réplications positives n'est pas une probabilité que le modèle soit meilleur.")
     rng = random.Random(RANDOM_SEED)
 
-    competitions = sorted(
-        competition for competition, _ in grouped if competition != "TOUS"
-    )
+    competitions = sorted({
+        competition
+        for competition, market in grouped
+        if competition != "TOUS"
+    })
     for competition in competitions:
         print(f"\n### {competition}")
         for market in MARKETS:
