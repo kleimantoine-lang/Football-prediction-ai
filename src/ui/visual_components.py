@@ -75,7 +75,7 @@ def render_market_card(market, label, probability, bookmaker_value=None):
         with st.expander("Comment lire cette probabilité ?"):
             st.write(
                 f"Sur 100 situations comparables, le modèle estime qu'environ "
-                f"{probability:.0f} pourraient être gagnantes. Ce n'est pas une "
+                f"{probability * 100:.0f} pourraient être gagnantes. Ce n'est pas une "
                 "promesse pour ce match précis."
             )
 
