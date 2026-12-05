@@ -4,7 +4,10 @@ import sqlite3
 import pandas as pd
 import streamlit as st
 
-from src.statistics.calibrated_prediction import predict_calibrated_match
+from src.statistics.calibrated_prediction import (
+    calculate_value_bets,
+    predict_calibrated_match,
+)
 
 
 def load_upcoming_matches(db_path, competition=None, limit=250):
@@ -123,6 +126,31 @@ def render_upcoming_matches(db_path, registry):
     selected_label = st.selectbox("Rencontre", list(options))
     selected = options[selected_label]
 
+    st.markdown("#### 💶 Cotes bookmaker (facultatif)")
+    st.caption(
+        "Saisis les cotes décimales proposées par ton bookmaker. "
+        "Laisse 0,00 pour ignorer un marché. Les cotes ne sont pas récupérées automatiquement."
+    )
+    market_labels = {
+        "over_1.5": "Over 1,5 buts",
+        "over_2.5": "Over 2,5 buts",
+        "over_3.5": "Over 3,5 buts",
+        "btts": "BTTS — Oui",
+    }
+    odds_columns = st.columns(2)
+    bookmaker_odds = {}
+    for index, (market, label) in enumerate(market_labels.items()):
+        with odds_columns[index % 2]:
+            bookmaker_odds[market] = st.number_input(
+                f"Cote {label}",
+                min_value=0.0,
+                max_value=1000.0,
+                value=0.0,
+                step=0.05,
+                format="%.2f",
+                key=f"bookmaker_odds_{selected.id}_{market}",
+            )
+
     if st.button("Calculer les probabilités", type="primary", use_container_width=True):
         if registry is None:
             st.error("Les calibrateurs ne sont pas disponibles.")
@@ -172,6 +200,48 @@ def render_upcoming_matches(db_path, registry):
                     "Probabilité calibrée": f"{calibrated:.1%}",
                 })
             st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+
+            value_results = calculate_value_bets(
+                result["calibrated_probabilities"],
+                bookmaker_odds,
+            )
+            st.markdown("---")
+            st.subheader("💎 Analyse de valeur des cotes")
+
+            if value_results:
+                value_rows = []
+                for market, value in value_results.items():
+                    value_rows.append({
+                        "Marché": labels[market],
+                        "Cote bookmaker": f"{value['bookmaker_odds']:.2f}",
+                        "Cote théorique": f"{value['fair_odds']:.2f}",
+                        "Probabilité implicite": f"{value['implied_probability']:.1%}",
+                        "Écart modèle / cote": f"{value['probability_edge'] * 100:+.1f} pts",
+                        "Value attendue (EV)": f"{value['expected_value'] * 100:+.1f}%",
+                        "Indicateur": value["value_label"],
+                    })
+                st.dataframe(
+                    pd.DataFrame(value_rows),
+                    use_container_width=True,
+                    hide_index=True,
+                )
+                st.caption(
+                    "Lecture indicative : EV négative = cote insuffisante ; "
+                    "marginale = EV de 0 à 3 % ; intéressante = 3 à 7 % ; "
+                    "élevée = au moins 7 %. Ces seuils sont des repères internes, "
+                    "pas des niveaux de confiance validés."
+                )
+            else:
+                st.info(
+                    "Renseigne au moins une cote décimale supérieure à 1,00 "
+                    "pour afficher l'analyse de valeur."
+                )
+
+            st.warning(
+                "La value est théorique et dépend de la justesse des probabilités du modèle. "
+                "Le calcul ne retire pas la marge globale du bookmaker et ne garantit aucun bénéfice. "
+                "Une couverture historique élevée ne garantit pas non plus une prédiction exacte."
+            )
 
             st.info(
                 "Une probabilité est une estimation, pas une garantie. "
