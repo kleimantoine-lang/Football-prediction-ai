@@ -13,6 +13,10 @@ from src.statistics.calibrated_prediction import (
     calculate_value_bets,
     predict_calibrated_match,
 )
+from src.ui.visual_components import (
+    render_market_card,
+    render_probability_legend,
+)
 
 
 def load_upcoming_matches(db_path, competition=None, limit=250):
@@ -41,6 +45,52 @@ def load_upcoming_matches(db_path, competition=None, limit=250):
             columns = [column.name for column in cursor.description]
         return pd.DataFrame(rows, columns=columns)
 
+
+def load_prediction_for_reanalysis(prediction_id):
+    """Retrieve an existing prediction and its associated match."""
+    query = """
+        SELECT
+            p.id,
+            p.created_at,
+            p.competition,
+            p.home_team,
+            p.away_team,
+            p.as_of_date,
+            p.lambda_home,
+            p.lambda_away,
+            p.raw_probabilities_json,
+            p.calibrated_probabilities_json,
+            p.bookmaker_odds_json,
+            m.id AS match_id,
+            m.match_date,
+            m.home_team_id,
+            m.away_team_id,
+            m.home_goals,
+            m.away_goals,
+            m.status
+        FROM public.prediction_history AS p
+        JOIN public.matches AS m ON m.id = p.match_id
+        WHERE p.id = %s
+    """
+
+    with postgres_connection() as connection:
+        with connection.cursor() as cursor:
+            cursor.execute(query, (int(prediction_id),))
+            row = cursor.fetchone()
+
+    if row is None:
+        return None
+
+    columns = [
+        "id", "created_at", "competition", "home_team", "away_team",
+        "as_of_date", "lambda_home", "lambda_away",
+        "raw_probabilities_json", "calibrated_probabilities_json",
+        "bookmaker_odds_json", "match_id", "match_date",
+        "home_team_id", "away_team_id", "home_goals", "away_goals",
+        "status",
+    ]
+
+    return dict(zip(columns, row))
 
 def _render_team_statistics(result, home_team, away_team):
     """Affiche les moyennes pondérées et les tailles d'échantillon."""
@@ -259,6 +309,213 @@ def _render_prediction_history(db_path):
 
 
 def render_upcoming_matches(db_path, registry):
+
+    st.markdown("### 🔎 Retrouver une ancienne analyse")
+    st.caption(
+        "Saisis l'identifiant d'une prédiction pour consulter son instantané "
+        "historique et, si le match n'a pas commencé, lancer une nouvelle analyse."
+    )
+
+    search_col, button_col = st.columns([3, 1])
+    with search_col:
+        prediction_id_input = st.number_input(
+            "Identifiant de la prédiction",
+            min_value=1,
+            step=1,
+            value=1,
+            key="prediction_id_search",
+        )
+    with button_col:
+        st.write("")
+        st.write("")
+        search_clicked = st.button(
+            "Rechercher",
+            key="search_prediction_by_id",
+            use_container_width=True,
+        )
+
+    if search_clicked:
+        try:
+            st.session_state["prediction_lookup"] = load_prediction_for_reanalysis(
+                int(prediction_id_input)
+            )
+            st.session_state.pop("reanalyzed_prediction", None)
+        except Exception as error:
+            st.session_state["prediction_lookup"] = None
+            st.error(f"Recherche impossible : {error}")
+
+    old_prediction = st.session_state.get("prediction_lookup")
+
+    if old_prediction is not None:
+        st.success(
+            f"Prédiction #{old_prediction['id']} retrouvée : "
+            f"{old_prediction['home_team']} - {old_prediction['away_team']}"
+        )
+        st.caption(
+            f"Championnat : {old_prediction['competition']} | "
+            f"Date du match : {old_prediction['match_date']} | "
+            f"Analyse créée le : {old_prediction['created_at']}"
+        )
+
+        def _as_json_object(value):
+            if isinstance(value, str):
+                try:
+                    return json.loads(value or "{}")
+                except json.JSONDecodeError:
+                    return {}
+            return value or {}
+
+        old_raw = _as_json_object(old_prediction["raw_probabilities_json"])
+        old_calibrated = _as_json_object(
+            old_prediction["calibrated_probabilities_json"]
+        )
+        old_odds = _as_json_object(old_prediction["bookmaker_odds_json"])
+
+        with st.expander("📊 Consulter l'ancienne analyse", expanded=True):
+            st.markdown("**Probabilités calibrées enregistrées**")
+            st.json(old_calibrated)
+            st.markdown("**Probabilités brutes enregistrées**")
+            st.json(old_raw)
+            st.markdown("**Cotes enregistrées à l'époque (historique)**")
+            st.json(old_odds)
+            if (
+                old_prediction["home_goals"] is not None
+                and old_prediction["away_goals"] is not None
+            ):
+                st.markdown(
+                    f"**Score réel :** {old_prediction['home_goals']} - "
+                    f"{old_prediction['away_goals']}"
+                )
+
+        match_date = pd.Timestamp(old_prediction["match_date"]).date()
+        today = pd.Timestamp.now().date()
+        match_finished = (
+            old_prediction["home_goals"] is not None
+            and old_prediction["away_goals"] is not None
+        )
+        status = (old_prediction["status"] or "").strip().lower()
+        allowed_statuses = {"", "scheduled", "not started", "timed"}
+        can_reanalyze = (
+            not match_finished
+            and match_date >= today
+            and status in allowed_statuses
+        )
+
+        if match_finished:
+            st.info(
+                "Match terminé : l'ancienne analyse reste consultable, "
+                "mais aucune nouvelle prédiction ne sera créée."
+            )
+        elif match_date < today:
+            st.warning(
+                "La date du match est passée : le recalcul est désactivé "
+                "pour éviter d'utiliser des informations postérieures au match."
+            )
+        elif not can_reanalyze:
+            st.warning(
+                f"Statut du match « {old_prediction['status']} » : "
+                "le recalcul n'est pas autorisé."
+            )
+        else:
+            st.markdown("### 🔄 Nouvelle analyse")
+            st.caption(
+                "Le modèle et les données actuellement disponibles seront utilisés. "
+                "Les anciennes cotes restent un instantané historique et ne seront "
+                "pas reprises comme des cotes actuelles."
+            )
+            if st.button(
+                "Nouvelle analyse avec le modèle actuel",
+                key=f"reanalyze_prediction_{old_prediction['id']}",
+                type="primary",
+                use_container_width=True,
+            ):
+                if registry is None:
+                    st.error("Les calibrateurs ne sont pas disponibles.")
+                else:
+                    try:
+                        with st.spinner("Nouvelle analyse des données historiques..."):
+                            with postgres_connection() as connection:
+                                result = predict_calibrated_match(
+                                    cursor=connection.cursor(),
+                                    home_team_id=int(old_prediction["home_team_id"]),
+                                    away_team_id=int(old_prediction["away_team_id"]),
+                                    competition=old_prediction["competition"],
+                                    as_of_date=old_prediction["match_date"],
+                                    registry=registry,
+                                )
+                                new_prediction_id = save_prediction(
+                                    connection=connection,
+                                    match_id=int(old_prediction["match_id"]),
+                                    competition=old_prediction["competition"],
+                                    home_team=old_prediction["home_team"],
+                                    away_team=old_prediction["away_team"],
+                                    as_of_date=old_prediction["match_date"],
+                                    result=result,
+                                    bookmaker_odds={},
+                                )
+
+                        st.session_state["reanalyzed_prediction"] = {
+                            "old_id": int(old_prediction["id"]),
+                            "new_id": int(new_prediction_id),
+                            "result": result,
+                        }
+                        st.success(
+                            f"Nouvelle analyse enregistrée sous l'ID "
+                            f"#{new_prediction_id}. L'ancienne prédiction "
+                            f"#{old_prediction['id']} est conservée."
+                        )
+                    except Exception as error:
+                        st.error(f"Recalcul impossible : {error}")
+
+        reanalysis = st.session_state.get("reanalyzed_prediction")
+        if reanalysis and reanalysis["old_id"] == int(old_prediction["id"]):
+            new_result = reanalysis["result"]
+            new_calibrated = new_result["calibrated_probabilities"]
+            new_raw = new_result["raw_probabilities"]
+            labels_for_comparison = {
+                "over_1.5": "Over 1,5",
+                "over_2.5": "Over 2,5",
+                "over_3.5": "Over 3,5",
+                "btts": "BTTS",
+            }
+            comparison_rows = []
+            for market, label in labels_for_comparison.items():
+                previous = old_calibrated.get(market)
+                current = new_calibrated.get(market)
+                comparison_rows.append({
+                    "Marché": label,
+                    "Ancienne probabilité": (
+                        f"{float(previous):.1%}" if previous is not None else "—"
+                    ),
+                    "Nouvelle probabilité": f"{float(current):.1%}",
+                    "Écart": (
+                        f"{(float(current) - float(previous)) * 100:+.1f} pts"
+                        if previous is not None else "—"
+                    ),
+                })
+            st.markdown("### 📈 Comparaison ancienne / nouvelle analyse")
+            st.caption(
+                f"Ancien ID : #{reanalysis['old_id']} | "
+                f"Nouvel ID : #{reanalysis['new_id']}"
+            )
+            st.dataframe(
+                pd.DataFrame(comparison_rows),
+                use_container_width=True,
+                hide_index=True,
+            )
+            with st.expander("Détails de la nouvelle analyse"):
+                st.write(
+                    f"Buts attendus : {new_result['lambda_home']:.2f} - "
+                    f"{new_result['lambda_away']:.2f}"
+                )
+                st.markdown("**Probabilités brutes**")
+                st.json(new_raw)
+                st.markdown("**Probabilités calibrées**")
+                st.json(new_calibrated)
+
+    elif "prediction_lookup" in st.session_state:
+        st.error("Aucune prédiction trouvée avec cet identifiant.")
+
     st.markdown("## 📅 Les matchs à venir")
     st.caption(
         "Choisis une rencontre pour découvrir les scénarios de buts estimés par le modèle. "
