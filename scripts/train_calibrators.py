@@ -1,4 +1,3 @@
-
 """
 Entraînement des calibrateurs Platt.
 
@@ -9,18 +8,19 @@ Période d'entraînement : 2016-07-01 à 2025-07-01.
 """
 
 import math
-from pathlib import Path
-from collections import defaultdict
+import os
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR))
+
 from src.database.postgres import postgres_connection
 from src.statistics import prediction_engine as engine
 from src.statistics.calibration import (
     PlattCalibrator,
-    CalibrationRegistry
+    CalibrationRegistry,
 )
 
 
@@ -28,9 +28,15 @@ from src.statistics.calibration import (
 # CONFIGURATION
 # --------------------------------------------------
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
-
-MODEL_DIR = ROOT_DIR / "models" / "calibrators"
+# Permet de tester un nouveau registre sans écraser les calibrateurs actifs.
+MODEL_DIR = Path(
+    os.environ.get(
+        "CALIBRATOR_OUTPUT_DIR",
+        str(ROOT_DIR / "models" / "calibrators"),
+    )
+)
+if not MODEL_DIR.is_absolute():
+    MODEL_DIR = ROOT_DIR / MODEL_DIR
 
 TRAIN_START = "2016-07-01"
 TRAIN_END = "2025-07-01"
@@ -46,7 +52,7 @@ MARKETS = [
     "over_1.5",
     "over_2.5",
     "over_3.5",
-    "btts"
+    "btts",
 ]
 
 
@@ -88,24 +94,19 @@ def calculate_market_probabilities(lambda_home, lambda_away):
 
     for home_goals, p_home in enumerate(home):
         for away_goals, p_away in enumerate(away):
-            total_goals[home_goals + away_goals] += (
-                p_home * p_away
-            )
+            total_goals[home_goals + away_goals] += p_home * p_away
 
     def over_probability(line):
         under_or_equal = sum(total_goals[:line + 1])
         return 1.0 - under_or_equal
 
-    btts = (
-        (1.0 - home[0])
-        * (1.0 - away[0])
-    )
+    btts = (1.0 - home[0]) * (1.0 - away[0])
 
     return {
         "over_1.5": over_probability(1),
         "over_2.5": over_probability(2),
         "over_3.5": over_probability(3),
-        "btts": btts
+        "btts": btts,
     }
 
 
@@ -114,14 +115,13 @@ def calculate_market_probabilities(lambda_home, lambda_away):
 # --------------------------------------------------
 
 def calculate_real_outcomes(home_goals, away_goals):
-
     total_goals = home_goals + away_goals
 
     return {
         "over_1.5": int(total_goals >= 2),
         "over_2.5": int(total_goals >= 3),
         "over_3.5": int(total_goals >= 4),
-        "btts": int(home_goals >= 1 and away_goals >= 1)
+        "btts": int(home_goals >= 1 and away_goals >= 1),
     }
 
 
@@ -130,7 +130,6 @@ def calculate_real_outcomes(home_goals, away_goals):
 # --------------------------------------------------
 
 def load_matches(cursor):
-
     cursor.execute(
         """
         SELECT
@@ -148,7 +147,7 @@ def load_matches(cursor):
           AND away_goals IS NOT NULL
         ORDER BY match_date ASC, id ASC
         """,
-        (TRAIN_START, TRAIN_END)
+        (TRAIN_START, TRAIN_END),
     )
 
     return cursor.fetchall()
@@ -159,11 +158,10 @@ def load_matches(cursor):
 # --------------------------------------------------
 
 def build_training_data(cursor, matches):
-
     data = defaultdict(
         lambda: {
             "probabilities": [],
-            "outcomes": []
+            "outcomes": [],
         }
     )
 
@@ -171,7 +169,6 @@ def build_training_data(cursor, matches):
     skipped = 0
 
     for index, match in enumerate(matches, start=1):
-
         (
             match_id,
             competition,
@@ -179,7 +176,7 @@ def build_training_data(cursor, matches):
             home_team_id,
             away_team_id,
             home_goals,
-            away_goals
+            away_goals,
         ) = match
 
         try:
@@ -188,29 +185,20 @@ def build_training_data(cursor, matches):
                 home_team_id,
                 away_team_id,
                 competition,
-                as_of_date=match_date
+                as_of_date=match_date,
             )
 
             probabilities = calculate_market_probabilities(
                 prediction["lambda_home"],
-                prediction["lambda_away"]
+                prediction["lambda_away"],
             )
 
-            outcomes = calculate_real_outcomes(
-                home_goals,
-                away_goals
-            )
+            outcomes = calculate_real_outcomes(home_goals, away_goals)
 
             for market in MARKETS:
                 key = (competition, market)
-
-                data[key]["probabilities"].append(
-                    probabilities[market]
-                )
-
-                data[key]["outcomes"].append(
-                    outcomes[market]
-                )
+                data[key]["probabilities"].append(probabilities[market])
+                data[key]["outcomes"].append(outcomes[market])
 
             processed += 1
 
@@ -232,17 +220,14 @@ def build_training_data(cursor, matches):
 # --------------------------------------------------
 
 def train_calibrators(data):
-
     registry = CalibrationRegistry()
 
     print("\nENTRAÎNEMENT DES CALIBRATEURS")
     print("=" * 55)
 
     for (competition, market), values in sorted(data.items()):
-
         probabilities = values["probabilities"]
         outcomes = values["outcomes"]
-
         sample_count = len(probabilities)
 
         if sample_count < MIN_SAMPLES:
@@ -253,20 +238,9 @@ def train_calibrators(data):
             continue
 
         try:
-            calibrator = PlattCalibrator(
-                min_samples=MIN_SAMPLES
-            )
-
-            calibrator.fit(
-                probabilities,
-                outcomes
-            )
-
-            registry.add(
-                competition,
-                market,
-                calibrator
-            )
+            calibrator = PlattCalibrator(min_samples=MIN_SAMPLES)
+            calibrator.fit(probabilities, outcomes)
+            registry.add(competition, market, calibrator)
 
             print(
                 f"[OK] {competition} - {market} : "
@@ -274,12 +248,11 @@ def train_calibrators(data):
             )
 
         except ValueError as error:
-            print(
-                f"[IGNORÉ] {competition} - {market} : {error}"
-            )
+            print(f"[IGNORÉ] {competition} - {market} : {error}")
 
     if registry.calibrators:
         registry.save(MODEL_DIR)
+        print(f"\nRegistre sauvegardé dans : {MODEL_DIR}")
     else:
         print("\nAucun calibrateur n'a pu être entraîné.")
 
@@ -291,12 +264,10 @@ def train_calibrators(data):
 # --------------------------------------------------
 
 def main():
-
     print("=" * 55)
     print("ENTRAÎNEMENT DES CALIBRATEURS PLATT")
     print("=" * 55)
 
-    # Paramètres identiques à la validation précédente.
     engine.RECENT_MATCHES = RECENT_MATCHES
     engine.VENUE_WEIGHT = VENUE_WEIGHT
     engine.GENERAL_WEIGHT = GENERAL_WEIGHT
@@ -309,6 +280,7 @@ def main():
         print(f"Période : {TRAIN_START} au {TRAIN_END}")
         print(f"Historique utilisé : {RECENT_MATCHES} matchs")
         print(f"Pondération domicile/extérieur : {VENUE_WEIGHT:.0%}")
+        print(f"Dossier de sortie : {MODEL_DIR}")
 
         if not matches:
             print("Aucun match trouvé dans la période.")
