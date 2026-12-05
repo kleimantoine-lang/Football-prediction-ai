@@ -25,6 +25,7 @@ from src.statistics.calibrated_prediction import (
     predict_calibrated_match
 )
 from src.statistics.calibration import CalibrationRegistry
+from src.ui.upcoming_matches import render_upcoming_matches
 
 
 st.set_page_config(
@@ -305,6 +306,7 @@ with st.sidebar:
         "Menu",
         [
             "Dashboard",
+            "Matchs à venir",
             "Analyse de match",
             "Performances du modèle"
         ],
@@ -464,7 +466,16 @@ if page == "Dashboard":
 
 
 # ==================================================
-# 7. ANALYSE DE MATCH
+# 7. MATCHS À VENIR
+# ==================================================
+
+elif page == "Matchs à venir":
+
+    render_upcoming_matches(DB_PATH, registry)
+
+
+# ==================================================
+# 8. ANALYSE DE MATCH
 # ==================================================
 
 elif page == "Analyse de match":
