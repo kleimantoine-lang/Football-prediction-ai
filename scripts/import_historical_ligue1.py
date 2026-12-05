@@ -26,6 +26,22 @@ SEASONS = [f"{year}-{str(year + 1)[-2:]}" for year in range(2016, 2025)]
 DATE_START = date(2016, 7, 1)
 DATE_END = date(2025, 7, 1)
 
+# OpenFootball utilise parfois des variantes de noms différentes de notre
+# référentiel Supabase. On réutilise les fiches existantes pour éviter les doublons.
+TEAM_NAME_ALIASES = {
+    "AS Monaco": "AS Monaco FC",
+    "ESTAC Troyes": "ES Troyes AC",
+    "Olympique Marseille": "Olympique de Marseille",
+    "Paris Saint-Germain": "Paris Saint-Germain FC",
+    "RC Lens": "Racing Club de Lens",
+    "RC Strasbourg": "RC Strasbourg Alsace",
+    "Stade Rennais": "Stade Rennais FC 1901",
+}
+
+
+def canonical_team_name(team_name: str) -> str:
+    return TEAM_NAME_ALIASES.get(team_name, team_name)
+
 
 def fetch_season(season: str) -> list[dict]:
     url = f"{BASE_URL}/{season}/fr.1.json"
@@ -72,6 +88,7 @@ def parse_finished_match(match: dict):
 
 
 def get_team_id(cursor, team_name: str) -> int:
+    team_name = canonical_team_name(team_name)
     cursor.execute(
         """
         SELECT id FROM public.teams
@@ -114,7 +131,7 @@ def inspect_database(cursor, parsed_matches):
             WHERE name = %s AND country = %s
             ORDER BY id LIMIT 1
             """,
-            (home, COUNTRY),
+            (canonical_team_name(home), COUNTRY),
         )
         home_row = cursor.fetchone()
         cursor.execute(
@@ -123,14 +140,14 @@ def inspect_database(cursor, parsed_matches):
             WHERE name = %s AND country = %s
             ORDER BY id LIMIT 1
             """,
-            (away, COUNTRY),
+            (canonical_team_name(away), COUNTRY),
         )
         away_row = cursor.fetchone()
 
         if not home_row:
-            missing_teams.add(home)
+            missing_teams.add(canonical_team_name(home))
         if not away_row:
-            missing_teams.add(away)
+            missing_teams.add(canonical_team_name(away))
 
         if home_row and away_row:
             cursor.execute(
