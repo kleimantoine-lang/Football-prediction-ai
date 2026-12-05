@@ -4,6 +4,10 @@ import sqlite3
 import pandas as pd
 import streamlit as st
 
+from src.statistics.prediction_history import (
+    ensure_prediction_history_schema,
+    save_prediction,
+)
 from src.statistics.calibrated_prediction import (
     calculate_value_bets,
     predict_calibrated_match,
@@ -78,6 +82,118 @@ def _render_data_coverage(result):
     )
 
 
+
+def _render_prediction_history(db_path):
+    """Affiche les prédictions enregistrées et les résultats réellement observés."""
+    with sqlite3.connect(db_path) as connection:
+        ensure_prediction_history_schema(connection)
+        rows = connection.execute(
+            """
+            SELECT id, created_at, competition, home_team, away_team,
+                   calibrated_probabilities_json, bookmaker_odds_json,
+                   actual_home_goals, actual_away_goals,
+                   outcomes_json, profit_units_json, settled_at
+            FROM prediction_history
+            ORDER BY id DESC
+            LIMIT 50
+            """
+        ).fetchall()
+        settled_rows = connection.execute(
+            """
+            SELECT calibrated_probabilities_json, outcomes_json, profit_units_json
+            FROM prediction_history
+            WHERE settled_at IS NOT NULL
+            """
+        ).fetchall()
+
+    st.markdown("---")
+    st.subheader("🗂️ Historique des pronostics")
+    st.caption(
+        "Chaque calcul est conservé comme un instantané. Les résultats et les "
+        "profits sont renseignés automatiquement lorsque la synchronisation "
+        "quotidienne récupère le score final."
+    )
+
+    if not rows:
+        st.info(
+            "Aucun pronostic enregistré pour le moment. Lance une analyse "
+            "dans Matchs à venir pour créer le premier enregistrement."
+        )
+        return
+
+    market_labels = {
+        "over_1.5": "Over 1,5",
+        "over_2.5": "Over 2,5",
+        "over_3.5": "Over 3,5",
+        "btts": "BTTS Oui",
+    }
+    summary = {
+        market: {"predictions": 0, "wins": 0, "priced_bets": 0, "profit": 0.0}
+        for market in market_labels
+    }
+    for probabilities_json, outcomes_json, profits_json in settled_rows:
+        outcomes = json.loads(outcomes_json or "{}")
+        profits = json.loads(profits_json or "{}")
+        for market in market_labels:
+            if market in outcomes:
+                summary[market]["predictions"] += 1
+                summary[market]["wins"] += int(outcomes[market])
+            if market in profits:
+                summary[market]["priced_bets"] += 1
+                summary[market]["profit"] += float(profits[market])
+
+    summary_rows = []
+    for market, label in market_labels.items():
+        item = summary[market]
+        hit_rate = item["wins"] / item["predictions"] if item["predictions"] else None
+        roi = item["profit"] / item["priced_bets"] if item["priced_bets"] else None
+        summary_rows.append({
+            "Marché": label,
+            "Pronostics réglés": item["predictions"],
+            "Réussite": f"{hit_rate:.1%}" if hit_rate is not None else "—",
+            "Paris avec cote": item["priced_bets"],
+            "Profit net (unités)": f"{item['profit']:+.2f}" if item["priced_bets"] else "—",
+            "ROI (mise fixe 1 unité)": f"{roi:.1%}" if roi is not None else "—",
+        })
+
+    st.markdown("#### 📈 Performances observées")
+    st.dataframe(pd.DataFrame(summary_rows), use_container_width=True, hide_index=True)
+    st.caption(
+        "Le taux de réussite porte sur tous les pronostics réglés. Le ROI ne "
+        "porte que sur les pronostics pour lesquels une cote avait été saisie, "
+        "avec une mise théorique fixe d'une unité par pari."
+    )
+
+    detail_rows = []
+    for row in rows:
+        (
+            prediction_id, created_at, competition, home_team, away_team,
+            probabilities_json, odds_json, home_goals, away_goals,
+            outcomes_json, profits_json, settled_at,
+        ) = row
+        probabilities = json.loads(probabilities_json or "{}")
+        score = (
+            f"{home_goals}-{away_goals}"
+            if home_goals is not None and away_goals is not None
+            else "En attente"
+        )
+        detail_rows.append({
+            "ID": prediction_id,
+            "Date du pronostic": created_at.replace("T", " ")[:16],
+            "Championnat": competition,
+            "Rencontre": f"{home_team} — {away_team}",
+            "Score final": score,
+            "Over 1,5": f"{probabilities.get('over_1.5', 0):.1%}",
+            "Over 2,5": f"{probabilities.get('over_2.5', 0):.1%}",
+            "Over 3,5": f"{probabilities.get('over_3.5', 0):.1%}",
+            "BTTS": f"{probabilities.get('btts', 0):.1%}",
+            "Statut": "Réglé" if settled_at else "En attente",
+        })
+
+    st.markdown("#### 🧾 Derniers pronostics enregistrés")
+    st.dataframe(pd.DataFrame(detail_rows), use_container_width=True, hide_index=True)
+
+
 def render_upcoming_matches(db_path, registry):
     st.header("📅 Matchs à venir")
     st.write(
@@ -110,6 +226,7 @@ def render_upcoming_matches(db_path, registry):
             "Lance le workflow de synchronisation GitHub Actions ou vérifie "
             "la disponibilité des fichiers de saison OpenFootball."
         )
+        _render_prediction_history(db_path)
         return
 
     display = matches[["match_date", "competition", "home_team", "away_team"]].copy()
@@ -167,7 +284,18 @@ def render_upcoming_matches(db_path, registry):
                         as_of_date=selected.match_date,
                         registry=registry,
                     )
+                    prediction_id = save_prediction(
+                        connection=connection,
+                        match_id=int(selected.id),
+                        competition=selected.competition,
+                        home_team=selected.home_team,
+                        away_team=selected.away_team,
+                        as_of_date=selected.match_date,
+                        result=result,
+                        bookmaker_odds=bookmaker_odds,
+                    )
 
+            st.success(f"Pronostic enregistré dans l'historique (ID {prediction_id}).")
             st.subheader(f"{selected.home_team} — {selected.away_team}")
             st.caption(
                 f"{result['competition']} · Historique arrêté au {result['as_of_date']} "
@@ -250,3 +378,5 @@ def render_upcoming_matches(db_path, registry):
             )
         except Exception as error:
             st.warning(f"Analyse indisponible pour ce match : {error}")
+
+    _render_prediction_history(db_path)
