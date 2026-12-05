@@ -70,6 +70,21 @@ def _expand_market_rows(predictions):
                     if isinstance(profits.get("Betclic"), dict)
                     and market in profits["Betclic"] else None
                 ),
+                "profit_count": sum((
+                    market in profits.get("Winamax", {}),
+                    market in profits.get("Betclic", {}),
+                    market in profits and not isinstance(profits[market], dict),
+                )),
+                "profit_sum": sum(
+                    float(profits[bookmaker][market])
+                    for bookmaker in ("Winamax", "Betclic")
+                    if isinstance(profits.get(bookmaker), dict)
+                    and market in profits[bookmaker]
+                ) + (
+                    float(profits[market])
+                    if market in profits and not isinstance(profits[market], dict)
+                    else 0.0
+                ),
             })
     return pd.DataFrame(rows)
 
@@ -99,9 +114,10 @@ def render_prediction_performance(db_path):
     total_market_forecasts = len(data)
     overall_hit_rate = data["outcome"].mean()
     overall_brier = data["brier"].mean()
-    priced = data.dropna(subset=["profit"])
-    total_profit = priced["profit"].sum() if not priced.empty else None
-    total_roi = priced["profit"].mean() if not priced.empty else None
+    priced = data[data["profit_count"] > 0]
+    total_profit = priced["profit_sum"].sum() if not priced.empty else None
+    total_bets = int(priced["profit_count"].sum()) if not priced.empty else 0
+    total_roi = total_profit / total_bets if total_bets else None
 
     c1, c2, c3, c4, c5 = st.columns(5)
     c1.metric("Pronostics réglés", total_predictions)
@@ -120,7 +136,7 @@ def render_prediction_performance(db_path):
     market_rows = []
     for market, label in MARKET_LABELS.items():
         subset = data[data["market"] == market]
-        priced_subset = subset.dropna(subset=["profit"])
+        priced_subset = subset[subset["profit_count"] > 0]
         if subset.empty:
             market_rows.append({
                 "Marché": label, "Pronostics réglés": 0, "Réussite": "—",
@@ -129,7 +145,9 @@ def render_prediction_performance(db_path):
                 "Profit net (unités)": "—", "ROI": "—",
             })
             continue
-        roi = priced_subset["profit"].mean() if not priced_subset.empty else None
+        market_bets = int(priced_subset["profit_count"].sum()) if not priced_subset.empty else 0
+        market_profit = priced_subset["profit_sum"].sum() if not priced_subset.empty else 0.0
+        roi = market_profit / market_bets if market_bets else None
         market_rows.append({
             "Marché": label,
             "Pronostics réglés": len(subset),
@@ -137,8 +155,8 @@ def render_prediction_performance(db_path):
             "Probabilité moyenne": f"{subset['probability'].mean():.1%}",
             "Résultat réel": f"{subset['outcome'].mean():.1%}",
             "Brier score": f"{subset['brier'].mean():.3f}",
-            "Paris avec cote": len(priced_subset),
-            "Profit net (unités)": f"{priced_subset['profit'].sum():+.2f}" if not priced_subset.empty else "—",
+            "Paris avec cote": market_bets,
+            "Profit net (unités)": f"{market_profit:+.2f}" if market_bets else "—",
             "ROI": f"{roi:.1%}" if roi is not None else "—",
         })
     st.dataframe(pd.DataFrame(market_rows), use_container_width=True, hide_index=True)
