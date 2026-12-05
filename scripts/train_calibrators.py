@@ -8,7 +8,6 @@ Les résultats futurs ne sont donc pas utilisés pour prédire ce match.
 Période d'entraînement : 2016-07-01 à 2025-07-01.
 """
 
-import sqlite3
 import math
 from pathlib import Path
 from collections import defaultdict
@@ -17,6 +16,7 @@ from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR))
+from src.database.postgres import postgres_connection
 from src.statistics import prediction_engine as engine
 from src.statistics.calibration import (
     PlattCalibrator,
@@ -30,7 +30,6 @@ from src.statistics.calibration import (
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
-DB_PATH = ROOT_DIR / "data" / "database" / "football.db"
 MODEL_DIR = ROOT_DIR / "models" / "calibrators"
 
 TRAIN_START = "2016-07-01"
@@ -143,8 +142,8 @@ def load_matches(cursor):
             home_goals,
             away_goals
         FROM matches
-        WHERE match_date >= ?
-          AND match_date < ?
+        WHERE match_date >= %s
+          AND match_date < %s
           AND home_goals IS NOT NULL
           AND away_goals IS NOT NULL
         ORDER BY match_date ASC, id ASC
@@ -297,55 +296,37 @@ def main():
     print("ENTRAÎNEMENT DES CALIBRATEURS PLATT")
     print("=" * 55)
 
-    if not DB_PATH.exists():
-        raise FileNotFoundError(
-            f"Base de données introuvable : {DB_PATH}"
-        )
-
     # Paramètres identiques à la validation précédente.
     engine.RECENT_MATCHES = RECENT_MATCHES
     engine.VENUE_WEIGHT = VENUE_WEIGHT
     engine.GENERAL_WEIGHT = GENERAL_WEIGHT
 
-    connection = sqlite3.connect(DB_PATH)
-
-    try:
+    with postgres_connection() as connection:
         cursor = connection.cursor()
-
         matches = load_matches(cursor)
 
-        print(f"\nMatchs historiques disponibles : {len(matches)}")
+        print(f"\nMatchs historiques disponibles dans Supabase : {len(matches)}")
         print(f"Période : {TRAIN_START} au {TRAIN_END}")
         print(f"Historique utilisé : {RECENT_MATCHES} matchs")
         print(f"Pondération domicile/extérieur : {VENUE_WEIGHT:.0%}")
 
         if not matches:
-            print("Aucun match trouvé.")
+            print("Aucun match trouvé dans la période.")
             return
 
-        data, processed, skipped = build_training_data(
-            cursor,
-            matches
-        )
+        data, processed, skipped = build_training_data(cursor, matches)
 
-        print("\nBILAN DES DONNÉES")
-        print("=" * 55)
-        print(f"Matchs traités : {processed}")
-        print(f"Matchs ignorés : {skipped}")
+    print("\nBILAN DES DONNÉES")
+    print("=" * 55)
+    print(f"Matchs traités : {processed}")
+    print(f"Matchs ignorés : {skipped}")
 
-        registry = train_calibrators(data)
+    registry = train_calibrators(data)
 
-        print("\nRÉSULTAT FINAL")
-        print("=" * 55)
-        print(
-            f"Calibrateurs enregistrés : "
-            f"{len(registry.calibrators)}"
-        )
-
-        print(f"Dossier : {MODEL_DIR}")
-
-    finally:
-        connection.close()
+    print("\nRÉSULTAT FINAL")
+    print("=" * 55)
+    print(f"Calibrateurs enregistrés : {len(registry.calibrators)}")
+    print(f"Dossier : {MODEL_DIR}")
 
 
 if __name__ == "__main__":
