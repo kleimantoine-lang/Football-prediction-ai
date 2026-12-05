@@ -220,7 +220,7 @@ def render_upcoming_matches(db_path, registry):
     col1.metric("Matchs à venir enregistrés", len(matches))
     col2.metric(
         "Prochaine rencontre",
-        matches.iloc[0]["match_date"] if not matches.empty else "Non disponible",
+        matches.iloc[0]["match_date"].isoformat() if not matches.empty else "Non disponible",
     )
 
     st.caption(
