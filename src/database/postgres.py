@@ -37,7 +37,7 @@ def connect_postgres():
     except ImportError as error:
         raise RuntimeError(
             "Dépendance manquante : installe psycopg avec "
-            "'pip install "psycopg[binary]>=3.2,<4"'."
+            "'pip install \"psycopg[binary]>=3.2,<4\"'."
         ) from error
 
     return psycopg.connect(
