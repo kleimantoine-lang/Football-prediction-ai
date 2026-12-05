@@ -1,0 +1,96 @@
+"""Streamlit page for upcoming fixtures and match predictions."""
+import json
+from src.database.postgres import postgres_connection
+
+import pandas as pd
+import streamlit as st
+
+from src.statistics.prediction_history import (
+    ensure_prediction_history_schema,
+    save_prediction,
+)
+from src.statistics.calibrated_prediction import (
+    calculate_value_bets,
+    predict_calibrated_match,
+)
+from src.ui.visual_components import (
+    render_market_card,
+    render_probability_legend,
+)
+
+
+def load_upcoming_matches(db_path, competition=None, limit=250):
+    query = """
+        SELECT m.id, m.match_date, m.competition,
+               home.name AS home_team, away.name AS away_team,
+               m.home_team_id, m.away_team_id
+        FROM matches AS m
+        JOIN teams AS home ON home.id = m.home_team_id
+        JOIN teams AS away ON away.id = m.away_team_id
+        WHERE m.match_date >= CURRENT_DATE
+          AND (m.home_goals IS NULL OR m.away_goals IS NULL
+               OR lower(m.status) IN ('scheduled', 'not started', 'timed'))
+    """
+    params = []
+    if competition and competition != "Tous":
+        query += " AND m.competition = %s"
+        params.append(competition)
+    query += " ORDER BY m.match_date, m.competition, home.name LIMIT %s"
+    params.append(limit)
+
+    with postgres_connection() as connection:
+        with connection.cursor() as cursor:
+            cursor.execute(query, params)
+            rows = cursor.fetchall()
+            columns = [column.name for column in cursor.description]
+        return pd.DataFrame(rows, columns=columns)
+
+
+def load_prediction_for_reanalysis(prediction_id):
+    """Retrieve an existing prediction and its associated match."""
+    query = """
+        SELECT
+            p.id,
+            p.created_at,
+            p.competition,
+            p.home_team,
+            p.away_team,
+            p.as_of_date,
+            p.lambda_home,
+            p.lambda_away,
+            p.raw_probabilities_json,
+            p.calibrated_probabilities_json,
+            p.bookmaker_odds_json,
+            m.id AS match_id,
+            m.match_date,
+            m.home_team_id,
+            m.away_team_id,
+            m.home_goals,
+            m.away_goals,
+            m.status
+        FROM public.prediction_history AS p
+        JOIN public.matches AS m ON m.id = p.match_id
+        WHERE p.id = %s
+    """
+
+    with postgres_connection() as connection:
+        with connection.cursor() as cursor:
+            cursor.execute(query, (int(prediction_id),))
+            row = cursor.fetchone()
+
+    if row is None:
+        return None
+
+    columns = [
+        "id", "created_at", "competition", "home_team", "away_team",
+        "as_of_date", "lambda_home", "lambda_away",
+        "raw_probabilities_json", "calibrated_probabilities_json",
+        "bookmaker_odds_json", "match_id", "match_date",
+        "home_team_id", "away_team_id", "home_goals", "away_goals",
+        "status",
+    ]
+
+    return dict(zip(columns, row))
+
+def _render_team_statistics(result, home_team, away_team):
+    """Affiche les moyennes pondérées et les tailles d'échantillon."""
