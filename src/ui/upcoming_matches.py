@@ -1,6 +1,6 @@
 """Streamlit page for upcoming fixtures and match predictions."""
 import json
-import sqlite3
+from src.database.postgres import postgres_connection
 
 import pandas as pd
 import streamlit as st
@@ -23,19 +23,23 @@ def load_upcoming_matches(db_path, competition=None, limit=250):
         FROM matches AS m
         JOIN teams AS home ON home.id = m.home_team_id
         JOIN teams AS away ON away.id = m.away_team_id
-        WHERE date(m.match_date) >= date('now')
+        WHERE m.match_date >= CURRENT_DATE
           AND (m.home_goals IS NULL OR m.away_goals IS NULL
                OR lower(m.status) IN ('scheduled', 'not started', 'timed'))
     """
     params = []
     if competition and competition != "Tous":
-        query += " AND m.competition = ?"
+        query += " AND m.competition = %s"
         params.append(competition)
-    query += " ORDER BY date(m.match_date), m.competition, home.name LIMIT ?"
+    query += " ORDER BY m.match_date, m.competition, home.name LIMIT %s"
     params.append(limit)
 
-    with sqlite3.connect(db_path) as connection:
-        return pd.read_sql_query(query, connection, params=params)
+    with postgres_connection() as connection:
+        with connection.cursor() as cursor:
+            cursor.execute(query, params)
+            rows = cursor.fetchall()
+            columns = [column.name for column in cursor.description]
+        return pd.DataFrame(rows, columns=columns)
 
 
 def _render_team_statistics(result, home_team, away_team):
@@ -86,26 +90,29 @@ def _render_data_coverage(result):
 
 def _render_prediction_history(db_path):
     """Affiche les prédictions enregistrées et les résultats réellement observés."""
-    with sqlite3.connect(db_path) as connection:
+    with postgres_connection() as connection:
         ensure_prediction_history_schema(connection)
-        rows = connection.execute(
-            """
-            SELECT id, created_at, competition, home_team, away_team,
-                   calibrated_probabilities_json, bookmaker_odds_json,
-                   actual_home_goals, actual_away_goals,
-                   outcomes_json, profit_units_json, settled_at
-            FROM prediction_history
-            ORDER BY id DESC
-            LIMIT 50
-            """
-        ).fetchall()
-        settled_rows = connection.execute(
-            """
-            SELECT calibrated_probabilities_json, outcomes_json, profit_units_json
-            FROM prediction_history
-            WHERE settled_at IS NOT NULL
-            """
-        ).fetchall()
+        with connection.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT id, created_at, competition, home_team, away_team,
+                       calibrated_probabilities_json, bookmaker_odds_json,
+                       actual_home_goals, actual_away_goals,
+                       outcomes_json, profit_units_json, settled_at
+                FROM public.prediction_history
+                ORDER BY id DESC
+                LIMIT 50
+                """
+            )
+            rows = cursor.fetchall()
+            cursor.execute(
+                """
+                SELECT calibrated_probabilities_json, outcomes_json, profit_units_json
+                FROM public.prediction_history
+                WHERE settled_at IS NOT NULL
+                """
+            )
+            settled_rows = cursor.fetchall()
 
     st.markdown("---")
     st.subheader("🗂️ Historique des pronostics")
@@ -180,7 +187,7 @@ def _render_prediction_history(db_path):
         )
         detail_rows.append({
             "ID": prediction_id,
-            "Date du pronostic": created_at.replace("T", " ")[:16],
+            "Date du pronostic": created_at.strftime("%Y-%m-%d %H:%M") if hasattr(created_at, "strftime") else str(created_at)[:16],
             "Championnat": competition,
             "Rencontre": f"{home_team} — {away_team}",
             "Score final": score,
@@ -276,7 +283,7 @@ def render_upcoming_matches(db_path, registry):
 
         try:
             with st.spinner("Analyse des données historiques..."):
-                with sqlite3.connect(db_path) as connection:
+                with postgres_connection() as connection:
                     result = predict_calibrated_match(
                         cursor=connection.cursor(),
                         home_team_id=int(selected.home_team_id),
