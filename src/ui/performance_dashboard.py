@@ -5,6 +5,8 @@ import sqlite3
 import pandas as pd
 import streamlit as st
 
+from src.statistics.prediction_history import ensure_prediction_history_schema
+
 
 MARKET_LABELS = {
     "over_1.5": "Over 1,5",
@@ -16,6 +18,7 @@ MARKET_LABELS = {
 
 def _load_settled_predictions(db_path):
     with sqlite3.connect(db_path) as connection:
+        ensure_prediction_history_schema(connection)
         return pd.read_sql_query(
             """
             SELECT id, created_at, settled_at, competition, home_team, away_team,
@@ -188,6 +191,8 @@ def render_prediction_performance(db_path):
         .reset_index()
     )
     monthly["Marché"] = monthly["market"].map(MARKET_LABELS)
+    monthly_chart = monthly.pivot(index="month", columns="Marché", values="hit_rate")
+    st.line_chart(monthly_chart, y_label="Taux de réussite", x_label="Mois")
     monthly_display = monthly.rename(columns={
         "month": "Mois",
         "predictions": "Pronostics réglés",
