@@ -146,9 +146,16 @@ def _render_prediction_history(db_path):
             if market in outcomes:
                 summary[market]["predictions"] += 1
                 summary[market]["wins"] += int(outcomes[market])
-            if market in profits:
-                summary[market]["priced_bets"] += 1
-                summary[market]["profit"] += float(profits[market])
+            # Current format stores one profit dictionary per bookmaker.
+            # Legacy snapshots stored market -> profit directly.
+            market_profit_values = []
+            for bookmaker_profit in profits.values():
+                if isinstance(bookmaker_profit, dict) and market in bookmaker_profit:
+                    market_profit_values.append(float(bookmaker_profit[market]))
+            if market in profits and not isinstance(profits[market], dict):
+                market_profit_values.append(float(profits[market]))
+            summary[market]["priced_bets"] += len(market_profit_values)
+            summary[market]["profit"] += sum(market_profit_values)
 
     summary_rows = []
     for market, label in market_labels.items():
@@ -200,6 +207,55 @@ def _render_prediction_history(db_path):
 
     st.markdown("#### 🧾 Derniers pronostics enregistrés")
     st.dataframe(pd.DataFrame(detail_rows), use_container_width=True, hide_index=True)
+
+    st.markdown("#### 🗑️ Supprimer un pronostic")
+    st.caption(
+        "La suppression retire uniquement la ligne choisie de l'historique des pronostics. "
+        "Elle ne modifie ni le match, ni les équipes, ni les résultats sportifs."
+    )
+    prediction_options = {
+        (
+            f"#{row[0]} · {row[2]} · {row[3]} — {row[4]} · "
+            f"{row[1].strftime('%d/%m/%Y %H:%M') if hasattr(row[1], 'strftime') else str(row[1])[:16]}"
+        ): int(row[0])
+        for row in rows
+    }
+    selected_prediction_label = st.selectbox(
+        "Pronostic à supprimer",
+        list(prediction_options),
+        key="prediction_to_delete",
+    )
+    selected_prediction_id = prediction_options[selected_prediction_label]
+    confirm_delete = st.checkbox(
+        f"Je confirme la suppression définitive du pronostic #{selected_prediction_id}",
+        key=f"confirm_delete_prediction_{selected_prediction_id}",
+    )
+    if st.button(
+        "Supprimer ce pronostic",
+        type="secondary",
+        disabled=not confirm_delete,
+        key="delete_selected_prediction",
+    ):
+        try:
+            with postgres_connection() as connection:
+                with connection.cursor() as cursor:
+                    cursor.execute(
+                        """
+                        DELETE FROM public.prediction_history
+                        WHERE id = %s
+                        RETURNING id
+                        """,
+                        (selected_prediction_id,),
+                    )
+                    deleted = cursor.fetchone()
+                connection.commit()
+            if deleted:
+                st.success(f"Pronostic #{deleted[0]} supprimé de l'historique.")
+                st.rerun()
+            else:
+                st.warning("Ce pronostic n'existe déjà plus dans l'historique.")
+        except Exception as error:
+            st.error(f"Suppression impossible : {error}")
 
 
 def render_upcoming_matches(db_path, registry):
@@ -260,10 +316,11 @@ def render_upcoming_matches(db_path, registry):
     selected_label = st.selectbox("Rencontre", list(options))
     selected = options[selected_label]
 
-    st.markdown("#### 💶 Cotes du bookmaker (facultatif)")
+    st.markdown("#### 💶 Cotes bookmakers (facultatif)")
     st.caption(
-        "Recopie les cotes affichées chez ton bookmaker. Le site ne les récupère pas automatiquement. "
-        "Laisse 0 si tu ne les as pas : les probabilités seront tout de même calculées."
+        "Saisis les cotes décimales disponibles chez Winamax et Betclic. "
+        "Laisse 0,00 lorsqu'une cote n'est pas disponible. "
+        "Aucune cote n'est récupérée automatiquement."
     )
     market_labels = {
         "over_1.5": "Over 1,5 buts",
@@ -271,19 +328,22 @@ def render_upcoming_matches(db_path, registry):
         "over_3.5": "Over 3,5 buts",
         "btts": "BTTS — Oui",
     }
-    odds_columns = st.columns(2)
     bookmaker_odds = {}
-    for index, (market, label) in enumerate(market_labels.items()):
-        with odds_columns[index % 2]:
-            bookmaker_odds[market] = st.number_input(
-                f"Cote {label}",
-                min_value=0.0,
-                max_value=1000.0,
-                value=0.0,
-                step=0.05,
-                format="%.2f",
-                key=f"bookmaker_odds_{selected.id}_{market}",
-            )
+    bookmaker_columns = st.columns(2)
+    for bookmaker, column in zip(("Winamax", "Betclic"), bookmaker_columns):
+        with column:
+            st.markdown(f"**{bookmaker}**")
+            bookmaker_odds[bookmaker] = {}
+            for market, label in market_labels.items():
+                bookmaker_odds[bookmaker][market] = st.number_input(
+                    f"{label}",
+                    min_value=0.0,
+                    max_value=1000.0,
+                    value=0.0,
+                    step=0.05,
+                    format="%.2f",
+                    key=f"odds_{bookmaker.lower()}_{selected.id}_{market}",
+                )
 
     if st.button("Calculer les probabilités", type="primary", use_container_width=True):
         if registry is None:
@@ -345,17 +405,31 @@ def render_upcoming_matches(db_path, registry):
                 "over_3.5": "Plus de 3,5 buts",
                 "btts": "Les deux équipes marquent (BTTS)",
             }
-            value_results = calculate_value_bets(
-                result["calibrated_probabilities"],
-                bookmaker_odds,
-            )
+            bookmaker_value_results = {
+                bookmaker: calculate_value_bets(
+                    result["calibrated_probabilities"],
+                    odds_by_market,
+                )
+                for bookmaker, odds_by_market in bookmaker_odds.items()
+            }
+
+            # Meilleure opportunité disponible pour chaque marché
+            best_value_by_market = {}
+            for bookmaker, market_results in bookmaker_value_results.items():
+                for market, value in market_results.items():
+                    current = best_value_by_market.get(market)
+                    if current is None or value["expected_value"] > current["expected_value"]:
+                        best_value_by_market[market] = value
+
+            # Présentation visuelle des probabilités
             for market, label in labels.items():
                 render_market_card(
                     market,
                     label,
                     result["calibrated_probabilities"][market],
-                    value_results.get(market),
+                    best_value_by_market.get(market),
                 )
+
             render_probability_legend()
 
             with st.expander("Comparer toutes les estimations"):
@@ -366,6 +440,7 @@ def render_upcoming_matches(db_path, registry):
                         "Estimation brute": result["raw_probabilities"][market],
                         "Estimation calibrée": result["calibrated_probabilities"][market],
                     })
+
                 comparison = pd.DataFrame(rows)
                 st.dataframe(
                     comparison.style.format({
@@ -376,6 +451,58 @@ def render_upcoming_matches(db_path, registry):
                     hide_index=True,
                 )
 
+            # Comparaison des bookmakers
+            st.markdown("---")
+            st.subheader("💎 Comparaison Winamax / Betclic")
+
+            value_rows = []
+            for bookmaker, market_results in bookmaker_value_results.items():
+                for market, value in market_results.items():
+                    value_rows.append({
+                        "Bookmaker": bookmaker,
+                        "Marché": labels[market],
+                        "Cote proposée": f"{value['bookmaker_odds']:.2f}",
+                        "Cote juste modèle": f"{value['fair_odds']:.2f}",
+                        "Probabilité implicite": f"{value['implied_probability']:.1%}",
+                        "Écart modèle / cote": f"{value['probability_edge'] * 100:+.1f} pts",
+                        "EV théorique": f"{value['expected_value'] * 100:+.1f}%",
+                        "Indicateur": value["value_label"],
+                    })
+
+            if value_rows:
+                value_frame = pd.DataFrame(value_rows)
+                st.dataframe(
+                    value_frame,
+                    use_container_width=True,
+                    hide_index=True,
+                )
+
+                best_rows = (
+                    value_frame.assign(
+                        _odds=value_frame["Cote proposée"].astype(float)
+                    )
+                    .sort_values("_odds", ascending=False)
+                    .drop_duplicates("Marché")
+                )
+
+                st.markdown("**Meilleure cote saisie par marché**")
+                st.dataframe(
+                    best_rows[
+                        ["Marché", "Bookmaker", "Cote proposée", "EV théorique"]
+                    ],
+                    use_container_width=True,
+                    hide_index=True,
+                )
+
+                st.caption(
+                    "EV = probabilité calibrée × cote − 1, avant prise en compte "
+                    "de la marge globale du bookmaker et de l'incertitude du modèle. "
+                    "Les seuils sont des repères internes, pas une garantie."
+                )
+            else:
+                st.info(
+                    "Saisis au moins une cote supérieure à 1,00 chez Winamax ou Betclic."
+                )
             st.warning(
                 "La valeur attendue dépend de la justesse des probabilités du modèle. "
                 "Les cotes saisies ne sont pas vérifiées automatiquement et la marge du bookmaker "
