@@ -1,6 +1,6 @@
-"""Performance dashboard based on predictions actually settled in SQLite."""
+"""Performance dashboard based on predictions settled in Supabase."""
 import json
-import sqlite3
+from src.database.postgres import postgres_connection
 
 import pandas as pd
 import streamlit as st
@@ -17,18 +17,21 @@ MARKET_LABELS = {
 
 
 def _load_settled_predictions(db_path):
-    with sqlite3.connect(db_path) as connection:
+    with postgres_connection() as connection:
         ensure_prediction_history_schema(connection)
-        return pd.read_sql_query(
-            """
-            SELECT id, created_at, settled_at, competition, home_team, away_team,
-                   calibrated_probabilities_json, outcomes_json, profit_units_json
-            FROM prediction_history
-            WHERE settled_at IS NOT NULL
-            ORDER BY settled_at
-            """,
-            connection,
-        )
+        with connection.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT id, created_at, settled_at, competition, home_team, away_team,
+                       calibrated_probabilities_json, outcomes_json, profit_units_json
+                FROM public.prediction_history
+                WHERE settled_at IS NOT NULL
+                ORDER BY settled_at
+                """
+            )
+            rows = cursor.fetchall()
+            columns = [column.name for column in cursor.description]
+        return pd.DataFrame(rows, columns=columns)
 
 
 def _expand_market_rows(predictions):
