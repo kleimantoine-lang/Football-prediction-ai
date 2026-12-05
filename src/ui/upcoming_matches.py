@@ -438,6 +438,30 @@ def render_upcoming_matches(db_path, registry):
             if old_prediction["home_goals"] is not None and old_prediction["away_goals"] is not None:
                 st.markdown(f"**Score réel :** {old_prediction['home_goals']} - {old_prediction['away_goals']}")
 
+        with st.expander("📊 Statistiques historiques détaillées"):
+            st.caption(
+                "Les anciennes prédictions ne conservaient pas les diagnostics détaillés. "
+                "Ces statistiques sont donc reconstruites à partir des résultats enregistrés "
+                "avant la date de référence, avec le moteur actuel. Les probabilités affichées "
+                "plus haut restent celles de l’instantané original."
+            )
+            if registry is None:
+                st.warning("Les calibrateurs ne sont pas disponibles pour reconstruire les diagnostics.")
+            else:
+                try:
+                    with postgres_connection() as connection:
+                        reconstructed = predict_calibrated_match(
+                            cursor=connection.cursor(),
+                            home_team_id=int(old_prediction["home_team_id"]),
+                            away_team_id=int(old_prediction["away_team_id"]),
+                            competition=old_prediction["competition"],
+                            as_of_date=old_prediction["as_of_date"],
+                            registry=registry,
+                        )
+                    _render_team_statistics(reconstructed, old_prediction["home_team"], old_prediction["away_team"])
+                    _render_data_coverage(reconstructed)
+                except Exception as error:
+                    st.warning(f"Diagnostics historiques indisponibles : {error}")
         match_date = pd.Timestamp(old_prediction["match_date"]).date()
         today = pd.Timestamp.now().date()
         match_finished = (
