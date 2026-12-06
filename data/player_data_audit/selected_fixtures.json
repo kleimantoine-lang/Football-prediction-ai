@@ -1,0 +1,2002 @@
+[
+  {
+    "fixture_id": 1208021,
+    "date": "2024-08-16T19:00:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Manchester United",
+    "away": "Fulham"
+  },
+  {
+    "fixture_id": 1208029,
+    "date": "2024-08-18T15:30:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Chelsea",
+    "away": "Manchester City"
+  },
+  {
+    "fixture_id": 1208034,
+    "date": "2024-08-24T14:00:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Crystal Palace",
+    "away": "West Ham"
+  },
+  {
+    "fixture_id": 1208042,
+    "date": "2024-08-31T14:00:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Brentford",
+    "away": "Southampton"
+  },
+  {
+    "fixture_id": 1208055,
+    "date": "2024-09-14T14:00:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Fulham",
+    "away": "West Ham"
+  },
+  {
+    "fixture_id": 1208060,
+    "date": "2024-09-15T15:30:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Wolves",
+    "away": "Newcastle"
+  },
+  {
+    "fixture_id": 1208061,
+    "date": "2024-09-21T14:00:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Aston Villa",
+    "away": "Wolves"
+  },
+  {
+    "fixture_id": 1208073,
+    "date": "2024-09-28T14:00:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Brentford",
+    "away": "West Ham"
+  },
+  {
+    "fixture_id": 1208088,
+    "date": "2024-10-05T14:00:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Leicester",
+    "away": "Bournemouth"
+  },
+  {
+    "fixture_id": 1208099,
+    "date": "2024-10-19T11:30:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Tottenham",
+    "away": "West Ham"
+  },
+  {
+    "fixture_id": 1208100,
+    "date": "2024-10-20T13:00:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Wolves",
+    "away": "Manchester City"
+  },
+  {
+    "fixture_id": 1208109,
+    "date": "2024-10-26T16:30:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Everton",
+    "away": "Fulham"
+  },
+  {
+    "fixture_id": 1208120,
+    "date": "2024-11-02T15:00:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Southampton",
+    "away": "Everton"
+  },
+  {
+    "fixture_id": 1208131,
+    "date": "2024-11-09T15:00:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "West Ham",
+    "away": "Everton"
+  },
+  {
+    "fixture_id": 1208129,
+    "date": "2024-11-10T14:00:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Nottingham Forest",
+    "away": "Newcastle"
+  },
+  {
+    "fixture_id": 1208140,
+    "date": "2024-11-23T17:30:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Manchester City",
+    "away": "Tottenham"
+  },
+  {
+    "fixture_id": 1208149,
+    "date": "2024-11-30T15:00:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Nottingham Forest",
+    "away": "Ipswich"
+  },
+  {
+    "fixture_id": 1208159,
+    "date": "2024-12-03T20:15:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Leicester",
+    "away": "West Ham"
+  },
+  {
+    "fixture_id": 1208153,
+    "date": "2024-12-05T20:15:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Bournemouth",
+    "away": "Tottenham"
+  },
+  {
+    "fixture_id": 1208171,
+    "date": "2024-12-08T16:30:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Tottenham",
+    "away": "Chelsea"
+  },
+  {
+    "fixture_id": 1208178,
+    "date": "2024-12-15T16:30:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Manchester City",
+    "away": "Manchester United"
+  },
+  {
+    "fixture_id": 1208188,
+    "date": "2024-12-21T15:00:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Ipswich",
+    "away": "Newcastle"
+  },
+  {
+    "fixture_id": 1208199,
+    "date": "2024-12-26T15:00:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Newcastle",
+    "away": "Aston Villa"
+  },
+  {
+    "fixture_id": 1208194,
+    "date": "2024-12-27T20:15:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Arsenal",
+    "away": "Ipswich"
+  },
+  {
+    "fixture_id": 1208203,
+    "date": "2024-12-30T19:45:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Aston Villa",
+    "away": "Brighton"
+  },
+  {
+    "fixture_id": 1208216,
+    "date": "2025-01-04T15:00:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Crystal Palace",
+    "away": "Chelsea"
+  },
+  {
+    "fixture_id": 1208224,
+    "date": "2025-01-14T19:30:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Brentford",
+    "away": "Manchester City"
+  },
+  {
+    "fixture_id": 1208240,
+    "date": "2025-01-18T12:30:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Newcastle",
+    "away": "Bournemouth"
+  },
+  {
+    "fixture_id": 1208237,
+    "date": "2025-01-19T16:30:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Ipswich",
+    "away": "Manchester City"
+  },
+  {
+    "fixture_id": 1208249,
+    "date": "2025-01-25T17:30:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Manchester City",
+    "away": "Chelsea"
+  },
+  {
+    "fixture_id": 1208257,
+    "date": "2025-02-01T15:00:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Everton",
+    "away": "Leicester"
+  },
+  {
+    "fixture_id": 1208264,
+    "date": "2025-02-14T20:00:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Brighton",
+    "away": "Chelsea"
+  },
+  {
+    "fixture_id": 1208268,
+    "date": "2025-02-16T14:00:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Liverpool",
+    "away": "Wolves"
+  },
+  {
+    "fixture_id": 1208282,
+    "date": "2025-02-22T15:00:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Southampton",
+    "away": "Brighton"
+  },
+  {
+    "fixture_id": 1208289,
+    "date": "2025-02-25T19:30:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Crystal Palace",
+    "away": "Aston Villa"
+  },
+  {
+    "fixture_id": 1208299,
+    "date": "2025-03-08T12:30:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Nottingham Forest",
+    "away": "Manchester City"
+  },
+  {
+    "fixture_id": 1208295,
+    "date": "2025-03-09T14:00:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Chelsea",
+    "away": "Leicester"
+  },
+  {
+    "fixture_id": 1208307,
+    "date": "2025-03-16T13:30:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Fulham",
+    "away": "Tottenham"
+  },
+  {
+    "fixture_id": 1208321,
+    "date": "2025-04-02T18:45:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Southampton",
+    "away": "Crystal Palace"
+  },
+  {
+    "fixture_id": 1208328,
+    "date": "2025-04-05T14:00:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Ipswich",
+    "away": "Wolves"
+  },
+  {
+    "fixture_id": 1208338,
+    "date": "2025-04-12T11:30:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Manchester City",
+    "away": "Crystal Palace"
+  },
+  {
+    "fixture_id": 1208339,
+    "date": "2025-04-13T15:30:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Newcastle",
+    "away": "Manchester United"
+  },
+  {
+    "fixture_id": 1208350,
+    "date": "2025-04-20T13:00:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Manchester United",
+    "away": "Wolves"
+  },
+  {
+    "fixture_id": 1208359,
+    "date": "2025-04-26T14:00:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Newcastle",
+    "away": "Ipswich"
+  },
+  {
+    "fixture_id": 1208371,
+    "date": "2025-05-02T19:00:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Manchester City",
+    "away": "Wolves"
+  },
+  {
+    "fixture_id": 1208367,
+    "date": "2025-05-04T15:30:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Chelsea",
+    "away": "Liverpool"
+  },
+  {
+    "fixture_id": 1208377,
+    "date": "2025-05-11T13:15:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Manchester United",
+    "away": "West Ham"
+  },
+  {
+    "fixture_id": 1208390,
+    "date": "2025-05-18T14:00:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Leicester",
+    "away": "Ipswich"
+  },
+  {
+    "fixture_id": 1208398,
+    "date": "2025-05-25T15:00:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Newcastle",
+    "away": "Everton"
+  },
+  {
+    "fixture_id": 1208399,
+    "date": "2025-05-25T15:00:00+00:00",
+    "league": "Premier League",
+    "league_id": 39,
+    "home": "Nottingham Forest",
+    "away": "Chelsea"
+  },
+  {
+    "fixture_id": 1208494,
+    "date": "2024-08-15T17:00:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Athletic Club",
+    "away": "Getafe"
+  },
+  {
+    "fixture_id": 1212910,
+    "date": "2024-08-19T17:00:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Valladolid",
+    "away": "Espanyol"
+  },
+  {
+    "fixture_id": 1208505,
+    "date": "2024-08-24T19:30:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Getafe",
+    "away": "Rayo Vallecano"
+  },
+  {
+    "fixture_id": 1208512,
+    "date": "2024-08-28T17:00:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Athletic Club",
+    "away": "Valencia"
+  },
+  {
+    "fixture_id": 1212913,
+    "date": "2024-08-31T17:15:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Espanyol",
+    "away": "Rayo Vallecano"
+  },
+  {
+    "fixture_id": 1208531,
+    "date": "2024-09-13T19:00:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Real Betis",
+    "away": "Leganes"
+  },
+  {
+    "fixture_id": 1208534,
+    "date": "2024-09-15T16:30:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Las Palmas",
+    "away": "Athletic Club"
+  },
+  {
+    "fixture_id": 1208547,
+    "date": "2024-09-21T14:15:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Osasuna",
+    "away": "Las Palmas"
+  },
+  {
+    "fixture_id": 1208555,
+    "date": "2024-09-24T17:00:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Valencia",
+    "away": "Osasuna"
+  },
+  {
+    "fixture_id": 1208562,
+    "date": "2024-09-27T19:00:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Valladolid",
+    "away": "Mallorca"
+  },
+  {
+    "fixture_id": 1212917,
+    "date": "2024-09-29T16:30:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Real Betis",
+    "away": "Espanyol"
+  },
+  {
+    "fixture_id": 1208567,
+    "date": "2024-10-05T19:00:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Real Madrid",
+    "away": "Villarreal"
+  },
+  {
+    "fixture_id": 1208578,
+    "date": "2024-10-19T16:30:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Girona",
+    "away": "Real Sociedad"
+  },
+  {
+    "fixture_id": 1208591,
+    "date": "2024-10-26T12:00:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Valladolid",
+    "away": "Villarreal"
+  },
+  {
+    "fixture_id": 1208590,
+    "date": "2024-10-27T20:00:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Real Sociedad",
+    "away": "Osasuna"
+  },
+  {
+    "fixture_id": 1208593,
+    "date": "2024-11-03T20:00:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Athletic Club",
+    "away": "Real Betis"
+  },
+  {
+    "fixture_id": 1208603,
+    "date": "2024-11-10T17:30:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Getafe",
+    "away": "Girona"
+  },
+  {
+    "fixture_id": 1212923,
+    "date": "2024-11-23T17:30:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Girona",
+    "away": "Espanyol"
+  },
+  {
+    "fixture_id": 1208622,
+    "date": "2024-11-30T15:15:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Alaves",
+    "away": "Leganes"
+  },
+  {
+    "fixture_id": 1208661,
+    "date": "2024-12-03T18:00:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Mallorca",
+    "away": "Barcelona"
+  },
+  {
+    "fixture_id": 1208629,
+    "date": "2024-12-08T15:15:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Athletic Club",
+    "away": "Villarreal"
+  },
+  {
+    "fixture_id": 1208643,
+    "date": "2024-12-14T17:30:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Sevilla",
+    "away": "Celta Vigo"
+  },
+  {
+    "fixture_id": 1212922,
+    "date": "2024-12-18T20:30:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Espanyol",
+    "away": "Valencia"
+  },
+  {
+    "fixture_id": 1212927,
+    "date": "2024-12-22T17:30:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Las Palmas",
+    "away": "Espanyol"
+  },
+  {
+    "fixture_id": 1208659,
+    "date": "2025-01-11T20:00:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Sevilla",
+    "away": "Valencia"
+  },
+  {
+    "fixture_id": 1208673,
+    "date": "2025-01-18T17:30:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Real Betis",
+    "away": "Alaves"
+  },
+  {
+    "fixture_id": 1208679,
+    "date": "2025-01-25T13:00:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Mallorca",
+    "away": "Real Betis"
+  },
+  {
+    "fixture_id": 1208678,
+    "date": "2025-01-27T20:00:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Alaves",
+    "away": "Celta Vigo"
+  },
+  {
+    "fixture_id": 1208686,
+    "date": "2025-02-02T17:30:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Osasuna",
+    "away": "Real Sociedad"
+  },
+  {
+    "fixture_id": 1208697,
+    "date": "2025-02-08T20:00:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Real Madrid",
+    "away": "Atletico Madrid"
+  },
+  {
+    "fixture_id": 1208704,
+    "date": "2025-02-15T15:15:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Osasuna",
+    "away": "Real Madrid"
+  },
+  {
+    "fixture_id": 1208711,
+    "date": "2025-02-21T20:00:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Celta Vigo",
+    "away": "Osasuna"
+  },
+  {
+    "fixture_id": 1208718,
+    "date": "2025-02-23T20:00:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Real Sociedad",
+    "away": "Leganes"
+  },
+  {
+    "fixture_id": 1208725,
+    "date": "2025-03-02T13:00:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Leganes",
+    "away": "Getafe"
+  },
+  {
+    "fixture_id": 1208736,
+    "date": "2025-03-09T15:15:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Real Madrid",
+    "away": "Rayo Vallecano"
+  },
+  {
+    "fixture_id": 1208744,
+    "date": "2025-03-15T17:30:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Villarreal",
+    "away": "Real Madrid"
+  },
+  {
+    "fixture_id": 1208729,
+    "date": "2025-03-27T20:00:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Barcelona",
+    "away": "Osasuna"
+  },
+  {
+    "fixture_id": 1208753,
+    "date": "2025-03-30T16:30:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Valencia",
+    "away": "Mallorca"
+  },
+  {
+    "fixture_id": 1208757,
+    "date": "2025-04-06T12:00:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Las Palmas",
+    "away": "Real Sociedad"
+  },
+  {
+    "fixture_id": 1212940,
+    "date": "2025-04-12T16:30:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Celta Vigo",
+    "away": "Espanyol"
+  },
+  {
+    "fixture_id": 1212941,
+    "date": "2025-04-18T19:00:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Espanyol",
+    "away": "Getafe"
+  },
+  {
+    "fixture_id": 1208775,
+    "date": "2025-04-20T19:00:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Real Madrid",
+    "away": "Athletic Club"
+  },
+  {
+    "fixture_id": 1208790,
+    "date": "2025-04-24T17:00:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Leganes",
+    "away": "Girona"
+  },
+  {
+    "fixture_id": 1208792,
+    "date": "2025-05-03T16:30:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Las Palmas",
+    "away": "Valencia"
+  },
+  {
+    "fixture_id": 1208806,
+    "date": "2025-05-09T19:00:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Las Palmas",
+    "away": "Rayo Vallecano"
+  },
+  {
+    "fixture_id": 1208808,
+    "date": "2025-05-11T16:30:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Athletic Club",
+    "away": "Alaves"
+  },
+  {
+    "fixture_id": 1208811,
+    "date": "2025-05-15T17:00:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Osasuna",
+    "away": "Atletico Madrid"
+  },
+  {
+    "fixture_id": 1208824,
+    "date": "2025-05-18T17:00:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Sevilla",
+    "away": "Real Madrid"
+  },
+  {
+    "fixture_id": 1208829,
+    "date": "2025-05-24T14:15:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Real Madrid",
+    "away": "Real Sociedad"
+  },
+  {
+    "fixture_id": 1208827,
+    "date": "2025-05-25T19:00:00+00:00",
+    "league": "Liga",
+    "league_id": 140,
+    "home": "Athletic Club",
+    "away": "Barcelona"
+  },
+  {
+    "fixture_id": 1223598,
+    "date": "2024-08-17T16:30:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Genoa",
+    "away": "Inter"
+  },
+  {
+    "fixture_id": 1223602,
+    "date": "2024-08-19T16:30:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Lecce",
+    "away": "Atalanta"
+  },
+  {
+    "fixture_id": 1223613,
+    "date": "2024-08-25T16:30:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Torino",
+    "away": "Atalanta"
+  },
+  {
+    "fixture_id": 1223621,
+    "date": "2024-08-31T16:30:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Lecce",
+    "away": "Cagliari"
+  },
+  {
+    "fixture_id": 1223628,
+    "date": "2024-09-14T16:00:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Empoli",
+    "away": "Juventus"
+  },
+  {
+    "fixture_id": 1223630,
+    "date": "2024-09-16T18:45:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Lazio",
+    "away": "Hellas Verona"
+  },
+  {
+    "fixture_id": 1223642,
+    "date": "2024-09-22T13:00:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Monza",
+    "away": "Bologna"
+  },
+  {
+    "fixture_id": 1223653,
+    "date": "2024-09-29T10:30:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Torino",
+    "away": "Lazio"
+  },
+  {
+    "fixture_id": 1223664,
+    "date": "2024-10-05T13:00:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Udinese",
+    "away": "Lecce"
+  },
+  {
+    "fixture_id": 1223668,
+    "date": "2024-10-19T13:00:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Genoa",
+    "away": "Bologna"
+  },
+  {
+    "fixture_id": 1223665,
+    "date": "2024-10-20T16:00:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Cagliari",
+    "away": "Torino"
+  },
+  {
+    "fixture_id": 1223679,
+    "date": "2024-10-27T13:00:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Lazio",
+    "away": "Genoa"
+  },
+  {
+    "fixture_id": 1223694,
+    "date": "2024-10-30T17:30:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Venezia",
+    "away": "Udinese"
+  },
+  {
+    "fixture_id": 1223700,
+    "date": "2024-11-02T19:45:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Monza",
+    "away": "AC Milan"
+  },
+  {
+    "fixture_id": 1223699,
+    "date": "2024-11-04T19:45:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Lazio",
+    "away": "Cagliari"
+  },
+  {
+    "fixture_id": 1223707,
+    "date": "2024-11-10T14:00:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Fiorentina",
+    "away": "Hellas Verona"
+  },
+  {
+    "fixture_id": 1223715,
+    "date": "2024-11-24T14:00:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Como",
+    "away": "Fiorentina"
+  },
+  {
+    "fixture_id": 1223730,
+    "date": "2024-11-30T17:00:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "AC Milan",
+    "away": "Empoli"
+  },
+  {
+    "fixture_id": 1223735,
+    "date": "2024-12-06T19:45:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Atalanta",
+    "away": "AC Milan"
+  },
+  {
+    "fixture_id": 1223741,
+    "date": "2024-12-09T19:45:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Monza",
+    "away": "Udinese"
+  },
+  {
+    "fixture_id": 1223747,
+    "date": "2024-12-15T17:00:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Como",
+    "away": "AS Roma"
+  },
+  {
+    "fixture_id": 1223762,
+    "date": "2024-12-22T11:30:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "AS Roma",
+    "away": "Parma"
+  },
+  {
+    "fixture_id": 1223766,
+    "date": "2024-12-28T17:00:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Cagliari",
+    "away": "Inter"
+  },
+  {
+    "fixture_id": 1223784,
+    "date": "2025-01-04T14:00:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Venezia",
+    "away": "Empoli"
+  },
+  {
+    "fixture_id": 1223793,
+    "date": "2025-01-11T14:00:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Udinese",
+    "away": "Atalanta"
+  },
+  {
+    "fixture_id": 1223791,
+    "date": "2025-01-12T19:45:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Napoli",
+    "away": "Hellas Verona"
+  },
+  {
+    "fixture_id": 1223795,
+    "date": "2025-01-18T19:45:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Atalanta",
+    "away": "Napoli"
+  },
+  {
+    "fixture_id": 1223805,
+    "date": "2025-01-25T14:00:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Como",
+    "away": "Atalanta"
+  },
+  {
+    "fixture_id": 1223807,
+    "date": "2025-01-27T19:45:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Genoa",
+    "away": "Monza"
+  },
+  {
+    "fixture_id": 1223818,
+    "date": "2025-02-02T14:00:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Fiorentina",
+    "away": "Genoa"
+  },
+  {
+    "fixture_id": 1223833,
+    "date": "2025-02-08T19:45:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Torino",
+    "away": "Genoa"
+  },
+  {
+    "fixture_id": 1223835,
+    "date": "2025-02-15T14:00:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Atalanta",
+    "away": "Cagliari"
+  },
+  {
+    "fixture_id": 1223838,
+    "date": "2025-02-17T19:45:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Genoa",
+    "away": "Venezia"
+  },
+  {
+    "fixture_id": 1223848,
+    "date": "2025-02-23T14:00:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Hellas Verona",
+    "away": "Fiorentina"
+  },
+  {
+    "fixture_id": 1223864,
+    "date": "2025-03-01T19:45:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Udinese",
+    "away": "Parma"
+  },
+  {
+    "fixture_id": 1223874,
+    "date": "2025-03-08T14:00:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Parma",
+    "away": "Torino"
+  },
+  {
+    "fixture_id": 1223870,
+    "date": "2025-03-09T19:45:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Juventus",
+    "away": "Atalanta"
+  },
+  {
+    "fixture_id": 1223876,
+    "date": "2025-03-16T14:00:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Bologna",
+    "away": "Lazio"
+  },
+  {
+    "fixture_id": 1223885,
+    "date": "2025-03-30T10:30:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Cagliari",
+    "away": "Monza"
+  },
+  {
+    "fixture_id": 1223902,
+    "date": "2025-04-05T16:00:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Parma",
+    "away": "Inter"
+  },
+  {
+    "fixture_id": 1223896,
+    "date": "2025-04-07T18:45:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Bologna",
+    "away": "Napoli"
+  },
+  {
+    "fixture_id": 1223906,
+    "date": "2025-04-13T16:00:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Como",
+    "away": "Torino"
+  },
+  {
+    "fixture_id": 1223920,
+    "date": "2025-04-20T18:45:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "AC Milan",
+    "away": "Atalanta"
+  },
+  {
+    "fixture_id": 1223929,
+    "date": "2025-04-27T13:00:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Inter",
+    "away": "AS Roma"
+  },
+  {
+    "fixture_id": 1223944,
+    "date": "2025-05-02T18:45:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Torino",
+    "away": "Venezia"
+  },
+  {
+    "fixture_id": 1223935,
+    "date": "2025-05-04T18:45:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Bologna",
+    "away": "Juventus"
+  },
+  {
+    "fixture_id": 1223952,
+    "date": "2025-05-11T16:00:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Torino",
+    "away": "Inter"
+  },
+  {
+    "fixture_id": 1223956,
+    "date": "2025-05-18T18:45:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Fiorentina",
+    "away": "Bologna"
+  },
+  {
+    "fixture_id": 1223967,
+    "date": "2025-05-23T18:45:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Como",
+    "away": "Inter"
+  },
+  {
+    "fixture_id": 1223974,
+    "date": "2025-05-25T18:45:00+00:00",
+    "league": "Serie A",
+    "league_id": 135,
+    "home": "Venezia",
+    "away": "Juventus"
+  },
+  {
+    "fixture_id": 1223975,
+    "date": "2024-08-23T18:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "Borussia Mönchengladbach",
+    "away": "Bayer Leverkusen"
+  },
+  {
+    "fixture_id": 1223977,
+    "date": "2024-08-24T16:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "Borussia Dortmund",
+    "away": "Eintracht Frankfurt"
+  },
+  {
+    "fixture_id": 1223991,
+    "date": "2024-08-31T13:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "VfL Bochum",
+    "away": "Borussia Mönchengladbach"
+  },
+  {
+    "fixture_id": 1223996,
+    "date": "2024-09-14T13:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "SC Freiburg",
+    "away": "VfL Bochum"
+  },
+  {
+    "fixture_id": 1223997,
+    "date": "2024-09-15T13:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "FC Augsburg",
+    "away": "FC St. Pauli"
+  },
+  {
+    "fixture_id": 1224008,
+    "date": "2024-09-21T13:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "Union Berlin",
+    "away": "1899 Hoffenheim"
+  },
+  {
+    "fixture_id": 1224016,
+    "date": "2024-09-28T13:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "VfL Wolfsburg",
+    "away": "VfB Stuttgart"
+  },
+  {
+    "fixture_id": 1224014,
+    "date": "2024-09-29T15:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "1899 Hoffenheim",
+    "away": "Werder Bremen"
+  },
+  {
+    "fixture_id": 1224028,
+    "date": "2024-10-05T16:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "FC St. Pauli",
+    "away": "FSV Mainz 05"
+  },
+  {
+    "fixture_id": 1224036,
+    "date": "2024-10-19T13:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "Borussia Mönchengladbach",
+    "away": "1. FC Heidenheim"
+  },
+  {
+    "fixture_id": 1224043,
+    "date": "2024-10-25T18:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "FSV Mainz 05",
+    "away": "Borussia Mönchengladbach"
+  },
+  {
+    "fixture_id": 1224045,
+    "date": "2024-10-27T14:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "VfL Bochum",
+    "away": "Bayern München"
+  },
+  {
+    "fixture_id": 1224051,
+    "date": "2024-11-02T14:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "1899 Hoffenheim",
+    "away": "FC St. Pauli"
+  },
+  {
+    "fixture_id": 1224062,
+    "date": "2024-11-08T19:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "Union Berlin",
+    "away": "SC Freiburg"
+  },
+  {
+    "fixture_id": 1224056,
+    "date": "2024-11-10T16:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "VfB Stuttgart",
+    "away": "Eintracht Frankfurt"
+  },
+  {
+    "fixture_id": 1224065,
+    "date": "2024-11-23T14:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "Bayer Leverkusen",
+    "away": "1. FC Heidenheim"
+  },
+  {
+    "fixture_id": 1224078,
+    "date": "2024-11-30T14:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "SC Freiburg",
+    "away": "Borussia Mönchengladbach"
+  },
+  {
+    "fixture_id": 1224076,
+    "date": "2024-12-01T16:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "1. FC Heidenheim",
+    "away": "Eintracht Frankfurt"
+  },
+  {
+    "fixture_id": 1224091,
+    "date": "2024-12-07T14:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "Holstein Kiel",
+    "away": "RB Leipzig"
+  },
+  {
+    "fixture_id": 1224097,
+    "date": "2024-12-14T14:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "FSV Mainz 05",
+    "away": "Bayern München"
+  },
+  {
+    "fixture_id": 1224092,
+    "date": "2024-12-15T18:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "RB Leipzig",
+    "away": "Eintracht Frankfurt"
+  },
+  {
+    "fixture_id": 1224101,
+    "date": "2024-12-21T17:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "Bayer Leverkusen",
+    "away": "SC Freiburg"
+  },
+  {
+    "fixture_id": 1224112,
+    "date": "2025-01-11T14:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "1899 Hoffenheim",
+    "away": "VfL Wolfsburg"
+  },
+  {
+    "fixture_id": 1224127,
+    "date": "2025-01-14T17:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "Holstein Kiel",
+    "away": "Borussia Dortmund"
+  },
+  {
+    "fixture_id": 1224123,
+    "date": "2025-01-15T19:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "Werder Bremen",
+    "away": "1. FC Heidenheim"
+  },
+  {
+    "fixture_id": 1224132,
+    "date": "2025-01-18T14:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "1. FC Heidenheim",
+    "away": "FC St. Pauli"
+  },
+  {
+    "fixture_id": 1224140,
+    "date": "2025-01-25T14:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "SC Freiburg",
+    "away": "Bayern München"
+  },
+  {
+    "fixture_id": 1224139,
+    "date": "2025-01-26T14:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "1899 Hoffenheim",
+    "away": "Eintracht Frankfurt"
+  },
+  {
+    "fixture_id": 1224150,
+    "date": "2025-02-01T14:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "1. FC Heidenheim",
+    "away": "Borussia Dortmund"
+  },
+  {
+    "fixture_id": 1224160,
+    "date": "2025-02-08T14:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "VfL Wolfsburg",
+    "away": "Bayer Leverkusen"
+  },
+  {
+    "fixture_id": 1224156,
+    "date": "2025-02-09T16:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "RB Leipzig",
+    "away": "FC St. Pauli"
+  },
+  {
+    "fixture_id": 1224164,
+    "date": "2025-02-15T17:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "Bayer Leverkusen",
+    "away": "Bayern München"
+  },
+  {
+    "fixture_id": 1224180,
+    "date": "2025-02-22T14:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "Borussia Mönchengladbach",
+    "away": "FC Augsburg"
+  },
+  {
+    "fixture_id": 1224182,
+    "date": "2025-02-28T19:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "VfB Stuttgart",
+    "away": "Bayern München"
+  },
+  {
+    "fixture_id": 1224184,
+    "date": "2025-03-01T17:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "Eintracht Frankfurt",
+    "away": "Bayer Leverkusen"
+  },
+  {
+    "fixture_id": 1224193,
+    "date": "2025-03-08T14:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "Borussia Dortmund",
+    "away": "FC Augsburg"
+  },
+  {
+    "fixture_id": 1224203,
+    "date": "2025-03-15T14:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "Werder Bremen",
+    "away": "Borussia Mönchengladbach"
+  },
+  {
+    "fixture_id": 1224202,
+    "date": "2025-03-16T16:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "1. FC Heidenheim",
+    "away": "Holstein Kiel"
+  },
+  {
+    "fixture_id": 1224213,
+    "date": "2025-03-29T14:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "1899 Hoffenheim",
+    "away": "FC Augsburg"
+  },
+  {
+    "fixture_id": 1224221,
+    "date": "2025-04-05T13:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "SC Freiburg",
+    "away": "Borussia Dortmund"
+  },
+  {
+    "fixture_id": 1224224,
+    "date": "2025-04-06T15:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "Union Berlin",
+    "away": "VfL Wolfsburg"
+  },
+  {
+    "fixture_id": 1224235,
+    "date": "2025-04-12T13:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "Holstein Kiel",
+    "away": "FC St. Pauli"
+  },
+  {
+    "fixture_id": 1224242,
+    "date": "2025-04-19T13:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "FSV Mainz 05",
+    "away": "VfL Wolfsburg"
+  },
+  {
+    "fixture_id": 1224244,
+    "date": "2025-04-20T17:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "FC St. Pauli",
+    "away": "Bayer Leverkusen"
+  },
+  {
+    "fixture_id": 1224248,
+    "date": "2025-04-26T16:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "Eintracht Frankfurt",
+    "away": "RB Leipzig"
+  },
+  {
+    "fixture_id": 1224261,
+    "date": "2025-05-03T13:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "Union Berlin",
+    "away": "Werder Bremen"
+  },
+  {
+    "fixture_id": 1224268,
+    "date": "2025-05-09T18:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "VfL Wolfsburg",
+    "away": "1899 Hoffenheim"
+  },
+  {
+    "fixture_id": 1224263,
+    "date": "2025-05-11T13:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "Bayer Leverkusen",
+    "away": "Borussia Dortmund"
+  },
+  {
+    "fixture_id": 1224274,
+    "date": "2025-05-17T13:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "1899 Hoffenheim",
+    "away": "Bayern München"
+  },
+  {
+    "fixture_id": 1375863,
+    "date": "2025-05-26T18:30:00+00:00",
+    "league": "Bundesliga",
+    "league_id": 78,
+    "home": "SV Elversberg",
+    "away": "1. FC Heidenheim"
+  },
+  {
+    "fixture_id": 1213754,
+    "date": "2024-08-16T18:45:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Le Havre",
+    "away": "Paris Saint Germain"
+  },
+  {
+    "fixture_id": 1213748,
+    "date": "2024-08-18T15:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Montpellier",
+    "away": "Strasbourg"
+  },
+  {
+    "fixture_id": 1213759,
+    "date": "2024-08-24T19:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Saint Etienne",
+    "away": "Le Havre"
+  },
+  {
+    "fixture_id": 1213767,
+    "date": "2024-08-31T15:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Stade Brestois 29",
+    "away": "Saint Etienne"
+  },
+  {
+    "fixture_id": 1213771,
+    "date": "2024-09-01T15:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Le Havre",
+    "away": "Auxerre"
+  },
+  {
+    "fixture_id": 1213775,
+    "date": "2024-09-15T13:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Rennes",
+    "away": "Montpellier"
+  },
+  {
+    "fixture_id": 1213789,
+    "date": "2024-09-21T15:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Lille",
+    "away": "Strasbourg"
+  },
+  {
+    "fixture_id": 1213783,
+    "date": "2024-09-22T18:45:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Lyon",
+    "away": "Marseille"
+  },
+  {
+    "fixture_id": 1213798,
+    "date": "2024-09-29T13:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Toulouse",
+    "away": "Lyon"
+  },
+  {
+    "fixture_id": 1213803,
+    "date": "2024-10-05T17:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Lille",
+    "away": "Toulouse"
+  },
+  {
+    "fixture_id": 1213802,
+    "date": "2024-10-06T18:45:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Nice",
+    "away": "Paris Saint Germain"
+  },
+  {
+    "fixture_id": 1213811,
+    "date": "2024-10-20T15:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Toulouse",
+    "away": "Angers"
+  },
+  {
+    "fixture_id": 1213820,
+    "date": "2024-10-26T19:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Lens",
+    "away": "Lille"
+  },
+  {
+    "fixture_id": 1213830,
+    "date": "2024-11-01T18:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Monaco",
+    "away": "Angers"
+  },
+  {
+    "fixture_id": 1213828,
+    "date": "2024-11-03T16:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Auxerre",
+    "away": "Rennes"
+  },
+  {
+    "fixture_id": 1213844,
+    "date": "2024-11-10T14:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Nice",
+    "away": "Lille"
+  },
+  {
+    "fixture_id": 1213846,
+    "date": "2024-11-22T20:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Paris Saint Germain",
+    "away": "Toulouse"
+  },
+  {
+    "fixture_id": 1213853,
+    "date": "2024-11-24T16:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Auxerre",
+    "away": "Angers"
+  },
+  {
+    "fixture_id": 1213860,
+    "date": "2024-12-01T14:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Montpellier",
+    "away": "Lille"
+  },
+  {
+    "fixture_id": 1213872,
+    "date": "2024-12-07T16:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Monaco",
+    "away": "Toulouse"
+  },
+  {
+    "fixture_id": 1213866,
+    "date": "2024-12-08T19:45:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Saint Etienne",
+    "away": "Marseille"
+  },
+  {
+    "fixture_id": 1213873,
+    "date": "2024-12-15T16:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Rennes",
+    "away": "Angers"
+  },
+  {
+    "fixture_id": 1213885,
+    "date": "2025-01-04T16:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Saint Etienne",
+    "away": "Reims"
+  },
+  {
+    "fixture_id": 1213892,
+    "date": "2025-01-10T18:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Nantes",
+    "away": "Monaco"
+  },
+  {
+    "fixture_id": 1213896,
+    "date": "2025-01-12T16:15:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Montpellier",
+    "away": "Angers"
+  },
+  {
+    "fixture_id": 1213908,
+    "date": "2025-01-18T18:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Rennes",
+    "away": "Stade Brestois 29"
+  },
+  {
+    "fixture_id": 1213914,
+    "date": "2025-01-24T19:45:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Auxerre",
+    "away": "Saint Etienne"
+  },
+  {
+    "fixture_id": 1213915,
+    "date": "2025-01-26T16:15:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Lens",
+    "away": "Angers"
+  },
+  {
+    "fixture_id": 1213924,
+    "date": "2025-02-02T14:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Toulouse",
+    "away": "Nice"
+  },
+  {
+    "fixture_id": 1213932,
+    "date": "2025-02-07T20:05:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Paris Saint Germain",
+    "away": "Monaco"
+  },
+  {
+    "fixture_id": 1213927,
+    "date": "2025-02-09T16:15:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Auxerre",
+    "away": "Toulouse"
+  },
+  {
+    "fixture_id": 1213942,
+    "date": "2025-02-16T16:15:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Reims",
+    "away": "Angers"
+  },
+  {
+    "fixture_id": 1213950,
+    "date": "2025-02-22T18:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Saint Etienne",
+    "away": "Angers"
+  },
+  {
+    "fixture_id": 1213953,
+    "date": "2025-02-23T19:45:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Lyon",
+    "away": "Paris Saint Germain"
+  },
+  {
+    "fixture_id": 1213962,
+    "date": "2025-03-02T16:15:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Angers",
+    "away": "Toulouse"
+  },
+  {
+    "fixture_id": 1213971,
+    "date": "2025-03-08T20:05:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Marseille",
+    "away": "Lens"
+  },
+  {
+    "fixture_id": 1213973,
+    "date": "2025-03-14T19:45:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Nice",
+    "away": "Auxerre"
+  },
+  {
+    "fixture_id": 1213978,
+    "date": "2025-03-16T16:15:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Strasbourg",
+    "away": "Toulouse"
+  },
+  {
+    "fixture_id": 1213989,
+    "date": "2025-03-29T20:05:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Monaco",
+    "away": "Nice"
+  },
+  {
+    "fixture_id": 1213996,
+    "date": "2025-04-05T15:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Paris Saint Germain",
+    "away": "Angers"
+  },
+  {
+    "fixture_id": 1213998,
+    "date": "2025-04-06T15:15:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Rennes",
+    "away": "Auxerre"
+  },
+  {
+    "fixture_id": 1214004,
+    "date": "2025-04-13T13:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Saint Etienne",
+    "away": "Stade Brestois 29"
+  },
+  {
+    "fixture_id": 1214015,
+    "date": "2025-04-19T17:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Monaco",
+    "away": "Strasbourg"
+  },
+  {
+    "fixture_id": 1214002,
+    "date": "2025-04-22T18:45:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Nantes",
+    "away": "Paris Saint Germain"
+  },
+  {
+    "fixture_id": 1214020,
+    "date": "2025-04-27T15:15:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Montpellier",
+    "away": "Reims"
+  },
+  {
+    "fixture_id": 1214032,
+    "date": "2025-05-03T17:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Toulouse",
+    "away": "Rennes"
+  },
+  {
+    "fixture_id": 1214027,
+    "date": "2025-05-04T18:45:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Lille",
+    "away": "Marseille"
+  },
+  {
+    "fixture_id": 1214042,
+    "date": "2025-05-10T19:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Stade Brestois 29",
+    "away": "Lille"
+  },
+  {
+    "fixture_id": 1214050,
+    "date": "2025-05-17T19:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Nantes",
+    "away": "Montpellier"
+  },
+  {
+    "fixture_id": 1375858,
+    "date": "2025-05-21T18:00:00+00:00",
+    "league": "Ligue 1",
+    "league_id": 61,
+    "home": "Metz",
+    "away": "Reims"
+  }
+]

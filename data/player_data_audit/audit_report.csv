@@ -1,0 +1,25 @@
+﻿league,field,value,zero,null,missing,non_null_pct,observations
+Premier League,minutes,1522,0,478,0,76.1,2000
+Premier League,total_shots,590,0,1410,0,29.5,2000
+Premier League,shots_on_target,341,0,1659,0,17.1,2000
+Premier League,goals,129,0,1871,0,6.5,2000
+Premier League,assists,106,1416,478,0,76.1,2000
+Premier League,key_passes,588,0,1412,0,29.4,2000
+Premier League,total_passes,1500,0,500,0,75.0,2000
+Premier League,tackles,858,0,1142,0,42.9,2000
+Liga,minutes,157,0,61,0,72.0,218
+Liga,total_shots,47,0,171,0,21.6,218
+Liga,shots_on_target,19,0,199,0,8.7,218
+Liga,goals,7,0,211,0,3.2,218
+Liga,assists,7,150,61,0,72.0,218
+Liga,key_passes,50,0,168,0,22.9,218
+Liga,total_passes,155,0,63,0,71.1,218
+Liga,tackles,88,0,130,0,40.4,218
+TOTAL,minutes,1679,0,539,0,75.7,2218
+TOTAL,total_shots,637,0,1581,0,28.7,2218
+TOTAL,shots_on_target,360,0,1858,0,16.2,2218
+TOTAL,goals,136,0,2082,0,6.1,2218
+TOTAL,assists,113,1566,539,0,75.7,2218
+TOTAL,key_passes,638,0,1580,0,28.8,2218
+TOTAL,total_passes,1655,0,563,0,74.6,2218
+TOTAL,tackles,946,0,1272,0,42.7,2218
