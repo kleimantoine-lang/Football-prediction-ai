@@ -4,10 +4,11 @@
 Ce script :
 - reconstruit les probabilités Poisson à la date de chaque match ;
 - sépare strictement les périodes train / validation / test ;
-- entraîne un calibrateur Platt uniquement sur TRAIN ;
-- sélectionne le seuil minimal de données sur VALIDATION ;
+- entraîne Platt et Isotonic uniquement sur TRAIN ;
+- sélectionne la méthode sur VALIDATION ;
 - mesure les performances finales sur TEST, sans réentraîner dessus ;
-- compare Poisson brut, Platt standard et Platt retenu ;
+- compare Poisson brut, Platt, Isotonic et un baseline de fréquence TRAIN ;
+- produit des courbes de fiabilité, des intervalles bootstrap et des métriques annuelles ;
 - écrit des rapports JSON/CSV dans reports/model_evaluation/.
 
 Important : aucune sauvegarde du registre actif de calibration n'est effectuée.
@@ -149,6 +150,115 @@ def calibration_bins(probabilities: list[float], outcomes: list[int], bins: int 
             "mean_probability": sum(p for p, _ in selected) / len(selected),
             "observed_rate": sum(y for _, y in selected) / len(selected),
         })
+    return result
+
+
+def bootstrap_metric_interval(
+    probabilities: list[float],
+    outcomes: list[int],
+    metric: str,
+    *,
+    iterations: int = 1000,
+    seed: int = 20261206,
+) -> dict[str, Any]:
+    """IC percentile à 95 % par bootstrap apparié des matchs."""
+    import random
+
+    if len(probabilities) != len(outcomes) or len(outcomes) < 2:
+        return {"lower": None, "upper": None, "iterations": 0}
+    rng = random.Random(seed)
+    size = len(outcomes)
+    values: list[float] = []
+    for _ in range(iterations):
+        indices = [rng.randrange(size) for _ in range(size)]
+        sample_p = [probabilities[i] for i in indices]
+        sample_y = [outcomes[i] for i in indices]
+        scores = score_predictions(sample_p, sample_y)
+        value = scores.get(metric)
+        if value is not None and math.isfinite(value):
+            values.append(float(value))
+    if not values:
+        return {"lower": None, "upper": None, "iterations": 0}
+    values.sort()
+    low_index = max(0, int(0.025 * (len(values) - 1)))
+    high_index = min(len(values) - 1, int(0.975 * (len(values) - 1)))
+    return {
+        "lower": values[low_index],
+        "upper": values[high_index],
+        "iterations": len(values),
+    }
+
+
+def bootstrap_metric_difference(
+    candidate_p: list[float],
+    reference_p: list[float],
+    outcomes: list[int],
+    metric: str,
+    *,
+    iterations: int = 1000,
+    seed: int = 20261206,
+) -> dict[str, Any]:
+    """IC à 95 % de candidate - référence, avec rééchantillonnage apparié."""
+    import random
+
+    if not (len(candidate_p) == len(reference_p) == len(outcomes)) or len(outcomes) < 2:
+        return {"lower": None, "upper": None, "iterations": 0}
+    rng = random.Random(seed)
+    size = len(outcomes)
+    differences: list[float] = []
+    for _ in range(iterations):
+        indices = [rng.randrange(size) for _ in range(size)]
+        sample_y = [outcomes[i] for i in indices]
+        candidate = score_predictions([candidate_p[i] for i in indices], sample_y)[metric]
+        reference = score_predictions([reference_p[i] for i in indices], sample_y)[metric]
+        if candidate is not None and reference is not None:
+            differences.append(float(candidate - reference))
+    if not differences:
+        return {"lower": None, "upper": None, "iterations": 0}
+    differences.sort()
+    low_index = max(0, int(0.025 * (len(differences) - 1)))
+    high_index = min(len(differences) - 1, int(0.975 * (len(differences) - 1)))
+    return {
+        "lower": differences[low_index],
+        "upper": differences[high_index],
+        "iterations": len(differences),
+        "interpretation": "candidate_minus_raw; negative_is_better",
+    }
+
+
+def evaluate_model_detail(
+    probabilities: list[float],
+    outcomes: list[int],
+    *,
+    bootstrap_iterations: int = 1000,
+    seed: int = 20261206,
+) -> dict[str, Any]:
+    metrics = score_predictions(probabilities, outcomes)
+    return {
+        **metrics,
+        "brier_ci95": bootstrap_metric_interval(
+            probabilities, outcomes, "brier", iterations=bootstrap_iterations, seed=seed
+        ),
+        "log_loss_ci95": bootstrap_metric_interval(
+            probabilities, outcomes, "log_loss", iterations=bootstrap_iterations, seed=seed + 1
+        ),
+        "reliability_bins": calibration_bins(probabilities, outcomes, bins=10),
+    }
+
+
+def yearly_metrics(
+    rows: list[dict[str, Any]], market: str, probability_key: str,
+    competition: str,
+) -> dict[str, Any]:
+    grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for row in rows:
+        if row["competition"] == competition:
+            grouped[row["match_date"][:4]].append(row)
+    result: dict[str, Any] = {}
+    for year, year_rows in sorted(grouped.items()):
+        probabilities = [float(r["probabilities"][market]) for r in year_rows]
+        outcomes = [int(r["outcomes"][market]) for r in year_rows]
+        result[year] = score_predictions(probabilities, outcomes)
     return result
 
 
@@ -439,18 +549,70 @@ def main() -> None:
                 test_selected = test_p
 
             raw_test_metrics = score_predictions(test_p, test_y)
-            selected_test_metrics = score_predictions(test_selected, test_y)
 
-            # Le candidat Platt a lui aussi été ajusté uniquement sur TRAIN.
-            if selected_name == "platt":
-                platt_test_metrics = selected_test_metrics
+            # Les trois méthodes sont toujours évaluées indépendamment sur TEST.
+            # Aucun modèle n'est ajusté sur validation ou test.
+            try:
+                platt_model = fit_platt(train_p, train_y)
+                test_platt = predict_platt(platt_model, test_p)
+            except ValueError as error:
+                test_platt = None
+                platt_error = str(error)
             else:
-                try:
-                    platt_model = fit_platt(train_p, train_y)
-                    test_platt = predict_platt(platt_model, test_p)
-                    platt_test_metrics = score_predictions(test_platt, test_y)
-                except ValueError as error:
-                    platt_test_metrics = {"status": "unavailable", "reason": str(error)}
+                platt_error = None
+
+            try:
+                isotonic_model = fit_isotonic(train_p, train_y)
+                test_isotonic = predict_isotonic(isotonic_model, test_p)
+            except ValueError as error:
+                test_isotonic = None
+                isotonic_error = str(error)
+            else:
+                isotonic_error = None
+
+            selected_probabilities = {
+                "raw_poisson": test_p,
+                "platt": test_platt,
+                "isotonic": test_isotonic,
+            }.get(selected_name)
+            if selected_probabilities is None:
+                selected_probabilities = test_selected
+
+            baseline_rate = sum(train_y) / len(train_y)
+            baseline_p = [baseline_rate] * len(test_y)
+
+            model_probabilities = {
+                "raw_poisson": test_p,
+                "platt": test_platt,
+                "isotonic": test_isotonic,
+                "train_base_rate": baseline_p,
+            }
+            test_details: dict[str, Any] = {}
+            for model_index, (model_name, model_p) in enumerate(model_probabilities.items()):
+                if model_p is None:
+                    error = platt_error if model_name == "platt" else isotonic_error
+                    test_details[model_name] = {"status": "unavailable", "reason": error}
+                    continue
+                test_details[model_name] = {
+                    "status": "ok",
+                    **evaluate_model_detail(
+                        model_p, test_y, bootstrap_iterations=1000,
+                        seed=20261206 + model_index * 100 + len(test_y),
+                    ),
+                }
+                if model_name != "raw_poisson":
+                    test_details[model_name]["difference_vs_raw"] = {
+                        "brier_ci95": bootstrap_metric_difference(
+                            model_p, test_p, test_y, "brier",
+                            iterations=1000, seed=20261206 + model_index * 100 + 11,
+                        ),
+                        "log_loss_ci95": bootstrap_metric_difference(
+                            model_p, test_p, test_y, "log_loss",
+                            iterations=1000, seed=20261206 + model_index * 100 + 12,
+                        ),
+                    }
+
+            selected_test_metrics = score_predictions(selected_probabilities, test_y)
             report["markets"][competition][market] = {
                 "status": "ok",
                 "train_samples": len(train_p),
@@ -458,18 +620,14 @@ def main() -> None:
                 "test_samples": len(test_p),
                 "selected_on_validation": selected_name,
                 "validation_metrics": validation_metrics,
-                "test": {
-                    "raw_poisson": raw_test_metrics,
-                    "platt": platt_test_metrics,
-                    "selected": selected_test_metrics,
-                    "selected_calibration_bins": calibration_bins(test_selected, test_y),
-                },
+                "train_base_rate": baseline_rate,
+                "test": test_details,
+                "yearly_raw_poisson": yearly_metrics(test_rows, market, "probabilities", competition),
             }
-            for model_name, metrics in (
-                ("raw_poisson", raw_test_metrics),
-                ("platt", platt_test_metrics),
-                ("selected", selected_test_metrics),
-            ):
+            for model_name, model_p in model_probabilities.items():
+                if model_p is None:
+                    continue
+                metrics = score_predictions(model_p, test_y)
                 csv_rows.append({
                     "competition": competition,
                     "market": market,
@@ -478,9 +636,12 @@ def main() -> None:
                     **metrics,
                 })
             print(
-                f"{competition} | {market} | choisi={selected_name} | "
+                f"{competition} | {market} | choisi(validation)={selected_name} | "
                 f"test Brier brut={raw_test_metrics['brier']:.4f} | "
-                f"test Brier choisi={selected_test_metrics['brier']:.4f}"
+                f"test Brier Platt={score_predictions(test_platt, test_y)['brier']:.4f}"
+                if test_platt is not None else
+                f"{competition} | {market} | choisi(validation)={selected_name} | "
+                f"test Brier brut={raw_test_metrics['brier']:.4f} | Platt indisponible"
             )
 
     json_path = args.output_dir / "chronological_evaluation.json"
