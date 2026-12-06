@@ -21,7 +21,7 @@ import json
 import math
 import sys
 from collections import defaultdict
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -273,7 +273,7 @@ def main() -> None:
         raise RuntimeError("Une des périodes est vide après filtrage de l'historique insuffisant.")
 
     report: dict[str, Any] = {
-        "generated_at_utc": datetime.utcnow().isoformat(timespec="seconds") + "Z",
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "periods": {
             "train": {"start": args.start.isoformat(), "end_exclusive": args.train_end.isoformat(), "matches": len(train_rows)},
             "validation": {"start": args.train_end.isoformat(), "end_exclusive": args.validation_end.isoformat(), "matches": len(validation_rows)},
@@ -310,6 +310,9 @@ def main() -> None:
             else:
                 test_selected = test_p
 
+            raw_test_metrics = score_predictions(test_p, test_y)
+            selected_test_metrics = score_predictions(test_selected, test_y)
+
             # Le candidat Platt a lui aussi été ajusté uniquement sur TRAIN.
             if selected_name == "platt":
                 platt_test_metrics = selected_test_metrics
@@ -320,9 +323,6 @@ def main() -> None:
                     platt_test_metrics = score_predictions(test_platt, test_y)
                 except ValueError as error:
                     platt_test_metrics = {"status": "unavailable", "reason": str(error)}
-
-            raw_test_metrics = score_predictions(test_p, test_y)
-            selected_test_metrics = score_predictions(test_selected, test_y)
             report["markets"][competition][market] = {
                 "status": "ok",
                 "train_samples": len(train_p),
