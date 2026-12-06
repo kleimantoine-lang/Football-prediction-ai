@@ -204,28 +204,33 @@ def build_dataset(cursor, matches: list[tuple], progress_every: int = 500) -> tu
 def select_calibrator(train_p: list[float], train_y: list[int],
                       validation_p: list[float], validation_y: list[int]) -> tuple[str, Any, dict[str, Any]]:
     """
-    Choisit entre calibrateur Platt standard et isotonic sur validation.
-    Poisson brut est la référence et reste le repli si validation non concluante.
+    Ajuste les modèles sur TRAIN puis sélectionne sur VALIDATION.
+    La validation sert à choisir une méthode et son seuil de volume minimum.
     """
     candidates: list[tuple[str, Any, list[float]]] = [("raw_poisson", None, validation_p)]
-    candidate_models: list[tuple[str, Any]] = []
-
-    for name, fit_fn, predict_fn in (
-        ("platt", fit_platt, predict_platt),
-        ("isotonic", fit_isotonic, predict_isotonic),
-    ):
-        try:
-            model = fit_fn(train_p, train_y)
-            candidate_models.append((name, model))
-            candidates.append((name, model, predict_fn(model, validation_p)))
-        except ValueError as error:
-            print(f"[INFO] Candidat {name} ignoré : {error}")
-
     metrics = {
-        name: score_predictions(predictions, validation_y)
-        for name, _, predictions in candidates
+        "raw_poisson": score_predictions(validation_p, validation_y)
     }
-    # Brier prioritaire, log-loss comme critère de départage.
+
+    # Platt est évalué sur l'ensemble d'entraînement lorsqu'il est possible.
+    try:
+        platt_model = fit_platt(train_p, train_y)
+        platt_validation = predict_platt(platt_model, validation_p)
+        metrics["platt"] = score_predictions(platt_validation, validation_y)
+        candidates.append(("platt", platt_model, platt_validation))
+    except ValueError as error:
+        print(f"[INFO] Candidat platt ignoré : {error}")
+
+    # Isotonic est plus flexible et a besoin d'un volume d'apprentissage supérieur.
+    # Il est évaluable que si le volume train est suffisamment grand.
+    try:
+        isotonic_model = fit_isotonic(train_p, train_y)
+        isotonic_validation = predict_isotonic(isotonic_model, validation_p)
+        metrics["isotonic"] = score_predictions(isotonic_validation, validation_y)
+        candidates.append(("isotonic", isotonic_model, isotonic_validation))
+    except ValueError as error:
+        print(f"[INFO] Candidat isotonic ignoré : {error}")
+
     eligible = [(name, model, predictions) for name, model, predictions in candidates
                 if metrics[name]["samples"] > 0 and metrics[name]["brier"] is not None]
     chosen_name, chosen_model, _ = min(
@@ -305,13 +310,16 @@ def main() -> None:
             else:
                 test_selected = test_p
 
-            # Comparaison avec Platt standard, entraîné uniquement sur TRAIN.
-            try:
-                platt_model = fit_platt(train_p, train_y)
-                test_platt = predict_platt(platt_model, test_p)
-                platt_test_metrics = score_predictions(test_platt, test_y)
-            except ValueError as error:
-                platt_test_metrics = {"status": "unavailable", "reason": str(error)}
+            # Le candidat Platt a lui aussi été ajusté uniquement sur TRAIN.
+            if selected_name == "platt":
+                platt_test_metrics = selected_test_metrics
+            else:
+                try:
+                    platt_model = fit_platt(train_p, train_y)
+                    test_platt = predict_platt(platt_model, test_p)
+                    platt_test_metrics = score_predictions(test_platt, test_y)
+                except ValueError as error:
+                    platt_test_metrics = {"status": "unavailable", "reason": str(error)}
 
             raw_test_metrics = score_predictions(test_p, test_y)
             selected_test_metrics = score_predictions(test_selected, test_y)
