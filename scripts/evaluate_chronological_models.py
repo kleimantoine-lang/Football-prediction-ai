@@ -627,7 +627,7 @@ def main() -> None:
                     if model_p is None:
                         continue
                     year_probabilities = [
-                        float(model_p[test_rows.index(row)]) for row in year_rows
+                        float(model_p[competition_test_rows.index(row)]) for row in year_rows
                     ]
                     yearly_test[year][model_name] = score_predictions(
                         year_probabilities, year_outcomes
