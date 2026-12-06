@@ -613,6 +613,26 @@ def main() -> None:
                     }
 
             selected_test_metrics = score_predictions(selected_probabilities, test_y)
+            yearly_test: dict[str, Any] = {}
+            competition_test_rows = [
+                row for row in test_rows if row["competition"] == competition
+            ]
+            for year in sorted({row["match_date"][:4] for row in competition_test_rows}):
+                year_rows = [
+                    row for row in competition_test_rows if row["match_date"][:4] == year
+                ]
+                year_outcomes = [int(row["outcomes"][market]) for row in year_rows]
+                yearly_test[year] = {"samples": len(year_rows)}
+                for model_name, model_p in model_probabilities.items():
+                    if model_p is None:
+                        continue
+                    year_probabilities = [
+                        float(model_p[test_rows.index(row)]) for row in year_rows
+                    ]
+                    yearly_test[year][model_name] = score_predictions(
+                        year_probabilities, year_outcomes
+                    )
+
             report["markets"][competition][market] = {
                 "status": "ok",
                 "train_samples": len(train_p),
@@ -622,7 +642,7 @@ def main() -> None:
                 "validation_metrics": validation_metrics,
                 "train_base_rate": baseline_rate,
                 "test": test_details,
-                "yearly_raw_poisson": yearly_metrics(test_rows, market, "probabilities", competition),
+                "yearly_test": yearly_test,
             }
             for model_name, model_p in model_probabilities.items():
                 if model_p is None:
