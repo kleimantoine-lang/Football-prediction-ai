@@ -20,6 +20,7 @@ import csv
 import json
 import math
 import sys
+import time
 from collections import defaultdict
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -166,40 +167,151 @@ def load_finished_matches(cursor, start: date, end: date) -> list[tuple]:
     return cursor.fetchall()
 
 
-def build_dataset(cursor, matches: list[tuple], progress_every: int = 500) -> tuple[list[dict[str, Any]], dict[str, int]]:
-    rows: list[dict[str, Any]] = []
+def load_checkpoint(checkpoint_path: Path, config: dict[str, str]) -> tuple[dict[int, dict[str, Any]], dict[str, int]]:
+    """Charge les résultats déjà calculés pour permettre une reprise sans doublons."""
+    completed: dict[int, dict[str, Any]] = {}
     skipped: dict[str, int] = defaultdict(int)
+
+    if not checkpoint_path.exists():
+        with checkpoint_path.open("w", encoding="utf-8") as handle:
+            handle.write(json.dumps({"_meta": config}, ensure_ascii=False) + "\n")
+        return completed, dict(skipped)
+
+    with checkpoint_path.open("r", encoding="utf-8") as handle:
+        first_line = handle.readline()
+        if not first_line:
+            raise RuntimeError(f"Checkpoint vide ou incomplet : {checkpoint_path}")
+        metadata = json.loads(first_line).get("_meta")
+        if metadata != config:
+            raise RuntimeError(
+                "Le checkpoint existant correspond à d'autres dates/options. "
+                f"Conserve-le et relance avec un autre --output-dir : {checkpoint_path}"
+            )
+        for line in handle:
+            if not line.strip():
+                continue
+            record = json.loads(line)
+            match_id = int(record["match_id"])
+            completed[match_id] = record
+            if record.get("status") == "skipped":
+                skipped[record.get("error_type", "UnknownError")] += 1
+
+    return completed, dict(skipped)
+
+
+def append_checkpoint(checkpoint_path: Path, record: dict[str, Any]) -> None:
+    """Écrit immédiatement un résultat pour ne pas le perdre en cas de coupure."""
+    with checkpoint_path.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+        handle.flush()
+
+
+def build_dataset(
+    matches: list[tuple],
+    checkpoint_path: Path,
+    checkpoint_config: dict[str, str],
+    progress_every: int = 500,
+    batch_size: int = 200,
+    max_retries: int = 5,
+) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    """
+    Calcule les prévisions par lots, avec reconnexion et reprise locale.
+
+    Un checkpoint JSONL est écrit après chaque match traité. Une coupure
+    PostgreSQL ne fait donc perdre que le match en cours, qui est réessayé.
+    """
+    import psycopg
+
+    completed, skipped = load_checkpoint(checkpoint_path, checkpoint_config)
     engine.RECENT_MATCHES = 20
     engine.VENUE_WEIGHT = 0.60
     engine.GENERAL_WEIGHT = 0.40
 
-    for index, match in enumerate(matches, start=1):
-        match_id, competition, match_date, home_id, away_id, home_goals, away_goals = match
-        try:
-            # La prédiction est calculée strictement avant la date du match évalué.
-            prediction = engine.predict_expected_goals(
-                cursor, home_id, away_id, competition, as_of_date=match_date
-            )
-            probabilities = market_probabilities(
-                prediction["lambda_home"], prediction["lambda_away"]
-            )
-            outcomes = market_outcomes(home_goals, away_goals)
-            period_date = match_date.date() if isinstance(match_date, datetime) else match_date
-            rows.append({
-                "match_id": int(match_id),
-                "competition": str(competition),
-                "match_date": period_date.isoformat(),
-                "probabilities": probabilities,
-                "outcomes": outcomes,
-            })
-        except (ValueError, KeyError, TypeError, ZeroDivisionError, OverflowError) as error:
-            skipped[type(error).__name__] += 1
+    total = len(matches)
+    for batch_start in range(0, total, batch_size):
+        batch_end = min(batch_start + batch_size, total)
+        index = batch_start
 
-        if progress_every and index % progress_every == 0:
-            print(f"Progression : {index}/{len(matches)} | Prévisions valides : {len(rows)}")
+        while index < batch_end:
+            match = matches[index]
+            match_id = int(match[0])
+            if match_id in completed:
+                index += 1
+                continue
 
+            retry_count = 0
+            while True:
+                try:
+                    with postgres_connection() as connection:
+                        with connection.cursor() as cursor:
+                            while index < batch_end:
+                                match = matches[index]
+                                match_id, competition, match_date, home_id, away_id, home_goals, away_goals = match
+                                match_id = int(match_id)
+
+                                if match_id in completed:
+                                    index += 1
+                                    continue
+
+                                try:
+                                    prediction = engine.predict_expected_goals(
+                                        cursor, home_id, away_id, competition, as_of_date=match_date
+                                    )
+                                    probabilities = market_probabilities(
+                                        prediction["lambda_home"], prediction["lambda_away"]
+                                    )
+                                    outcomes = market_outcomes(home_goals, away_goals)
+                                    period_date = match_date.date() if isinstance(match_date, datetime) else match_date
+                                    record = {
+                                        "status": "ok",
+                                        "match_id": match_id,
+                                        "competition": str(competition),
+                                        "match_date": period_date.isoformat(),
+                                        "probabilities": probabilities,
+                                        "outcomes": outcomes,
+                                    }
+                                except (ValueError, KeyError, TypeError, ZeroDivisionError, OverflowError) as error:
+                                    record = {
+                                        "status": "skipped",
+                                        "match_id": match_id,
+                                        "error_type": type(error).__name__,
+                                        "reason": str(error),
+                                    }
+                                    skipped[type(error).__name__] = skipped.get(type(error).__name__, 0) + 1
+
+                                append_checkpoint(checkpoint_path, record)
+                                completed[match_id] = record
+                                index += 1
+
+                                if progress_every and index % progress_every == 0:
+                                    valid_count = sum(1 for item in completed.values() if item.get("status") == "ok")
+                                    print(
+                                        f"Progression : {index}/{total} | "
+                                        f"Prévisions valides : {valid_count} | "
+                                        f"Checkpoint : {checkpoint_path.name}"
+                                    )
+                    # La connexion est volontairement renouvelée à chaque lot.
+                    break
+
+                except (psycopg.OperationalError, psycopg.InterfaceError) as error:
+                    retry_count += 1
+                    if retry_count > max_retries:
+                        raise RuntimeError(
+                            f"Connexion Supabase interrompue au match {match_id} "
+                            f"après {max_retries} tentatives. Les résultats précédents "
+                            f"sont conservés dans {checkpoint_path}."
+                        ) from error
+                    delay = min(2 ** (retry_count - 1), 10)
+                    print(
+                        f"[RECONNEXION] Match {match_id} : connexion interrompue. "
+                        f"Nouvelle tentative {retry_count}/{max_retries} dans {delay}s..."
+                    )
+                    time.sleep(delay)
+
+        print(f"[LOT TERMINÉ] {batch_end}/{total} matchs parcourus.")
+
+    rows = [record for record in completed.values() if record.get("status") == "ok"]
     return rows, dict(skipped)
-
 
 def select_calibrator(train_p: list[float], train_y: list[int],
                       validation_p: list[float], validation_y: list[int]) -> tuple[str, Any, dict[str, Any]]:
@@ -261,8 +373,24 @@ def main() -> None:
     with postgres_connection() as connection:
         with connection.cursor() as cursor:
             matches = load_finished_matches(cursor, args.start, args.test_end)
-            print(f"Matchs terminés chargés : {len(matches)}")
-            dataset, skipped = build_dataset(cursor, matches)
+    print(f"Matchs terminés chargés : {len(matches)}")
+
+    checkpoint_path = args.output_dir / "chronological_evaluation.checkpoint.jsonl"
+    checkpoint_config = {
+        "start": args.start.isoformat(),
+        "train_end": args.train_end.isoformat(),
+        "validation_end": args.validation_end.isoformat(),
+        "test_end": args.test_end.isoformat(),
+        "batch_size": "200",
+        "engine_recent_matches": "20",
+        "engine_venue_weight": "0.60",
+        "engine_general_weight": "0.40",
+    }
+    dataset, skipped = build_dataset(
+        matches,
+        checkpoint_path=checkpoint_path,
+        checkpoint_config=checkpoint_config,
+    )
 
     train_rows = [r for r in dataset if r["match_date"] < args.train_end.isoformat()]
     validation_rows = [r for r in dataset if args.train_end.isoformat() <= r["match_date"] < args.validation_end.isoformat()]
