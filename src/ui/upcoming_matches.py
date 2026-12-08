@@ -4,6 +4,7 @@ from src.database.postgres import postgres_connection
 
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
 from src.statistics.prediction_history import (
     ensure_prediction_history_schema,
@@ -48,11 +49,6 @@ def load_upcoming_matches(db_path, competition=None, limit=250):
             columns = [column.name for column in cursor.description]
 
     return pd.DataFrame(rows, columns=columns)
-
-
-def _select_upcoming_match(match_id):
-    """Prépare le match choisi dans le calendrier."""
-    st.session_state["pending_calendar_match_id"] = int(match_id)
 
 
 def load_prediction_for_reanalysis(prediction_id):
@@ -635,52 +631,86 @@ def render_upcoming_matches(db_path, registry):
 
     
     st.markdown("### 🗓️ Calendrier")
+    st.caption(
+        "Clique sur une ligne pour sélectionner un match, puis sur "
+        "« Analyser le match sélectionné ». Le tableau reste compact et défilant."
+    )
 
-    header = st.columns([1.2, 1.5, 2, 2, 1.2])
-    for column, label in zip(
-        header,
-        ["Date", "Championnat", "Domicile", "Extérieur", "Action"],
+    calendar_view = matches[
+        ["match_date", "competition", "home_team", "away_team"]
+    ].rename(
+        columns={
+            "match_date": "Date",
+            "competition": "Championnat",
+            "home_team": "Domicile",
+            "away_team": "Extérieur",
+        }
+    )
+
+    calendar_event = st.dataframe(
+        calendar_view,
+        use_container_width=True,
+        hide_index=True,
+        height=360,
+        on_select="rerun",
+        selection_mode="single-row",
+        key="upcoming_matches_calendar",
+    )
+
+    selected_rows = calendar_event.selection.rows
+    if selected_rows:
+        selected_row = matches.iloc[selected_rows[0]]
+        st.session_state["selected_calendar_match_id"] = int(selected_row["id"])
+
+    selected_match_id = st.session_state.get("selected_calendar_match_id")
+    selected_match = None
+
+    if selected_match_id is not None:
+        selected_matches = matches[matches["id"] == selected_match_id]
+        if not selected_matches.empty:
+            selected_match = selected_matches.iloc[0]
+        else:
+            st.session_state.pop("selected_calendar_match_id", None)
+
+    if selected_match is not None:
+        st.caption(
+            f"Match sélectionné : **{selected_match['home_team']} – "
+            f"{selected_match['away_team']}** · {selected_match['competition']}"
+        )
+    else:
+        st.info("Sélectionne d'abord une ligne du calendrier.")
+
+    if st.button(
+        "🎯 Analyser le match sélectionné",
+        type="primary",
+        use_container_width=True,
+        disabled=selected_match is None,
+        key="analyze_selected_calendar_match",
     ):
-        column.markdown(f"**{label}**")
+        st.session_state["scroll_to_match_analysis"] = True
 
-    for row in matches.itertuples(index=False):
-        columns = st.columns([1.2, 1.5, 2, 2, 1.2])
-        columns[0].write(str(row.match_date))
-        columns[1].write(row.competition)
-        columns[2].write(row.home_team)
-        columns[3].write(row.away_team)
-        columns[4].button(
-            "Analyser",
-            key=f"analyze_match_{row.id}",
-            use_container_width=True,
-            on_click=_select_upcoming_match,
-            args=(int(row.id),),
+    st.markdown('<div id="match-analysis-anchor"></div>', unsafe_allow_html=True)
+    st.markdown("### 🔬 Analyse du match sélectionné")
+
+    if st.session_state.pop("scroll_to_match_analysis", False):
+        components.html(
+            """
+            <script>
+            const target = window.parent.document.getElementById("match-analysis-anchor");
+            if (target) {
+                target.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+            </script>
+            """,
+            height=0,
         )
 
-    st.markdown("---")
-    st.subheader("🎯 Choisir un match à analyser")
+    if selected_match is None:
+        st.info("Sélectionne un match dans le tableau pour afficher les options d'analyse.")
+        _render_prediction_history(db_path)
+        return
 
-    options = {
-        f"{row.match_date} · {row.competition} · {row.home_team} - {row.away_team}": row
-        for row in matches.itertuples(index=False)
-    }
-
-    pending_match_id = st.session_state.pop(
-        "pending_calendar_match_id", None
-    )
-
-    if pending_match_id is not None:
-        for label, row in options.items():
-            if int(row.id) == pending_match_id:
-                st.session_state["selected_match_selector"] = label
-                break
-
-    selected_label = st.selectbox(
-        "Rencontre",
-        list(options),
-        key="selected_match_selector",
-    )
-    selected = options[selected_label]
+    selected = selected_match
 
     st.markdown("#### 💶 Cotes bookmakers (facultatif)")
     st.caption(
