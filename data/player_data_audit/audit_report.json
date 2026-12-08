@@ -1,73 +1,73 @@
 {
-  "generated_at_utc": "2026-12-06T13:54:08.702063+00:00",
+  "generated_at_utc": "2026-12-08T19:55:21.486454+00:00",
   "season": 2024,
   "selected_fixtures": 250,
-  "fixtures_with_player_data": 55,
-  "players_observed": 2218,
+  "fixtures_with_player_data": 142,
+  "players_observed": 6190,
   "fields": {
     "minutes": {
-      "value": 1679,
+      "value": 4395,
       "zero": 0,
-      "null": 539,
+      "null": 1795,
       "missing": 0,
-      "non_null_pct": 75.7,
-      "observations": 2218
+      "non_null_pct": 71.0,
+      "observations": 6190
     },
     "total_shots": {
-      "value": 637,
+      "value": 1609,
       "zero": 0,
-      "null": 1581,
+      "null": 4581,
       "missing": 0,
-      "non_null_pct": 28.7,
-      "observations": 2218
+      "non_null_pct": 26.0,
+      "observations": 6190
     },
     "shots_on_target": {
-      "value": 360,
+      "value": 892,
+      "zero": 0,
+      "null": 5298,
+      "missing": 0,
+      "non_null_pct": 14.4,
+      "observations": 6190
+    },
+    "goals": {
+      "value": 327,
+      "zero": 0,
+      "null": 5863,
+      "missing": 0,
+      "non_null_pct": 5.3,
+      "observations": 6190
+    },
+    "assists": {
+      "value": 244,
+      "zero": 4151,
+      "null": 1795,
+      "missing": 0,
+      "non_null_pct": 71.0,
+      "observations": 6190
+    },
+    "key_passes": {
+      "value": 1613,
+      "zero": 0,
+      "null": 4577,
+      "missing": 0,
+      "non_null_pct": 26.1,
+      "observations": 6190
+    },
+    "total_passes": {
+      "value": 4332,
       "zero": 0,
       "null": 1858,
       "missing": 0,
-      "non_null_pct": 16.2,
-      "observations": 2218
-    },
-    "goals": {
-      "value": 136,
-      "zero": 0,
-      "null": 2082,
-      "missing": 0,
-      "non_null_pct": 6.1,
-      "observations": 2218
-    },
-    "assists": {
-      "value": 113,
-      "zero": 1566,
-      "null": 539,
-      "missing": 0,
-      "non_null_pct": 75.7,
-      "observations": 2218
-    },
-    "key_passes": {
-      "value": 638,
-      "zero": 0,
-      "null": 1580,
-      "missing": 0,
-      "non_null_pct": 28.8,
-      "observations": 2218
-    },
-    "total_passes": {
-      "value": 1655,
-      "zero": 0,
-      "null": 563,
-      "missing": 0,
-      "non_null_pct": 74.6,
-      "observations": 2218
+      "non_null_pct": 70.0,
+      "observations": 6190
     },
     "tackles": {
-      "value": 946,
+      "value": 2412,
       "zero": 0,
-      "null": 1272,
+      "null": 3778,
       "missing": 0,
-      "non_null_pct": 42.7,
-      "observations": 2218
+      "non_null_pct": 39.0,
+      "observations": 6190
     }
   },
   "by_league": {
@@ -139,68 +139,134 @@
     },
     "Liga": {
       "minutes": {
-        "value": 157,
+        "value": 1567,
         "zero": 0,
-        "null": 61,
+        "null": 656,
         "missing": 0,
-        "non_null_pct": 72.0,
-        "observations": 218
+        "non_null_pct": 70.5,
+        "observations": 2223
       },
       "total_shots": {
-        "value": 47,
+        "value": 538,
         "zero": 0,
-        "null": 171,
+        "null": 1685,
         "missing": 0,
-        "non_null_pct": 21.6,
-        "observations": 218
+        "non_null_pct": 24.2,
+        "observations": 2223
       },
       "shots_on_target": {
-        "value": 19,
+        "value": 279,
         "zero": 0,
-        "null": 199,
+        "null": 1944,
         "missing": 0,
-        "non_null_pct": 8.7,
-        "observations": 218
+        "non_null_pct": 12.6,
+        "observations": 2223
       },
       "goals": {
-        "value": 7,
+        "value": 96,
         "zero": 0,
-        "null": 211,
+        "null": 2127,
         "missing": 0,
-        "non_null_pct": 3.2,
-        "observations": 218
+        "non_null_pct": 4.3,
+        "observations": 2223
       },
       "assists": {
-        "value": 7,
-        "zero": 150,
-        "null": 61,
+        "value": 67,
+        "zero": 1500,
+        "null": 656,
         "missing": 0,
-        "non_null_pct": 72.0,
-        "observations": 218
+        "non_null_pct": 70.5,
+        "observations": 2223
       },
       "key_passes": {
-        "value": 50,
+        "value": 529,
         "zero": 0,
-        "null": 168,
+        "null": 1694,
         "missing": 0,
-        "non_null_pct": 22.9,
-        "observations": 218
+        "non_null_pct": 23.8,
+        "observations": 2223
       },
       "total_passes": {
-        "value": 155,
+        "value": 1548,
         "zero": 0,
-        "null": 63,
+        "null": 675,
         "missing": 0,
-        "non_null_pct": 71.1,
-        "observations": 218
+        "non_null_pct": 69.6,
+        "observations": 2223
       },
       "tackles": {
-        "value": 88,
+        "value": 841,
         "zero": 0,
-        "null": 130,
+        "null": 1382,
         "missing": 0,
-        "non_null_pct": 40.4,
-        "observations": 218
+        "non_null_pct": 37.8,
+        "observations": 2223
+      }
+    },
+    "Serie A": {
+      "minutes": {
+        "value": 1306,
+        "zero": 0,
+        "null": 661,
+        "missing": 0,
+        "non_null_pct": 66.4,
+        "observations": 1967
+      },
+      "total_shots": {
+        "value": 481,
+        "zero": 0,
+        "null": 1486,
+        "missing": 0,
+        "non_null_pct": 24.5,
+        "observations": 1967
+      },
+      "shots_on_target": {
+        "value": 272,
+        "zero": 0,
+        "null": 1695,
+        "missing": 0,
+        "non_null_pct": 13.8,
+        "observations": 1967
+      },
+      "goals": {
+        "value": 102,
+        "zero": 0,
+        "null": 1865,
+        "missing": 0,
+        "non_null_pct": 5.2,
+        "observations": 1967
+      },
+      "assists": {
+        "value": 71,
+        "zero": 1235,
+        "null": 661,
+        "missing": 0,
+        "non_null_pct": 66.4,
+        "observations": 1967
+      },
+      "key_passes": {
+        "value": 496,
+        "zero": 0,
+        "null": 1471,
+        "missing": 0,
+        "non_null_pct": 25.2,
+        "observations": 1967
+      },
+      "total_passes": {
+        "value": 1284,
+        "zero": 0,
+        "null": 683,
+        "missing": 0,
+        "non_null_pct": 65.3,
+        "observations": 1967
+      },
+      "tackles": {
+        "value": 713,
+        "zero": 0,
+        "null": 1254,
+        "missing": 0,
+        "non_null_pct": 36.2,
+        "observations": 1967
       }
     }
   },
