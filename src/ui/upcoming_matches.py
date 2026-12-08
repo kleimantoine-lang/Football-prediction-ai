@@ -634,59 +634,53 @@ def render_upcoming_matches(db_path, registry):
         return
 
     
-st.markdown("### 🗓️ Calendrier")
+    st.markdown("### 🗓️ Calendrier")
 
-header = st.columns([1.2, 1.5, 2, 2, 1.2])
-for column, label in zip(
-    header,
-    ["Date", "Championnat", "Domicile", "Extérieur", "Action"]
-):
-    column.markdown(f"**{label}**")
+    header = st.columns([1.2, 1.5, 2, 2, 1.2])
+    for column, label in zip(
+        header,
+        ["Date", "Championnat", "Domicile", "Extérieur", "Action"],
+    ):
+        column.markdown(f"**{label}**")
 
-for row in matches.itertuples(index=False):
-    columns = st.columns([1.2, 1.5, 2, 2, 1.2])
-
-    columns[0].write(str(row.match_date))
-    columns[1].write(row.competition)
-    columns[2].write(row.home_team)
-    columns[3].write(row.away_team)
-
-    columns[4].button(
-        "Analyser",
-        key=f"analyze_match_{row.id}",
-        use_container_width=True,
-        on_click=_select_upcoming_match,
-        args=(int(row.id),),
-    )
-
+    for row in matches.itertuples(index=False):
+        columns = st.columns([1.2, 1.5, 2, 2, 1.2])
+        columns[0].write(str(row.match_date))
+        columns[1].write(row.competition)
+        columns[2].write(row.home_team)
+        columns[3].write(row.away_team)
+        columns[4].button(
+            "Analyser",
+            key=f"analyze_match_{row.id}",
+            use_container_width=True,
+            on_click=_select_upcoming_match,
+            args=(int(row.id),),
+        )
 
     st.markdown("---")
     st.subheader("🎯 Choisir un match à analyser")
 
-    
-options = {
-    f"{row.match_date} · {row.competition} · {row.home_team} - {row.away_team}": row
-    for row in matches.itertuples(index=False)
-}
+    options = {
+        f"{row.match_date} · {row.competition} · {row.home_team} - {row.away_team}": row
+        for row in matches.itertuples(index=False)
+    }
 
-pending_match_id = st.session_state.pop(
-    "pending_calendar_match_id", None
-)
+    pending_match_id = st.session_state.pop(
+        "pending_calendar_match_id", None
+    )
 
-if pending_match_id is not None:
-    for label, row in options.items():
-        if int(row.id) == pending_match_id:
-            st.session_state["selected_match_selector"] = label
-            break
+    if pending_match_id is not None:
+        for label, row in options.items():
+            if int(row.id) == pending_match_id:
+                st.session_state["selected_match_selector"] = label
+                break
 
-selected_label = st.selectbox(
-    "Rencontre",
-    list(options),
-    key="selected_match_selector",
-)
-
-selected = options[selected_label]
-
+    selected_label = st.selectbox(
+        "Rencontre",
+        list(options),
+        key="selected_match_selector",
+    )
+    selected = options[selected_label]
 
     st.markdown("#### 💶 Cotes bookmakers (facultatif)")
     st.caption(
