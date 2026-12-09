@@ -178,8 +178,9 @@ Aucune migration Supabase ne sera exécutée avant validation de l'audit et acco
 
 - [x] Terminer l'audit de 250 matchs (saison 2024, cinq championnats).
 - [x] Lire les rapports JSON/CSV et comparer les champs par championnat.
-- [ ] Vérifier le sens des null pour buts, tirs et tirs cadrés en les comparant aux événements et scores des matchs.
+- [ ] Exécuter l'audit complémentaire `scripts/audit_player_events.py` et examiner les comparaisons buts/passes décisives.
 - [ ] Contrôler les 28 null du champ passes décisives parmi les apparitions.
+- [ ] Déterminer si les nulls sans événement correspondant restent indéterminés ; ne pas les convertir automatiquement en zéro.
 - [ ] Définir le schéma isolé et le processus d'import après validation sémantique des données.
 - [ ] Construire un jeu de données chronologique sans fuite d'information.
 - [ ] Backtester les modèles candidats et vérifier leur calibration.
@@ -193,6 +194,9 @@ Aucune migration Supabase ne sera exécutée avant validation de l'audit et acco
 - Les rapports finaux sont disponibles dans `data/player_data_audit/audit_report.json` et `audit_report.csv`; les lignes détaillées sont dans `player_match_stats.jsonl`.
 - Les fichiers de rapport et les données brutes sont actuellement présents sur la branche `main`. Le JSONL représente environ 6,2 Mo. Toute décision de conservation ou de déplacement doit être explicite ; ne pas supprimer les données.
 - Le premier axe expérimental recommandé est le marché des passes décisives, après contrôle des 28 null restants et validation des événements. Les marchés tirs et buts restent bloqués tant que le sens des null n'est pas clarifié.
-- Prochaine étape : audit ciblé des null par comparaison avec les événements et les scores des matchs, puis construction d'un dataset d'apparitions chronologique. Les joueurs sans minutes (> 0) sont exclus des observations d'apparition ; leurs lignes ne sont pas des résultats négatifs.
+- Un script complémentaire indépendant, `scripts/audit_player_events.py`, a été ajouté sur la branche `feature/player-event-null-audit`. Il sélectionne un échantillon ciblé et équilibré entre les cinq championnats (environ 10 matchs par championnat pour 50 matchs), avec priorité aux nulls de passes décisives parmi les apparitions, puis aux matchs témoins. Il récupère les événements et compare les identifiants joueurs pour les buts et les passes décisives.
+- Le script limite les appels à 20 par exécution par défaut, attend 7 secondes entre les appels et reprend grâce à `data/player_event_audit/fixture_events.jsonl`. Les rapports sont écrits dans `data/player_event_audit/` ; aucun fichier d'audit initial n'est modifié.
+- Une valeur null contredite par un événement positif est une preuve de donnée manquante/incomplète pour cette observation. Un null sans événement correspondant reste indéterminé : l'absence d'événement ne prouve pas que le null signifie zéro. L'endpoint événements ne permet pas de vérifier les volumes de tirs ou les tirs cadrés ; ces champs restent donc non validés.
+- Prochaine étape : exécuter ce script localement, examiner les rapports, puis décider si un dataset d'apparitions chronologique peut être construit. Les joueurs sans minutes (> 0) sont exclus des observations d'apparition ; leurs lignes ne sont pas des résultats négatifs.
 - Aucun modèle joueur de production, aucune migration Supabase et aucune modification du moteur classique n'ont été réalisés.
 - Le module doit rester indépendant de `matches`, `prediction_history` et du moteur de pronostics existant.
