@@ -20,7 +20,7 @@ from src.ui.visual_components import (
 )
 
 
-def load_upcoming_matches(db_path, competition=None, limit=250):
+def load_upcoming_matches(competition=None, limit=250):
     """Load upcoming, unfinished fixtures from PostgreSQL."""
     query = """
         SELECT m.id, m.match_date, m.competition,
@@ -143,7 +143,7 @@ def _render_data_coverage(result):
 
 
 
-def _render_prediction_history(db_path):
+def _render_prediction_history():
     """Affiche les prédictions enregistrées et les résultats réellement observés."""
     with postgres_connection() as connection:
         ensure_prediction_history_schema(connection)
@@ -313,7 +313,7 @@ def _render_prediction_history(db_path):
             st.error(f"Suppression impossible : {error}")
 
 
-def render_upcoming_matches(db_path, registry):
+def render_upcoming_matches(registry):
 
     st.markdown("### 🔎 Retrouver une ancienne analyse")
     st.caption(
@@ -606,7 +606,7 @@ def render_upcoming_matches(db_path, registry):
         "Tous", "Premier League", "Liga", "Serie A", "Bundesliga", "Ligue 1"
     ]
     selected_competition = st.selectbox("Championnat", competitions)
-    matches = load_upcoming_matches(db_path, selected_competition)
+    matches = load_upcoming_matches(selected_competition)
 
     col1, col2 = st.columns(2)
     col1.metric("Matchs à venir enregistrés", len(matches))
@@ -626,7 +626,7 @@ def render_upcoming_matches(db_path, registry):
             "Lance le workflow de synchronisation GitHub Actions ou vérifie "
             "la disponibilité des fichiers de saison OpenFootball."
         )
-        _render_prediction_history(db_path)
+        _render_prediction_history()
         return
 
     
@@ -707,7 +707,7 @@ def render_upcoming_matches(db_path, registry):
 
     if selected_match is None:
         st.info("Sélectionne un match dans le tableau pour afficher les options d'analyse.")
-        _render_prediction_history(db_path)
+        _render_prediction_history()
         return
 
     selected = selected_match
@@ -907,4 +907,4 @@ def render_upcoming_matches(db_path, registry):
         except Exception as error:
             st.warning(f"Analyse indisponible pour ce match : {error}")
 
-    _render_prediction_history(db_path)
+    _render_prediction_history()
