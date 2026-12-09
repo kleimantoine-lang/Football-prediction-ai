@@ -1,0 +1,1216 @@
+﻿fixture_id,date,league,home,away,team,player_id,player_name,position,minutes,api_goals,event_goals_excluding_own_goals,goals_check,api_assists,event_assists,assists_check
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Manchester United,526,André Onana,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Manchester United,545,Noussair Mazraoui,D,81,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Manchester United,2935,Harry Maguire,D,81,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Manchester United,2467,Lisandro Martínez,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Manchester United,886,Diogo Dalot,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Manchester United,747,Casemiro,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Manchester United,284322,Kobbie Mainoo,M,84,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Manchester United,157997,Amad Diallo,M,61,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Manchester United,19220,Mason Mount,M,61,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Manchester United,909,Marcus Rashford,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Manchester United,1485,Bruno Fernandes,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Manchester United,284324,Alejandro Garnacho,F,29,,0,NULL_UNRESOLVED,1,1,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Manchester United,70100,Joshua Zirkzee,F,29,1,1,MATCH,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Manchester United,532,Matthijs de Ligt,D,9,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Manchester United,18772,Jonny Evans,D,9,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Manchester United,903,Scott McTominay,M,11,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Fulham,1438,Bernd Leno,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Fulham,657,Kenny Tete,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Fulham,18814,Issa Diop,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Fulham,152967,Calvin Bassey,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Fulham,19549,Antonee Robinson,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Fulham,899,Andreas Pereira,M,89,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Fulham,2823,Saša Lukić,M,89,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Fulham,18753,Adama Traoré,M,78,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Fulham,1161,Emile Smith Rowe,M,64,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Fulham,1455,Alex Iwobi,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Fulham,195106,Rodrigo Muniz,F,78,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Fulham,19025,Tom Cairney,M,26,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Fulham,19221,Harry Wilson,M,12,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Fulham,2887,Raúl Jiménez,F,12,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Fulham,19480,Harrison Reed,M,1,,0,NULL_UNRESOLVED,0,0,MATCH
+1208021,2024-08-16T19:00:00+00:00,Premier League,Manchester United,Fulham,Fulham,191971,Jay Stansfield,F,1,,0,NULL_UNRESOLVED,0,0,MATCH
+1208029,2024-08-18T15:30:00+00:00,Premier League,Chelsea,Manchester City,Chelsea,18959,Robert Sánchez,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208029,2024-08-18T15:30:00+00:00,Premier League,Chelsea,Manchester City,Chelsea,161907,Malo Gusto,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208029,2024-08-18T15:30:00+00:00,Premier League,Chelsea,Manchester City,Chelsea,22094,Wesley Fofana,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208029,2024-08-18T15:30:00+00:00,Premier League,Chelsea,Manchester City,Chelsea,152953,Levi Colwill,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208029,2024-08-18T15:30:00+00:00,Premier League,Chelsea,Manchester City,Chelsea,47380,Marc Cucurella,D,80,,0,NULL_UNRESOLVED,0,0,MATCH
+1208029,2024-08-18T15:30:00+00:00,Premier League,Chelsea,Manchester City,Chelsea,116117,Moisés Caicedo,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208029,2024-08-18T15:30:00+00:00,Premier League,Chelsea,Manchester City,Chelsea,282125,Roméo Lavia,M,66,,0,NULL_UNRESOLVED,0,0,MATCH
+1208029,2024-08-18T15:30:00+00:00,Premier League,Chelsea,Manchester City,Chelsea,152982,Cole Palmer,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208029,2024-08-18T15:30:00+00:00,Premier League,Chelsea,Manchester City,Chelsea,5996,Enzo Fernández,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208029,2024-08-18T15:30:00+00:00,Premier League,Chelsea,Manchester City,Chelsea,269,Christopher Nkunku,M,58,,0,NULL_UNRESOLVED,0,0,MATCH
+1208029,2024-08-18T15:30:00+00:00,Premier League,Chelsea,Manchester City,Chelsea,283058,Nicolas Jackson,F,66,,0,NULL_UNRESOLVED,0,0,MATCH
+1208029,2024-08-18T15:30:00+00:00,Premier League,Chelsea,Manchester City,Chelsea,1864,Pedro Neto,F,32,,0,NULL_UNRESOLVED,0,0,MATCH
+1208029,2024-08-18T15:30:00+00:00,Premier League,Chelsea,Manchester City,Chelsea,148099,Kiernan Dewsbury-Hall,M,24,,0,NULL_UNRESOLVED,0,0,MATCH
+1208029,2024-08-18T15:30:00+00:00,Premier League,Chelsea,Manchester City,Chelsea,392270,Marc Guiu,F,24,,0,NULL_UNRESOLVED,0,0,MATCH
+1208029,2024-08-18T15:30:00+00:00,Premier League,Chelsea,Manchester City,Chelsea,336671,Renato Veiga,M,10,,0,NULL_UNRESOLVED,0,0,MATCH
+1208029,2024-08-18T15:30:00+00:00,Premier League,Chelsea,Manchester City,Manchester City,617,Ederson,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208029,2024-08-18T15:30:00+00:00,Premier League,Chelsea,Manchester City,Manchester City,5,Manuel Akanji,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208029,2024-08-18T15:30:00+00:00,Premier League,Chelsea,Manchester City,Manchester City,567,Rúben Dias,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208029,2024-08-18T15:30:00+00:00,Premier League,Chelsea,Manchester City,Manchester City,129033,Joško Gvardiol,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208029,2024-08-18T15:30:00+00:00,Premier League,Chelsea,Manchester City,Manchester City,284230,Rico Lewis,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208029,2024-08-18T15:30:00+00:00,Premier League,Chelsea,Manchester City,Manchester City,2291,Mateo Kovačić,M,90,1,1,MATCH,0,0,MATCH
+1208029,2024-08-18T15:30:00+00:00,Premier League,Chelsea,Manchester City,Manchester City,1422,Jérémy Doku,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208029,2024-08-18T15:30:00+00:00,Premier League,Chelsea,Manchester City,Manchester City,636,Bernardo Silva,M,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208029,2024-08-18T15:30:00+00:00,Premier League,Chelsea,Manchester City,Manchester City,629,Kevin De Bruyne,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208029,2024-08-18T15:30:00+00:00,Premier League,Chelsea,Manchester City,Manchester City,266657,Savinho,F,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208029,2024-08-18T15:30:00+00:00,Premier League,Chelsea,Manchester City,Manchester City,1100,Erling Haaland,F,90,1,1,MATCH,0,0,MATCH
+1208029,2024-08-18T15:30:00+00:00,Premier League,Chelsea,Manchester City,Manchester City,631,Phil Foden,M,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,Crystal Palace,19088,Dean Henderson,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,Crystal Palace,126949,Chris Richards,D,81,,0,NULL_UNRESOLVED,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,Crystal Palace,67971,Marc Guéhi,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,Crystal Palace,278898,Chadi Riad,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,Crystal Palace,13736,Daniel Muñoz,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,Crystal Palace,288102,Adam Wharton,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,Crystal Palace,2490,Jefferson Lerma,M,63,,0,NULL_UNRESOLVED,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,Crystal Palace,182201,Tyrick Mitchell,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,Crystal Palace,1135,Odsonne Édouard,F,71,,0,NULL_UNRESOLVED,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,Crystal Palace,19586,Eberechi Eze,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,Crystal Palace,25927,Jean-Philippe Mateta,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,Crystal Palace,2601,Daichi Kamada,M,27,,0,NULL_UNRESOLVED,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,Crystal Palace,2218,Ismaïla Sarr,F,19,,0,NULL_UNRESOLVED,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,Crystal Palace,18843,Jeffrey Schlupp,M,9,,0,NULL_UNRESOLVED,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,West Ham,253,Alphonse Aréola,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,West Ham,1231,Vladimír Coufal,D,63,,0,NULL_UNRESOLVED,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,West Ham,1445,Konstantinos Mavropanos,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,West Ham,18744,Max Kilman,D,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,West Ham,2284,Emerson Palmieri,D,89,,0,NULL_UNRESOLVED,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,West Ham,2476,Guido Rodríguez,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,West Ham,19428,Jarrod Bowen,M,90,1,1,MATCH,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,West Ham,1243,Tomáš Souček,M,78,1,1,MATCH,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,West Ham,1646,Lucas Paquetá,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,West Ham,15911,Mohammed Kudus,M,88,,0,NULL_UNRESOLVED,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,West Ham,18819,Michail Antonio,F,62,,0,NULL_UNRESOLVED,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,West Ham,18846,Aaron Wan-Bissaka,D,28,,0,NULL_UNRESOLVED,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,West Ham,25391,Niclas Füllkrug,F,27,,0,NULL_UNRESOLVED,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,West Ham,2869,Edson Álvarez,M,12,,0,NULL_UNRESOLVED,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,West Ham,138,Jean-Clair Todibo,D,8,,0,NULL_UNRESOLVED,0,0,MATCH
+1208034,2024-08-24T14:00:00+00:00,Premier League,Crystal Palace,West Ham,West Ham,18813,Aaron Cresswell,D,1,,0,NULL_UNRESOLVED,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Brentford,26232,Mark Flekken,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Brentford,1119,Kristoffer Ajer,D,39,,0,NULL_UNRESOLVED,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Brentford,19495,Nathan Collins,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Brentford,19789,Ethan Pinnock,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Brentford,25073,Vitaly Janelt,D,75,,0,NULL_UNRESOLVED,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Brentford,47438,Mathias Jensen,M,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Brentford,30407,Christian Nørgaard,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Brentford,15908,Mikkel Damsgaard,M,82,,0,NULL_UNRESOLVED,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Brentford,20589,Bryan Mbeumo,F,90,2,2,MATCH,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Brentford,20649,Yoane Wissa,F,90,1,1,MATCH,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Brentford,178077,Kevin Schade,F,75,,0,NULL_UNRESOLVED,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Brentford,15745,Mads Roerslev,D,51,,0,NULL_UNRESOLVED,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Brentford,36922,Sepp van den Berg,D,15,,0,NULL_UNRESOLVED,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Brentford,106725,Keane Lewis-Potter,F,15,,0,NULL_UNRESOLVED,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Brentford,153066,Fabio Carvalho,M,8,,0,NULL_UNRESOLVED,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Southampton,20355,Aaron Ramsdale,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Southampton,144729,Taylor Harwood-Bellis,D,56,,0,NULL_UNRESOLVED,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Southampton,2999,Jan Bednarek,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Southampton,18940,Jack Stephens,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Southampton,32887,Yukinari Sugawara,M,90,1,1,MATCH,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Southampton,130421,Will Smallbone,M,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Southampton,19733,Flynn Downes,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Southampton,19825,Joe Aribo,M,82,,0,NULL_UNRESOLVED,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Southampton,171,Kyle Walker-Peters,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Southampton,19484,Adam Armstrong,F,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Southampton,19485,Ben Brereton Díaz,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Southampton,336585,Mateus Fernandes,M,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Southampton,137302,Cameron Archer,F,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Southampton,304317,Tyler Dibling,M,34,,0,NULL_UNRESOLVED,0,0,MATCH
+1208042,2024-08-31T14:00:00+00:00,Premier League,Brentford,Southampton,Southampton,295,Adam Lallana,M,8,,0,NULL_UNRESOLVED,1,1,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,Fulham,1438,Bernd Leno,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,Fulham,657,Kenny Tete,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,Fulham,2729,Joachim Andersen,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,Fulham,152967,Calvin Bassey,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,Fulham,19549,Antonee Robinson,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,Fulham,899,Andreas Pereira,M,86,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,Fulham,2823,Saša Lukić,M,66,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,Fulham,18753,Adama Traoré,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,Fulham,1161,Emile Smith Rowe,M,73,,0,NULL_UNRESOLVED,1,1,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,Fulham,1455,Alex Iwobi,M,66,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,Fulham,2887,Raúl Jiménez,F,73,1,1,MATCH,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,Fulham,1934,Sander Berge,M,24,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,Fulham,727,Reiss Nelson,F,24,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,Fulham,19025,Tom Cairney,M,17,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,Fulham,195106,Rodrigo Muniz,F,17,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,Fulham,19480,Harrison Reed,M,11,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,West Ham,253,Alphonse Aréola,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,West Ham,18846,Aaron Wan-Bissaka,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,West Ham,1445,Konstantinos Mavropanos,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,West Ham,18744,Max Kilman,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,West Ham,2284,Emerson Palmieri,D,57,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,West Ham,2869,Edson Álvarez,M,82,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,West Ham,2476,Guido Rodríguez,M,70,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,West Ham,19428,Jarrod Bowen,M,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,West Ham,1243,Tomáš Souček,M,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,West Ham,15911,Mohammed Kudus,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,West Ham,18819,Michail Antonio,F,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,West Ham,37724,Crysencio Summerville,F,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,West Ham,1646,Lucas Paquetá,M,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,West Ham,1231,Vladimír Coufal,D,33,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,West Ham,930,Carlos Soler,M,20,,0,NULL_UNRESOLVED,0,0,MATCH
+1208055,2024-09-14T14:00:00+00:00,Premier League,Fulham,West Ham,West Ham,18955,Danny Ings,F,8,1,1,MATCH,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Wolves,19143,Sam Johnstone,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Wolves,130,Nélson Semedo,D,77,,0,NULL_UNRESOLVED,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Wolves,195717,Yerson Mosquera,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Wolves,19147,Craig Dawson,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Wolves,21138,Rayan Aït Nouri,D,86,,0,NULL_UNRESOLVED,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Wolves,18947,Mario Lemina,M,90,1,1,MATCH,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Wolves,265784,André,M,77,,0,NULL_UNRESOLVED,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Wolves,195103,João Gomes,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Wolves,20665,Jean-Ricner Bellegarde,M,70,,0,NULL_UNRESOLVED,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Wolves,1165,Matheus Cunha,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Wolves,2032,Jørgen Strand Larsen,F,86,,0,NULL_UNRESOLVED,1,1,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Wolves,24888,Hee-Chan Hwang,F,20,,0,NULL_UNRESOLVED,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Wolves,18742,Matt Doherty,D,13,,0,NULL_UNRESOLVED,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Wolves,144732,Tommy Doyle,M,13,,0,NULL_UNRESOLVED,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Wolves,282126,Carlos Borges,F,13,,0,NULL_UNRESOLVED,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Wolves,925,Gonçalo Guedes,F,13,,0,NULL_UNRESOLVED,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Newcastle,18911,Nick Pope,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Newcastle,158694,Valentino Livramento,D,64,,0,NULL_UNRESOLVED,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Newcastle,2806,Fabian Schär,D,90,1,1,MATCH,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Newcastle,18961,Dan Burn,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Newcastle,284492,Lewis Hall,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Newcastle,18901,Sean Longstaff,M,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Newcastle,10135,Bruno Guimarães,M,87,,0,NULL_UNRESOLVED,1,1,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Newcastle,723,Joelinton,M,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Newcastle,19163,Jacob Murphy,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Newcastle,2864,Alexander Isak,F,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Newcastle,138787,Anthony Gordon,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Newcastle,31146,Sandro Tonali,M,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Newcastle,18778,Harvey Barnes,M,45,1,1,MATCH,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Newcastle,1463,Joe Willock,M,45,,0,NULL_UNRESOLVED,1,1,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Newcastle,169,Kieran Trippier,D,26,,0,NULL_UNRESOLVED,0,0,MATCH
+1208060,2024-09-15T15:30:00+00:00,Premier League,Wolves,Newcastle,Newcastle,19263,Lloyd Kelly,D,12,,0,NULL_UNRESOLVED,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Aston Villa,19599,Emiliano Martínez,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Aston Villa,19354,Ezri Konsa,D,90,1,1,MATCH,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Aston Villa,21090,Diego Carlos,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Aston Villa,46815,Pau Torres,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Aston Villa,2724,Lucas Digne,D,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Aston Villa,162714,Amadou Onana,M,62,,0,NULL_UNRESOLVED,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Aston Villa,2926,Youri Tielemans,M,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Aston Villa,19191,John McGinn,M,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Aston Villa,19170,Morgan Rogers,M,90,,0,NULL_UNRESOLVED,2,2,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Aston Villa,19192,Jacob Ramsey,M,62,,0,NULL_UNRESOLVED,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Aston Villa,19366,Ollie Watkins,F,89,1,1,MATCH,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Aston Villa,138816,Ian Maatsen,D,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Aston Villa,983,Leon Bailey,M,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Aston Villa,2287,Ross Barkley,M,28,,0,NULL_UNRESOLVED,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Aston Villa,13489,Jhon Durán,F,28,1,1,MATCH,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Aston Villa,19071,Emiliano Buendía,M,1,,0,NULL_UNRESOLVED,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Wolves,19143,Sam Johnstone,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Wolves,130,Nélson Semedo,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Wolves,195717,Yerson Mosquera,D,82,,0,NULL_UNRESOLVED,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Wolves,19147,Craig Dawson,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Wolves,21138,Rayan Aït Nouri,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Wolves,265784,André,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Wolves,20665,Jean-Ricner Bellegarde,M,71,,0,NULL_UNRESOLVED,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Wolves,195103,João Gomes,M,82,,0,NULL_UNRESOLVED,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Wolves,18947,Mario Lemina,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Wolves,1165,Matheus Cunha,M,90,1,1,MATCH,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Wolves,2032,Jørgen Strand Larsen,F,65,,0,NULL_UNRESOLVED,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Wolves,925,Gonçalo Guedes,F,25,,0,NULL_UNRESOLVED,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Wolves,282770,Rodrigo Gomes,F,19,,0,NULL_UNRESOLVED,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Wolves,135334,Santiago Bueno,D,8,,0,NULL_UNRESOLVED,0,0,MATCH
+1208061,2024-09-21T14:00:00+00:00,Premier League,Aston Villa,Wolves,Wolves,144732,Tommy Doyle,M,8,,0,NULL_UNRESOLVED,0,0,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,Brentford,26232,Mark Flekken,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,Brentford,36922,Sepp van den Berg,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,Brentford,19495,Nathan Collins,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,Brentford,19789,Ethan Pinnock,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,Brentford,1119,Kristoffer Ajer,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,Brentford,178077,Kevin Schade,M,60,,0,NULL_UNRESOLVED,0,0,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,Brentford,15908,Mikkel Damsgaard,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,Brentford,25073,Vitaly Janelt,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,Brentford,106725,Keane Lewis-Potter,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,Brentford,153066,Fabio Carvalho,F,85,,0,NULL_UNRESOLVED,1,1,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,Brentford,20589,Bryan Mbeumo,F,90,1,1,MATCH,0,0,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,Brentford,263538,Yehor Yarmoliuk,M,30,,0,NULL_UNRESOLVED,0,0,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,Brentford,430734,Yunus Konak,M,13,,0,NULL_UNRESOLVED,0,0,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,West Ham,253,Alphonse Aréola,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,West Ham,18846,Aaron Wan-Bissaka,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,West Ham,138,Jean-Clair Todibo,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,West Ham,18744,Max Kilman,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,West Ham,2284,Emerson Palmieri,D,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,West Ham,2476,Guido Rodríguez,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,West Ham,19428,Jarrod Bowen,M,89,,0,NULL_UNRESOLVED,0,0,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,West Ham,1243,Tomáš Souček,M,90,1,1,MATCH,0,0,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,West Ham,1646,Lucas Paquetá,M,76,,0,NULL_UNRESOLVED,0,0,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,West Ham,15911,Mohammed Kudus,M,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,West Ham,18819,Michail Antonio,F,75,,0,NULL_UNRESOLVED,1,1,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,West Ham,1445,Konstantinos Mavropanos,D,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,West Ham,930,Carlos Soler,M,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,West Ham,18955,Danny Ings,F,15,,0,NULL_UNRESOLVED,0,0,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,West Ham,37724,Crysencio Summerville,F,14,,0,NULL_UNRESOLVED,0,0,MATCH
+1208073,2024-09-28T14:00:00+00:00,Premier League,Brentford,West Ham,West Ham,68466,Andy Irving,M,1,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Leicester,15870,Mads Hermansen,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Leicester,19760,James Justin,D,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Leicester,8694,Wout Faes,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Leicester,30427,Caleb Okoli,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Leicester,158710,Victor Kristiansen,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Leicester,18786,Wilfred Ndidi,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Leicester,180,Oliver Skipp,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Leicester,311334,Facundo Buonanotte,M,82,1,1,MATCH,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Leicester,3428,Jordan Ayew,M,88,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Leicester,879,Stephy Mavididi,M,82,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Leicester,18788,Jamie Vardy,F,74,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Leicester,1135,Odsonne Édouard,F,16,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Leicester,19004,Bobby Decordova-Reid,F,8,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Leicester,303467,Abdul Fatawu Issahaku,F,8,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Leicester,22233,Boubakary Soumaré,M,8,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Bournemouth,2273,Kepa Arrizabalaga,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Bournemouth,18869,Adam Smith,D,63,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Bournemouth,161671,Illia Zabarnyi,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Bournemouth,6610,Marcos Senesi,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Bournemouth,206254,Miloš Kerkez,D,63,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Bournemouth,18872,Lewis Cook,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Bournemouth,1125,Ryan Christie,M,74,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Bournemouth,19281,Antoine Semenyo,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Bournemouth,792,Justin Kluivert,M,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Bournemouth,19245,Marcus Tavernier,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Bournemouth,152856,Evanilson,F,81,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Bournemouth,284797,Dango Ouattara,F,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Bournemouth,37161,Luis Sinisterra,F,27,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Bournemouth,304853,Alex Scott,M,27,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Bournemouth,47499,Enes Ünal,F,16,,0,NULL_UNRESOLVED,0,0,MATCH
+1208088,2024-10-05T14:00:00+00:00,Premier League,Leicester,Bournemouth,Bournemouth,18870,David Brooks,M,9,,0,NULL_UNRESOLVED,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,Tottenham,31354,Guglielmo Vicario,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,Tottenham,47519,Pedro Porro,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,Tottenham,30776,Cristian Romero,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,Tottenham,152849,Micky van de Ven,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,Tottenham,204039,Destiny Udogie,D,88,,0,NULL_UNRESOLVED,1,1,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,Tottenham,30435,Dejan Kulusevski,M,90,1,1,MATCH,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,Tottenham,18968,Yves Bissouma,M,81,1,1,MATCH,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,Tottenham,18784,James Maddison,M,45,,0,NULL_UNRESOLVED,1,1,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,Tottenham,129711,Brennan Johnson,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,Tottenham,18883,Dominic Solanke,F,81,,0,NULL_UNRESOLVED,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,Tottenham,186,Heung-min Son,F,70,1,1,MATCH,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,Tottenham,237129,Pape Matar Sarr,M,45,,0,NULL_UNRESOLVED,1,1,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,Tottenham,1166,Timo Werner,F,20,,0,NULL_UNRESOLVED,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,Tottenham,863,Rodrigo Bentancur,M,9,,0,NULL_UNRESOLVED,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,Tottenham,2413,Richarlison,F,9,,0,NULL_UNRESOLVED,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,Tottenham,328089,Archie Gray,M,10,,0,NULL_UNRESOLVED,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,West Ham,253,Alphonse Aréola,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,West Ham,18846,Aaron Wan-Bissaka,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,West Ham,138,Jean-Clair Todibo,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,West Ham,18744,Max Kilman,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,West Ham,2284,Emerson Palmieri,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,West Ham,2476,Guido Rodríguez,M,70,,0,NULL_UNRESOLVED,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,West Ham,19428,Jarrod Bowen,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,West Ham,1243,Tomáš Souček,M,61,,0,NULL_UNRESOLVED,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,West Ham,1646,Lucas Paquetá,M,61,,0,NULL_UNRESOLVED,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,West Ham,15911,Mohammed Kudus,M,86,1,1,MATCH,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,West Ham,18819,Michail Antonio,F,61,,0,NULL_UNRESOLVED,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,West Ham,930,Carlos Soler,M,29,,0,NULL_UNRESOLVED,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,West Ham,37724,Crysencio Summerville,F,29,,0,NULL_UNRESOLVED,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,West Ham,2869,Edson Álvarez,M,29,,0,NULL_UNRESOLVED,0,0,MATCH
+1208099,2024-10-19T11:30:00+00:00,Premier League,Tottenham,West Ham,West Ham,1445,Konstantinos Mavropanos,D,20,,0,NULL_UNRESOLVED,0,0,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Wolves,1590,José Sá,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Wolves,135334,Santiago Bueno,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Wolves,19147,Craig Dawson,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Wolves,41606,Toti Gomes,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Wolves,130,Nélson Semedo,M,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Wolves,195103,João Gomes,M,89,,0,NULL_UNRESOLVED,0,0,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Wolves,265784,André,M,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Wolves,18947,Mario Lemina,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Wolves,21138,Rayan Aït Nouri,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Wolves,2032,Jørgen Strand Larsen,F,80,1,1,MATCH,0,0,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Wolves,1165,Matheus Cunha,F,67,,0,NULL_UNRESOLVED,0,0,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Wolves,144732,Tommy Doyle,M,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Wolves,282126,Carlos Borges,F,23,,0,NULL_UNRESOLVED,0,0,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Wolves,925,Gonçalo Guedes,F,10,,0,NULL_UNRESOLVED,0,0,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Wolves,20665,Jean-Ricner Bellegarde,M,9,,0,NULL_UNRESOLVED,0,0,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Manchester City,617,Ederson,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Manchester City,284230,Rico Lewis,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Manchester City,626,John Stones,D,90,1,1,MATCH,0,0,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Manchester City,567,Rúben Dias,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Manchester City,129033,Joško Gvardiol,D,90,1,1,MATCH,0,0,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Manchester City,2291,Mateo Kovačić,M,86,,0,NULL_UNRESOLVED,0,0,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Manchester City,266657,Savinho,M,73,,0,NULL_UNRESOLVED,0,0,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Manchester City,633,İlkay Gündoğan,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Manchester City,636,Bernardo Silva,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Manchester City,1422,Jérémy Doku,M,66,,0,NULL_UNRESOLVED,1,1,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Manchester City,1100,Erling Haaland,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Manchester City,631,Phil Foden,M,24,,0,NULL_UNRESOLVED,1,1,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Manchester City,19187,Jack Grealish,M,17,,0,NULL_UNRESOLVED,0,0,MATCH
+1208100,2024-10-20T13:00:00+00:00,Premier League,Wolves,Manchester City,Manchester City,41621,Matheus Nunes,M,13,,0,NULL_UNRESOLVED,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Everton,2932,Jordan Pickford,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Everton,894,Ashley Young,D,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Everton,2936,James Tarkowski,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Everton,2934,Michael Keane,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Everton,2165,Vitaliy Mykolenko,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Everton,18805,Abdoulaye Doucouré,M,80,,0,NULL_UNRESOLVED,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Everton,2990,Idrissa Gueye,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Everton,19128,Jack Harrison,M,68,,0,NULL_UNRESOLVED,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Everton,18929,Dwight McNeil,M,86,,0,NULL_UNRESOLVED,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Everton,18592,Iliman Ndiaye,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Everton,18766,Dominic Calvert-Lewin,F,81,,0,NULL_UNRESOLVED,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Everton,15884,Jesper Lindstrøm,M,22,,0,NULL_UNRESOLVED,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Everton,24882,Orel Mangala,M,10,,0,NULL_UNRESOLVED,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Everton,125743,Beto,F,9,1,1,MATCH,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Everton,17661,Jarrad Branthwaite,D,11,,0,NULL_UNRESOLVED,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Fulham,1438,Bernd Leno,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Fulham,657,Kenny Tete,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Fulham,18814,Issa Diop,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Fulham,152967,Calvin Bassey,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Fulham,19549,Antonee Robinson,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Fulham,899,Andreas Pereira,M,79,,0,NULL_UNRESOLVED,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Fulham,1934,Sander Berge,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Fulham,18753,Adama Traoré,M,68,,0,NULL_UNRESOLVED,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Fulham,1161,Emile Smith Rowe,M,79,,0,NULL_UNRESOLVED,1,1,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Fulham,1455,Alex Iwobi,M,89,1,1,MATCH,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Fulham,2887,Raúl Jiménez,F,89,,0,NULL_UNRESOLVED,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Fulham,727,Reiss Nelson,F,22,,0,NULL_UNRESOLVED,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Fulham,19480,Harrison Reed,M,11,,0,NULL_UNRESOLVED,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Fulham,19221,Harry Wilson,M,11,,0,NULL_UNRESOLVED,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Fulham,131,Jorge Cuenca,D,1,,0,NULL_UNRESOLVED,0,0,MATCH
+1208109,2024-10-26T16:30:00+00:00,Premier League,Everton,Fulham,Fulham,195106,Rodrigo Muniz,F,1,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Southampton,20355,Aaron Ramsdale,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Southampton,171,Kyle Walker-Peters,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Southampton,144729,Taylor Harwood-Bellis,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Southampton,2999,Jan Bednarek,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Southampton,18940,Jack Stephens,D,79,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Southampton,19587,Ryan Manning,D,59,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Southampton,19484,Adam Armstrong,M,90,1,1,MATCH,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Southampton,19733,Flynn Downes,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Southampton,295,Adam Lallana,M,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Southampton,336585,Mateus Fernandes,M,89,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Southampton,137302,Cameron Archer,F,89,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Southampton,19825,Joe Aribo,M,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Southampton,304317,Tyler Dibling,M,31,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Southampton,32887,Yukinari Sugawara,D,11,,0,NULL_UNRESOLVED,1,1,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Southampton,270508,Lesley Ugochukwu,M,1,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Southampton,15812,Paul Onuachu,F,1,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Everton,2932,Jordan Pickford,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Everton,894,Ashley Young,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Everton,2936,James Tarkowski,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Everton,2934,Michael Keane,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Everton,2165,Vitaliy Mykolenko,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Everton,2990,Idrissa Gueye,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Everton,24882,Orel Mangala,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Everton,15884,Jesper Lindstrøm,M,88,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Everton,18929,Dwight McNeil,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Everton,18592,Iliman Ndiaye,M,62,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Everton,18766,Dominic Calvert-Lewin,F,62,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Everton,19128,Jack Harrison,F,28,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Everton,125743,Beto,F,28,,0,NULL_UNRESOLVED,0,0,MATCH
+1208120,2024-11-02T15:00:00+00:00,Premier League,Southampton,Everton,Everton,17661,Jarrad Branthwaite,D,10,,0,NULL_UNRESOLVED,0,0,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Nottingham Forest,2919,Matz Sels,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Nottingham Forest,2771,Ola Aina,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Nottingham Forest,2817,Nikola Milenković,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Nottingham Forest,363695,Murillo,D,90,1,1,MATCH,0,0,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Nottingham Forest,47547,Álex Moreno,D,88,,0,NULL_UNRESOLVED,0,0,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Nottingham Forest,19305,Ryan Yates,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Nottingham Forest,6056,Nicolás Domínguez,M,74,,0,NULL_UNRESOLVED,0,0,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Nottingham Forest,153430,Anthony Elanga,M,88,,0,NULL_UNRESOLVED,1,1,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Nottingham Forest,18746,Morgan Gibbs-White,M,59,,0,NULL_UNRESOLVED,0,0,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Nottingham Forest,2298,Callum Hudson-Odoi,M,59,,0,NULL_UNRESOLVED,0,0,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Nottingham Forest,18931,Chris Wood,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Nottingham Forest,138908,Elliot Anderson,M,31,,0,NULL_UNRESOLVED,0,0,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Nottingham Forest,141901,Jota Silva,F,31,,0,NULL_UNRESOLVED,0,0,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Nottingham Forest,196298,Ramón Sosa,F,16,,0,NULL_UNRESOLVED,0,0,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Nottingham Forest,2938,James Ward-Prowse,M,10,,0,NULL_UNRESOLVED,0,0,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Nottingham Forest,8598,Taiwo Awoniyi,F,10,,0,NULL_UNRESOLVED,0,0,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Newcastle,18911,Nick Pope,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Newcastle,158694,Valentino Livramento,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Newcastle,2806,Fabian Schär,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Newcastle,18961,Dan Burn,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Newcastle,284492,Lewis Hall,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Newcastle,18901,Sean Longstaff,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Newcastle,10135,Bruno Guimarães,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Newcastle,1463,Joe Willock,M,69,,0,NULL_UNRESOLVED,0,0,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Newcastle,138787,Anthony Gordon,F,80,,0,NULL_UNRESOLVED,0,0,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Newcastle,2864,Alexander Isak,F,89,1,1,MATCH,1,1,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Newcastle,723,Joelinton,F,90,1,1,MATCH,0,0,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Newcastle,31146,Sandro Tonali,M,21,,0,NULL_UNRESOLVED,1,1,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Newcastle,18778,Harvey Barnes,M,10,1,1,MATCH,0,0,MATCH
+1208129,2024-11-10T14:00:00+00:00,Premier League,Nottingham Forest,Newcastle,Newcastle,315237,William Osula,F,1,,0,NULL_UNRESOLVED,0,0,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Manchester City,617,Ederson,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Manchester City,627,Kyle Walker,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Manchester City,626,John Stones,D,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Manchester City,5,Manuel Akanji,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Manchester City,129033,Joško Gvardiol,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Manchester City,284230,Rico Lewis,M,74,,0,NULL_UNRESOLVED,0,0,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Manchester City,633,İlkay Gündoğan,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Manchester City,636,Bernardo Silva,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Manchester City,631,Phil Foden,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Manchester City,1100,Erling Haaland,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Manchester City,266657,Savinho,F,74,,0,NULL_UNRESOLVED,0,0,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Manchester City,18861,Nathan Aké,D,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Manchester City,19187,Jack Grealish,M,16,,0,NULL_UNRESOLVED,0,0,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Manchester City,629,Kevin De Bruyne,M,16,,0,NULL_UNRESOLVED,0,0,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Tottenham,31354,Guglielmo Vicario,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Tottenham,47519,Pedro Porro,D,90,1,1,MATCH,0,0,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Tottenham,162498,Radu Drăguşin,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Tottenham,164,Ben Davies,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Tottenham,204039,Destiny Udogie,D,89,,0,NULL_UNRESOLVED,0,0,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Tottenham,237129,Pape Matar Sarr,M,89,,0,NULL_UNRESOLVED,0,0,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Tottenham,18968,Yves Bissouma,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Tottenham,18784,James Maddison,M,89,2,2,MATCH,0,0,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Tottenham,30435,Dejan Kulusevski,F,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Tottenham,18883,Dominic Solanke,F,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Tottenham,186,Heung-min Son,F,63,,0,NULL_UNRESOLVED,1,1,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Tottenham,129711,Brennan Johnson,F,27,1,1,MATCH,0,0,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Tottenham,1166,Timo Werner,F,1,,0,NULL_UNRESOLVED,1,1,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Tottenham,19235,Djed Spence,D,1,,0,NULL_UNRESOLVED,0,0,MATCH
+1208140,2024-11-23T17:30:00+00:00,Premier League,Manchester City,Tottenham,Tottenham,347316,Lucas Bergvall,M,1,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Nottingham Forest,2919,Matz Sels,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Nottingham Forest,2771,Ola Aina,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Nottingham Forest,2817,Nikola Milenković,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Nottingham Forest,363695,Murillo,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Nottingham Forest,138780,Neco Williams,D,77,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Nottingham Forest,138908,Elliot Anderson,M,71,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Nottingham Forest,19305,Ryan Yates,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Nottingham Forest,141901,Jota Silva,M,78,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Nottingham Forest,18746,Morgan Gibbs-White,M,78,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Nottingham Forest,2298,Callum Hudson-Odoi,M,88,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Nottingham Forest,18931,Chris Wood,F,90,1,1,MATCH,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Nottingham Forest,6056,Nicolás Domínguez,M,19,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Nottingham Forest,47547,Álex Moreno,D,13,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Nottingham Forest,67943,Morato,D,12,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Nottingham Forest,153430,Anthony Elanga,F,12,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Nottingham Forest,196298,Ramón Sosa,F,10,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Ipswich,616,Arijanet Murić,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Ipswich,19182,Axel Tuanzebe,D,79,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Ipswich,17597,Dara O'Shea,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Ipswich,20457,Cameron Burgess,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Ipswich,19119,Leif Davis,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Ipswich,19558,Sam Morsy,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Ipswich,15797,Jens Cajuste,M,74,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Ipswich,284428,Omari Hutchinson,M,79,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Ipswich,20007,Conor Chaplin,M,74,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Ipswich,17579,Sammie Szmodics,M,64,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Ipswich,161948,Liam Delap,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Ipswich,19136,Jack Clarke,F,26,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Ipswich,18397,Jack Taylor,M,16,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Ipswich,20089,Wes Burns,F,16,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Ipswich,138836,Harry Clarke,D,11,,0,NULL_UNRESOLVED,0,0,MATCH
+1208149,2024-11-30T15:00:00+00:00,Premier League,Nottingham Forest,Ipswich,Ipswich,126791,Nathan Broadhead,F,11,,0,NULL_UNRESOLVED,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,Leicester,15870,Mads Hermansen,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,Leicester,19760,James Justin,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,Leicester,18741,Conor Coady,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,Leicester,18943,Jannik Vestergaard,D,60,,0,NULL_UNRESOLVED,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,Leicester,158710,Victor Kristiansen,D,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,Leicester,18786,Wilfred Ndidi,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,Leicester,22233,Boubakary Soumaré,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,Leicester,283290,Kasey McAteer,M,74,,0,NULL_UNRESOLVED,1,1,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,Leicester,311334,Facundo Buonanotte,M,89,,0,NULL_UNRESOLVED,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,Leicester,340573,Bilal El Khannouss,M,74,1,1,MATCH,1,1,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,Leicester,18788,Jamie Vardy,F,60,1,1,MATCH,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,Leicester,8694,Wout Faes,D,30,,0,NULL_UNRESOLVED,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,Leicester,1098,Patson Daka,F,30,1,1,MATCH,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,Leicester,19004,Bobby Decordova-Reid,F,16,,0,NULL_UNRESOLVED,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,Leicester,879,Stephy Mavididi,F,16,,0,NULL_UNRESOLVED,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,Leicester,3428,Jordan Ayew,F,9,,0,NULL_UNRESOLVED,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,West Ham,2997,Łukasz Fabiański,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,West Ham,1231,Vladimír Coufal,D,62,,0,NULL_UNRESOLVED,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,West Ham,1445,Konstantinos Mavropanos,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,West Ham,18744,Max Kilman,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,West Ham,18846,Aaron Wan-Bissaka,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,West Ham,2869,Edson Álvarez,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,West Ham,1243,Tomáš Souček,M,62,,0,NULL_UNRESOLVED,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,West Ham,19428,Jarrod Bowen,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,West Ham,930,Carlos Soler,M,62,,0,NULL_UNRESOLVED,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,West Ham,15911,Mohammed Kudus,M,79,,0,NULL_UNRESOLVED,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,West Ham,18955,Danny Ings,F,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,West Ham,37724,Crysencio Summerville,F,45,,0,NULL_UNRESOLVED,1,1,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,West Ham,2284,Emerson Palmieri,D,28,,0,NULL_UNRESOLVED,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,West Ham,1646,Lucas Paquetá,M,28,,0,NULL_UNRESOLVED,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,West Ham,18819,Michail Antonio,F,28,,0,NULL_UNRESOLVED,0,0,MATCH
+1208159,2024-12-03T20:15:00+00:00,Premier League,Leicester,West Ham,West Ham,25391,Niclas Füllkrug,F,11,1,1,MATCH,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Bournemouth,2273,Kepa Arrizabalaga,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Bournemouth,18869,Adam Smith,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Bournemouth,161671,Illia Zabarnyi,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Bournemouth,361497,Dean Huijsen,D,90,1,1,MATCH,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Bournemouth,206254,Miloš Kerkez,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Bournemouth,1150,Tyler Adams,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Bournemouth,1125,Ryan Christie,M,77,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Bournemouth,19281,Antoine Semenyo,M,85,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Bournemouth,792,Justin Kluivert,M,64,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Bournemouth,19245,Marcus Tavernier,M,85,,0,NULL_UNRESOLVED,1,1,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Bournemouth,152856,Evanilson,F,85,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Bournemouth,284797,Dango Ouattara,F,26,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Bournemouth,18872,Lewis Cook,M,13,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Bournemouth,2734,Philip Billing,M,12,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Bournemouth,18870,David Brooks,M,12,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Bournemouth,47499,Enes Ünal,F,12,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Tottenham,18932,Fraser Forster,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Tottenham,328089,Archie Gray,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Tottenham,162498,Radu Drăguşin,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Tottenham,164,Ben Davies,D,62,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Tottenham,204039,Destiny Udogie,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Tottenham,237129,Pape Matar Sarr,M,57,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Tottenham,18968,Yves Bissouma,M,80,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Tottenham,18784,James Maddison,M,80,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Tottenham,30435,Dejan Kulusevski,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Tottenham,18883,Dominic Solanke,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Tottenham,129711,Brennan Johnson,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Tottenham,186,Heung-min Son,F,33,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Tottenham,47519,Pedro Porro,D,28,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Tottenham,347316,Lucas Bergvall,M,10,,0,NULL_UNRESOLVED,0,0,MATCH
+1208153,2024-12-05T20:15:00+00:00,Premier League,Bournemouth,Tottenham,Tottenham,1166,Timo Werner,F,10,,0,NULL_UNRESOLVED,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Tottenham,18932,Fraser Forster,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Tottenham,47519,Pedro Porro,D,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Tottenham,30776,Cristian Romero,D,15,,0,NULL_UNRESOLVED,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Tottenham,152849,Micky van de Ven,D,79,,0,NULL_UNRESOLVED,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Tottenham,204039,Destiny Udogie,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Tottenham,30435,Dejan Kulusevski,M,79,1,1,MATCH,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Tottenham,18968,Yves Bissouma,M,79,,0,NULL_UNRESOLVED,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Tottenham,237129,Pape Matar Sarr,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Tottenham,129711,Brennan Johnson,F,53,,0,NULL_UNRESOLVED,1,1,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Tottenham,18883,Dominic Solanke,F,90,1,1,MATCH,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Tottenham,186,Heung-min Son,F,90,1,1,MATCH,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Tottenham,162498,Radu Drăguşin,D,75,,0,NULL_UNRESOLVED,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Tottenham,1166,Timo Werner,F,37,,0,NULL_UNRESOLVED,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Tottenham,328089,Archie Gray,M,11,,0,NULL_UNRESOLVED,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Tottenham,347316,Lucas Bergvall,M,11,,0,NULL_UNRESOLVED,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Tottenham,18784,James Maddison,M,11,,0,NULL_UNRESOLVED,1,1,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Chelsea,18959,Robert Sánchez,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Chelsea,116117,Moisés Caicedo,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Chelsea,95,Benoît Badiashile,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Chelsea,152953,Levi Colwill,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Chelsea,47380,Marc Cucurella,D,89,,0,NULL_UNRESOLVED,1,1,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Chelsea,282125,Roméo Lavia,M,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Chelsea,5996,Enzo Fernández,M,90,1,1,MATCH,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Chelsea,1864,Pedro Neto,M,86,,0,NULL_UNRESOLVED,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Chelsea,152982,Cole Palmer,M,89,2,2,MATCH,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Chelsea,18,Jadon Sancho,M,90,1,1,MATCH,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Chelsea,283058,Nicolas Jackson,F,76,,0,NULL_UNRESOLVED,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Chelsea,161907,Malo Gusto,D,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Chelsea,269,Christopher Nkunku,F,14,,0,NULL_UNRESOLVED,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Chelsea,136723,Noni Madueke,F,13,,0,NULL_UNRESOLVED,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Chelsea,336671,Renato Veiga,M,8,,0,NULL_UNRESOLVED,0,0,MATCH
+1208171,2024-12-08T16:30:00+00:00,Premier League,Tottenham,Chelsea,Chelsea,583,João Félix,F,8,,0,NULL_UNRESOLVED,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester City,617,Ederson,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester City,627,Kyle Walker,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester City,567,Rúben Dias,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester City,129033,Joško Gvardiol,D,90,1,1,MATCH,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester City,41621,Matheus Nunes,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester City,633,İlkay Gündoğan,M,89,,0,NULL_UNRESOLVED,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester City,636,Bernardo Silva,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester City,629,Kevin De Bruyne,M,68,,0,NULL_UNRESOLVED,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester City,631,Phil Foden,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester City,1422,Jérémy Doku,M,77,,0,NULL_UNRESOLVED,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester City,1100,Erling Haaland,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester City,2291,Mateo Kovačić,M,22,,0,NULL_UNRESOLVED,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester City,19187,Jack Grealish,M,13,,0,NULL_UNRESOLVED,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester City,266657,Savinho,F,1,,0,NULL_UNRESOLVED,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester United,526,André Onana,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester United,532,Matthijs de Ligt,D,79,,0,NULL_UNRESOLVED,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester United,2935,Harry Maguire,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester United,2467,Lisandro Martínez,D,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester United,545,Noussair Mazraoui,M,78,,0,NULL_UNRESOLVED,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester United,1485,Bruno Fernandes,M,90,1,1,MATCH,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester United,51494,Manuel Ugarte,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester United,886,Diogo Dalot,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester United,157997,Amad Diallo,F,89,1,1,MATCH,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester United,288006,Rasmus Højlund,F,78,,0,NULL_UNRESOLVED,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester United,19220,Mason Mount,F,14,,0,NULL_UNRESOLVED,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester United,284322,Kobbie Mainoo,M,76,,0,NULL_UNRESOLVED,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester United,9971,Antony,F,12,,0,NULL_UNRESOLVED,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester United,70100,Joshua Zirkzee,F,12,,0,NULL_UNRESOLVED,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester United,342970,Leny Yoro,D,11,,0,NULL_UNRESOLVED,0,0,MATCH
+1208178,2024-12-15T16:30:00+00:00,Premier League,Manchester City,Manchester United,Manchester United,889,Victor Lindelöf,D,1,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Ipswich,616,Arijanet Murić,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Ipswich,138836,Harry Clarke,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Ipswich,17597,Dara O'Shea,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Ipswich,20457,Cameron Burgess,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Ipswich,19119,Leif Davis,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Ipswich,19558,Sam Morsy,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Ipswich,15797,Jens Cajuste,M,62,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Ipswich,20089,Wes Burns,M,78,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Ipswich,284428,Omari Hutchinson,M,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Ipswich,17579,Sammie Szmodics,M,78,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Ipswich,20007,Conor Chaplin,F,62,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Ipswich,299813,Ali Al-Hamadi,F,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Ipswich,19130,Kalvin Phillips,M,28,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Ipswich,18397,Jack Taylor,M,28,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Ipswich,18823,Ben Johnson,D,12,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Ipswich,126791,Nathan Broadhead,F,12,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Newcastle,18886,Martin Dúbravka,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Newcastle,158694,Valentino Livramento,D,64,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Newcastle,2806,Fabian Schär,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Newcastle,18961,Dan Burn,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Newcastle,284492,Lewis Hall,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Newcastle,31146,Sandro Tonali,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Newcastle,10135,Bruno Guimarães,M,80,,0,NULL_UNRESOLVED,1,1,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Newcastle,1463,Joe Willock,M,64,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Newcastle,19163,Jacob Murphy,F,64,1,1,MATCH,1,1,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Newcastle,2864,Alexander Isak,F,73,3,3,MATCH,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Newcastle,138787,Anthony Gordon,F,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Newcastle,169,Kieran Trippier,D,26,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Newcastle,18778,Harvey Barnes,M,26,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Newcastle,18901,Sean Longstaff,M,26,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Newcastle,2507,Miguel Almirón,M,17,,0,NULL_UNRESOLVED,0,0,MATCH
+1208188,2024-12-21T15:00:00+00:00,Premier League,Ipswich,Newcastle,Newcastle,328105,Lewis Miley,M,10,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Newcastle,18886,Martin Dúbravka,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Newcastle,169,Kieran Trippier,D,78,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Newcastle,2806,Fabian Schär,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Newcastle,18961,Dan Burn,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Newcastle,284492,Lewis Hall,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Newcastle,10135,Bruno Guimarães,M,89,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Newcastle,31146,Sandro Tonali,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Newcastle,723,Joelinton,M,90,1,1,MATCH,1,1,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Newcastle,19163,Jacob Murphy,F,78,,0,NULL_UNRESOLVED,1,1,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Newcastle,2864,Alexander Isak,F,89,1,1,MATCH,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Newcastle,138787,Anthony Gordon,F,78,1,1,MATCH,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Newcastle,18941,Matt Targett,D,12,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Newcastle,18778,Harvey Barnes,M,12,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Newcastle,1463,Joe Willock,M,12,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Newcastle,328105,Lewis Miley,M,1,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Newcastle,315237,William Osula,F,1,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Aston Villa,19599,Emiliano Martínez,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Aston Villa,19298,Matty Cash,D,69,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Aston Villa,19354,Ezri Konsa,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Aston Villa,46815,Pau Torres,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Aston Villa,2724,Lucas Digne,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Aston Villa,1904,Boubacar Kamara,M,69,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Aston Villa,162714,Amadou Onana,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Aston Villa,19191,John McGinn,M,80,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Aston Villa,2926,Youri Tielemans,M,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Aston Villa,19170,Morgan Rogers,M,69,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Aston Villa,13489,Jhon Durán,F,32,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Aston Villa,19366,Ollie Watkins,F,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Aston Villa,342320,Kosta Nedeljković,D,21,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Aston Villa,2287,Ross Barkley,M,21,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Aston Villa,983,Leon Bailey,M,21,,0,NULL_UNRESOLVED,0,0,MATCH
+1208199,2024-12-26T15:00:00+00:00,Premier League,Newcastle,Aston Villa,Aston Villa,19071,Emiliano Buendía,M,10,,0,NULL_UNRESOLVED,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Arsenal,19465,David Raya,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Arsenal,38746,Jurriën Timber,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Arsenal,22090,William Saliba,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Arsenal,22224,Gabriel Magalhães,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Arsenal,313245,Myles Lewis-Skelly,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Arsenal,37127,Martin Ødegaard,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Arsenal,2937,Declan Rice,M,87,,0,NULL_UNRESOLVED,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Arsenal,978,Kai Havertz,M,90,1,1,MATCH,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Arsenal,127769,Gabriel Martinelli,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Arsenal,643,Gabriel Jesus,F,72,,0,NULL_UNRESOLVED,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Arsenal,1946,Leandro Trossard,F,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Arsenal,47311,Mikel Merino,M,18,,0,NULL_UNRESOLVED,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Arsenal,49,Thomas Partey,M,8,,0,NULL_UNRESOLVED,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Ipswich,616,Arijanet Murić,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Ipswich,18823,Ben Johnson,D,80,,0,NULL_UNRESOLVED,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Ipswich,17597,Dara O'Shea,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Ipswich,17714,Luke Woolfenden,D,89,,0,NULL_UNRESOLVED,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Ipswich,127579,Jacob Greaves,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Ipswich,19119,Leif Davis,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Ipswich,284428,Omari Hutchinson,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Ipswich,19130,Kalvin Phillips,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Ipswich,15797,Jens Cajuste,M,80,,0,NULL_UNRESOLVED,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Ipswich,17579,Sammie Szmodics,M,71,,0,NULL_UNRESOLVED,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Ipswich,161948,Liam Delap,F,80,,0,NULL_UNRESOLVED,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Ipswich,19136,Jack Clarke,F,19,,0,NULL_UNRESOLVED,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Ipswich,18397,Jack Taylor,M,10,,0,NULL_UNRESOLVED,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Ipswich,126791,Nathan Broadhead,F,10,,0,NULL_UNRESOLVED,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Ipswich,299813,Ali Al-Hamadi,F,10,,0,NULL_UNRESOLVED,0,0,MATCH
+1208194,2024-12-27T20:15:00+00:00,Premier League,Arsenal,Ipswich,Ipswich,138836,Harry Clarke,D,1,,0,NULL_UNRESOLVED,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Aston Villa,19599,Emiliano Martínez,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Aston Villa,19354,Ezri Konsa,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Aston Villa,21090,Diego Carlos,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Aston Villa,46815,Pau Torres,D,20,,0,NULL_UNRESOLVED,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Aston Villa,2724,Lucas Digne,D,83,,0,NULL_UNRESOLVED,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Aston Villa,1904,Boubacar Kamara,M,83,,0,NULL_UNRESOLVED,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Aston Villa,2926,Youri Tielemans,M,83,,0,NULL_UNRESOLVED,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Aston Villa,983,Leon Bailey,M,77,,0,NULL_UNRESOLVED,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Aston Villa,19191,John McGinn,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Aston Villa,19170,Morgan Rogers,M,90,1,1,MATCH,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Aston Villa,19366,Ollie Watkins,F,90,1,1,MATCH,1,1,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Aston Villa,19179,Tyrone Mings,D,70,,0,NULL_UNRESOLVED,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Aston Villa,19192,Jacob Ramsey,M,13,,0,NULL_UNRESOLVED,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Aston Villa,138816,Ian Maatsen,D,14,,0,NULL_UNRESOLVED,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Aston Villa,2287,Ross Barkley,M,14,,0,NULL_UNRESOLVED,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Aston Villa,162714,Amadou Onana,M,14,,0,NULL_UNRESOLVED,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Brighton,129058,Bart Verbruggen,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Brighton,138815,Tariq Lamptey,D,90,1,1,MATCH,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Brighton,38695,Jan Paul van Hecke,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Brighton,18963,Lewis Dunk,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Brighton,7600,Igor Júlio,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Brighton,356041,Carlos Baleba,M,86,,0,NULL_UNRESOLVED,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Brighton,265820,Yasin Ayari,M,69,,0,NULL_UNRESOLVED,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Brighton,328225,Brajan Gruda,M,58,,0,NULL_UNRESOLVED,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Brighton,70747,Julio Enciso,M,58,,0,NULL_UNRESOLVED,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Brighton,301771,Simon Adingra,M,58,1,1,MATCH,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Brighton,10329,João Pedro,F,90,,0,NULL_UNRESOLVED,2,2,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Brighton,90590,Georginio Rutter,F,32,,0,NULL_UNRESOLVED,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Brighton,106835,Kaoru Mitoma,M,32,,0,NULL_UNRESOLVED,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Brighton,383685,Yankuba Minteh,F,32,,0,NULL_UNRESOLVED,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Brighton,19030,Matt O'Riley,M,21,,0,NULL_UNRESOLVED,0,0,MATCH
+1208203,2024-12-30T19:45:00+00:00,Premier League,Aston Villa,Brighton,Brighton,40911,Jakub Moder,M,11,,0,NULL_UNRESOLVED,0,0,MATCH
+1208216,2025-01-04T15:00:00+00:00,Premier League,Crystal Palace,Chelsea,Crystal Palace,19088,Dean Henderson,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208216,2025-01-04T15:00:00+00:00,Premier League,Crystal Palace,Chelsea,Crystal Palace,126949,Chris Richards,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208216,2025-01-04T15:00:00+00:00,Premier League,Crystal Palace,Chelsea,Crystal Palace,20995,Maxence Lacroix,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208216,2025-01-04T15:00:00+00:00,Premier League,Crystal Palace,Chelsea,Crystal Palace,67971,Marc Guéhi,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208216,2025-01-04T15:00:00+00:00,Premier League,Crystal Palace,Chelsea,Crystal Palace,13736,Daniel Muñoz,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208216,2025-01-04T15:00:00+00:00,Premier League,Crystal Palace,Chelsea,Crystal Palace,3339,Cheick Doucouré,M,69,,0,NULL_UNRESOLVED,0,0,MATCH
+1208216,2025-01-04T15:00:00+00:00,Premier League,Crystal Palace,Chelsea,Crystal Palace,2490,Jefferson Lerma,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208216,2025-01-04T15:00:00+00:00,Premier League,Crystal Palace,Chelsea,Crystal Palace,182201,Tyrick Mitchell,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208216,2025-01-04T15:00:00+00:00,Premier League,Crystal Palace,Chelsea,Crystal Palace,2218,Ismaïla Sarr,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208216,2025-01-04T15:00:00+00:00,Premier League,Crystal Palace,Chelsea,Crystal Palace,19586,Eberechi Eze,F,87,,0,NULL_UNRESOLVED,1,1,MATCH
+1208216,2025-01-04T15:00:00+00:00,Premier League,Crystal Palace,Chelsea,Crystal Palace,25927,Jean-Philippe Mateta,F,90,1,1,MATCH,0,0,MATCH
+1208216,2025-01-04T15:00:00+00:00,Premier League,Crystal Palace,Chelsea,Crystal Palace,2601,Daichi Kamada,M,21,,0,NULL_UNRESOLVED,0,0,MATCH
+1208216,2025-01-04T15:00:00+00:00,Premier League,Crystal Palace,Chelsea,Crystal Palace,1468,Edward Nketiah,F,8,,0,NULL_UNRESOLVED,0,0,MATCH
+1208216,2025-01-04T15:00:00+00:00,Premier League,Crystal Palace,Chelsea,Chelsea,18959,Robert Sánchez,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208216,2025-01-04T15:00:00+00:00,Premier League,Crystal Palace,Chelsea,Chelsea,161907,Malo Gusto,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208216,2025-01-04T15:00:00+00:00,Premier League,Crystal Palace,Chelsea,Chelsea,366735,Josh Acheampong,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208216,2025-01-04T15:00:00+00:00,Premier League,Crystal Palace,Chelsea,Chelsea,152953,Levi Colwill,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208216,2025-01-04T15:00:00+00:00,Premier League,Crystal Palace,Chelsea,Chelsea,47380,Marc Cucurella,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208216,2025-01-04T15:00:00+00:00,Premier League,Crystal Palace,Chelsea,Chelsea,5996,Enzo Fernández,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208216,2025-01-04T15:00:00+00:00,Premier League,Crystal Palace,Chelsea,Chelsea,116117,Moisés Caicedo,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208216,2025-01-04T15:00:00+00:00,Premier League,Crystal Palace,Chelsea,Chelsea,1864,Pedro Neto,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208216,2025-01-04T15:00:00+00:00,Premier League,Crystal Palace,Chelsea,Chelsea,152982,Cole Palmer,M,90,1,1,MATCH,0,0,MATCH
+1208216,2025-01-04T15:00:00+00:00,Premier League,Crystal Palace,Chelsea,Chelsea,18,Jadon Sancho,M,86,,0,NULL_UNRESOLVED,1,1,MATCH
+1208216,2025-01-04T15:00:00+00:00,Premier League,Crystal Palace,Chelsea,Chelsea,283058,Nicolas Jackson,F,81,,0,NULL_UNRESOLVED,0,0,MATCH
+1208216,2025-01-04T15:00:00+00:00,Premier League,Crystal Palace,Chelsea,Chelsea,392270,Marc Guiu,F,9,,0,NULL_UNRESOLVED,0,0,MATCH
+1208216,2025-01-04T15:00:00+00:00,Premier League,Crystal Palace,Chelsea,Chelsea,136723,Noni Madueke,F,9,,0,NULL_UNRESOLVED,0,0,MATCH
+1208224,2025-01-14T19:30:00+00:00,Premier League,Brentford,Manchester City,Brentford,26232,Mark Flekken,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208224,2025-01-14T19:30:00+00:00,Premier League,Brentford,Manchester City,Brentford,15745,Mads Roerslev,D,87,,0,NULL_UNRESOLVED,1,1,MATCH
+1208224,2025-01-14T19:30:00+00:00,Premier League,Brentford,Manchester City,Brentford,19495,Nathan Collins,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208224,2025-01-14T19:30:00+00:00,Premier League,Brentford,Manchester City,Brentford,36922,Sepp van den Berg,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208224,2025-01-14T19:30:00+00:00,Premier League,Brentford,Manchester City,Brentford,106725,Keane Lewis-Potter,D,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208224,2025-01-14T19:30:00+00:00,Premier League,Brentford,Manchester City,Brentford,30407,Christian Nørgaard,M,90,1,1,MATCH,0,0,MATCH
+1208224,2025-01-14T19:30:00+00:00,Premier League,Brentford,Manchester City,Brentford,25073,Vitaly Janelt,M,79,,0,NULL_UNRESOLVED,0,0,MATCH
+1208224,2025-01-14T19:30:00+00:00,Premier League,Brentford,Manchester City,Brentford,47438,Mathias Jensen,M,68,,0,NULL_UNRESOLVED,0,0,MATCH
+1208224,2025-01-14T19:30:00+00:00,Premier League,Brentford,Manchester City,Brentford,20589,Bryan Mbeumo,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208224,2025-01-14T19:30:00+00:00,Premier League,Brentford,Manchester City,Brentford,20649,Yoane Wissa,F,90,1,1,MATCH,0,0,MATCH
+1208224,2025-01-14T19:30:00+00:00,Premier League,Brentford,Manchester City,Brentford,15908,Mikkel Damsgaard,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208224,2025-01-14T19:30:00+00:00,Premier League,Brentford,Manchester City,Brentford,178077,Kevin Schade,M,22,,0,NULL_UNRESOLVED,0,0,MATCH
+1208224,2025-01-14T19:30:00+00:00,Premier League,Brentford,Manchester City,Brentford,263538,Yehor Yarmoliuk,M,11,,0,NULL_UNRESOLVED,0,0,MATCH
+1208224,2025-01-14T19:30:00+00:00,Premier League,Brentford,Manchester City,Brentford,19346,Rico Henry,D,9,,0,NULL_UNRESOLVED,0,0,MATCH
+1208224,2025-01-14T19:30:00+00:00,Premier League,Brentford,Manchester City,Manchester City,25004,Stefan Ortega,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208224,2025-01-14T19:30:00+00:00,Premier League,Brentford,Manchester City,Manchester City,41621,Matheus Nunes,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208224,2025-01-14T19:30:00+00:00,Premier League,Brentford,Manchester City,Manchester City,5,Manuel Akanji,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208224,2025-01-14T19:30:00+00:00,Premier League,Brentford,Manchester City,Manchester City,18861,Nathan Aké,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208224,2025-01-14T19:30:00+00:00,Premier League,Brentford,Manchester City,Manchester City,129033,Joško Gvardiol,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208224,2025-01-14T19:30:00+00:00,Premier League,Brentford,Manchester City,Manchester City,636,Bernardo Silva,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208224,2025-01-14T19:30:00+00:00,Premier League,Brentford,Manchester City,Manchester City,2291,Mateo Kovačić,M,76,,0,NULL_UNRESOLVED,0,0,MATCH
+1208224,2025-01-14T19:30:00+00:00,Premier League,Brentford,Manchester City,Manchester City,631,Phil Foden,M,87,2,2,MATCH,0,0,MATCH
+1208224,2025-01-14T19:30:00+00:00,Premier League,Brentford,Manchester City,Manchester City,629,Kevin De Bruyne,M,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208224,2025-01-14T19:30:00+00:00,Premier League,Brentford,Manchester City,Manchester City,266657,Savinho,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208224,2025-01-14T19:30:00+00:00,Premier League,Brentford,Manchester City,Manchester City,1100,Erling Haaland,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208224,2025-01-14T19:30:00+00:00,Premier League,Brentford,Manchester City,Manchester City,633,İlkay Gündoğan,M,14,,0,NULL_UNRESOLVED,0,0,MATCH
+1208224,2025-01-14T19:30:00+00:00,Premier League,Brentford,Manchester City,Manchester City,158697,James McAtee,M,9,,0,NULL_UNRESOLVED,0,0,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Newcastle,18886,Martin Dúbravka,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Newcastle,158694,Valentino Livramento,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Newcastle,38734,Sven Botman,D,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Newcastle,18961,Dan Burn,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Newcastle,284492,Lewis Hall,D,66,,0,NULL_UNRESOLVED,1,1,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Newcastle,10135,Bruno Guimarães,M,89,1,1,MATCH,0,0,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Newcastle,31146,Sandro Tonali,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Newcastle,723,Joelinton,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Newcastle,19163,Jacob Murphy,F,66,,0,NULL_UNRESOLVED,0,0,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Newcastle,2864,Alexander Isak,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Newcastle,138787,Anthony Gordon,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Newcastle,2806,Fabian Schär,D,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Newcastle,169,Kieran Trippier,D,24,,0,NULL_UNRESOLVED,0,0,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Newcastle,1463,Joe Willock,M,24,,0,NULL_UNRESOLVED,0,0,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Newcastle,315237,William Osula,F,8,,0,NULL_UNRESOLVED,0,0,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Bournemouth,2273,Kepa Arrizabalaga,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Bournemouth,18872,Lewis Cook,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Bournemouth,161671,Illia Zabarnyi,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Bournemouth,361497,Dean Huijsen,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Bournemouth,206254,Miloš Kerkez,D,90,1,1,MATCH,0,0,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Bournemouth,1150,Tyler Adams,M,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Bournemouth,1125,Ryan Christie,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Bournemouth,18870,David Brooks,M,82,,0,NULL_UNRESOLVED,0,0,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Bournemouth,792,Justin Kluivert,M,89,3,3,MATCH,1,1,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Bournemouth,19281,Antoine Semenyo,M,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Bournemouth,284797,Dango Ouattara,F,89,,0,NULL_UNRESOLVED,1,1,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Bournemouth,296458,Daniel Jebbison,F,8,,0,NULL_UNRESOLVED,0,0,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Bournemouth,402432,Ben Winterburn,M,1,,0,NULL_UNRESOLVED,0,0,MATCH
+1208240,2025-01-18T12:30:00+00:00,Premier League,Newcastle,Bournemouth,Bournemouth,402434,Remy Rees-Dottin,F,1,,0,NULL_UNRESOLVED,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Ipswich,19541,Christian Walton,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Ipswich,18823,Ben Johnson,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Ipswich,19073,Ben Godfrey,D,64,,0,NULL_UNRESOLVED,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Ipswich,17597,Dara O'Shea,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Ipswich,20457,Cameron Burgess,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Ipswich,19119,Leif Davis,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Ipswich,284428,Omari Hutchinson,M,73,,0,NULL_UNRESOLVED,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Ipswich,19558,Sam Morsy,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Ipswich,15797,Jens Cajuste,M,64,,0,NULL_UNRESOLVED,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Ipswich,19136,Jack Clarke,M,64,,0,NULL_UNRESOLVED,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Ipswich,161948,Liam Delap,F,73,,0,NULL_UNRESOLVED,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Ipswich,19182,Axel Tuanzebe,D,26,,0,NULL_UNRESOLVED,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Ipswich,2752,Massimo Luongo,M,26,,0,NULL_UNRESOLVED,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Ipswich,138931,Jaden Philogene-Bidace,F,26,,0,NULL_UNRESOLVED,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Ipswich,18397,Jack Taylor,M,17,,0,NULL_UNRESOLVED,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Ipswich,8794,George Hirst,F,17,,0,NULL_UNRESOLVED,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Manchester City,617,Ederson,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Manchester City,41621,Matheus Nunes,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Manchester City,5,Manuel Akanji,D,72,,0,NULL_UNRESOLVED,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Manchester City,567,Rúben Dias,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Manchester City,129033,Joško Gvardiol,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Manchester City,633,İlkay Gündoğan,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Manchester City,2291,Mateo Kovačić,M,72,1,1,MATCH,1,1,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Manchester City,631,Phil Foden,M,63,2,2,MATCH,1,1,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Manchester City,629,Kevin De Bruyne,M,63,,0,NULL_UNRESOLVED,2,2,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Manchester City,1422,Jérémy Doku,M,90,1,1,MATCH,1,1,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Manchester City,1100,Erling Haaland,F,63,1,1,MATCH,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Manchester City,19187,Jack Grealish,M,27,,0,NULL_UNRESOLVED,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Manchester City,158697,James McAtee,M,27,1,1,MATCH,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Manchester City,284409,Divin Mubama,F,27,,0,NULL_UNRESOLVED,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Manchester City,284230,Rico Lewis,D,18,,0,NULL_UNRESOLVED,0,0,MATCH
+1208237,2025-01-19T16:30:00+00:00,Premier League,Ipswich,Manchester City,Manchester City,307123,Nico O'Reilly,M,18,,0,NULL_UNRESOLVED,0,0,MATCH
+1208249,2025-01-25T17:30:00+00:00,Premier League,Manchester City,Chelsea,Manchester City,617,Ederson,G,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208249,2025-01-25T17:30:00+00:00,Premier League,Manchester City,Chelsea,Manchester City,41621,Matheus Nunes,D,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208249,2025-01-25T17:30:00+00:00,Premier League,Manchester City,Chelsea,Manchester City,360114,Abdukodir Khusanov,D,54,,0,NULL_UNRESOLVED,0,0,MATCH
+1208249,2025-01-25T17:30:00+00:00,Premier League,Manchester City,Chelsea,Manchester City,5,Manuel Akanji,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208249,2025-01-25T17:30:00+00:00,Premier League,Manchester City,Chelsea,Manchester City,129033,Joško Gvardiol,D,90,1,1,MATCH,0,0,MATCH
+1208249,2025-01-25T17:30:00+00:00,Premier League,Manchester City,Chelsea,Manchester City,636,Bernardo Silva,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208249,2025-01-25T17:30:00+00:00,Premier League,Manchester City,Chelsea,Manchester City,2291,Mateo Kovačić,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208249,2025-01-25T17:30:00+00:00,Premier League,Manchester City,Chelsea,Manchester City,633,İlkay Gündoğan,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208249,2025-01-25T17:30:00+00:00,Premier League,Manchester City,Chelsea,Manchester City,631,Phil Foden,F,90,1,1,MATCH,0,0,MATCH
+1208249,2025-01-25T17:30:00+00:00,Premier League,Manchester City,Chelsea,Manchester City,1100,Erling Haaland,F,90,1,1,MATCH,1,1,MATCH
+1208249,2025-01-25T17:30:00+00:00,Premier League,Manchester City,Chelsea,Manchester City,81573,Omar Marmoush,F,74,,0,NULL_UNRESOLVED,0,0,MATCH
+1208249,2025-01-25T17:30:00+00:00,Premier League,Manchester City,Chelsea,Manchester City,626,John Stones,D,36,,0,NULL_UNRESOLVED,0,0,MATCH
+1208249,2025-01-25T17:30:00+00:00,Premier League,Manchester City,Chelsea,Manchester City,629,Kevin De Bruyne,M,16,,0,NULL_UNRESOLVED,0,0,MATCH
+1208249,2025-01-25T17:30:00+00:00,Premier League,Manchester City,Chelsea,Chelsea,18959,Robert Sánchez,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208249,2025-01-25T17:30:00+00:00,Premier League,Manchester City,Chelsea,Chelsea,19545,Reece James,D,73,,0,NULL_UNRESOLVED,0,0,MATCH
+1208249,2025-01-25T17:30:00+00:00,Premier League,Manchester City,Chelsea,Chelsea,19720,Trevoh Chalobah,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208249,2025-01-25T17:30:00+00:00,Premier League,Manchester City,Chelsea,Chelsea,152953,Levi Colwill,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208249,2025-01-25T17:30:00+00:00,Premier League,Manchester City,Chelsea,Chelsea,47380,Marc Cucurella,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208249,2025-01-25T17:30:00+00:00,Premier League,Manchester City,Chelsea,Chelsea,116117,Moisés Caicedo,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208249,2025-01-25T17:30:00+00:00,Premier League,Manchester City,Chelsea,Chelsea,5996,Enzo Fernández,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208249,2025-01-25T17:30:00+00:00,Premier League,Manchester City,Chelsea,Chelsea,136723,Noni Madueke,M,90,1,1,MATCH,0,0,MATCH
+1208249,2025-01-25T17:30:00+00:00,Premier League,Manchester City,Chelsea,Chelsea,152982,Cole Palmer,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208249,2025-01-25T17:30:00+00:00,Premier League,Manchester City,Chelsea,Chelsea,18,Jadon Sancho,M,73,,0,NULL_UNRESOLVED,0,0,MATCH
+1208249,2025-01-25T17:30:00+00:00,Premier League,Manchester City,Chelsea,Chelsea,283058,Nicolas Jackson,F,61,,0,NULL_UNRESOLVED,1,1,MATCH
+1208249,2025-01-25T17:30:00+00:00,Premier League,Manchester City,Chelsea,Chelsea,269,Christopher Nkunku,F,29,,0,NULL_UNRESOLVED,0,0,MATCH
+1208249,2025-01-25T17:30:00+00:00,Premier League,Manchester City,Chelsea,Chelsea,161907,Malo Gusto,D,17,,0,NULL_UNRESOLVED,0,0,MATCH
+1208249,2025-01-25T17:30:00+00:00,Premier League,Manchester City,Chelsea,Chelsea,1864,Pedro Neto,F,17,,0,NULL_UNRESOLVED,0,0,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Everton,2932,Jordan Pickford,G,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Everton,270139,Jake O'Brien,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Everton,2936,James Tarkowski,D,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Everton,17661,Jarrad Branthwaite,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Everton,2165,Vitaliy Mykolenko,D,88,,0,NULL_UNRESOLVED,0,0,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Everton,895,James Garner,M,82,,0,NULL_UNRESOLVED,1,1,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Everton,2990,Idrissa Gueye,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Everton,15884,Jesper Lindstrøm,M,75,,0,NULL_UNRESOLVED,0,0,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Everton,18805,Abdoulaye Doucouré,M,90,1,1,MATCH,0,0,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Everton,18592,Iliman Ndiaye,M,90,1,1,MATCH,0,0,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Everton,125743,Beto,F,88,2,2,MATCH,0,0,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Everton,894,Ashley Young,D,15,,0,NULL_UNRESOLVED,0,0,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Everton,284500,Tim Iroegbunam,M,8,,0,NULL_UNRESOLVED,0,0,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Everton,138417,Nathan Patterson,D,2,,0,NULL_UNRESOLVED,0,0,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Everton,19128,Jack Harrison,F,2,,0,NULL_UNRESOLVED,0,0,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Leicester,15870,Mads Hermansen,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Leicester,19760,James Justin,D,76,,0,NULL_UNRESOLVED,0,0,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Leicester,8694,Wout Faes,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Leicester,18943,Jannik Vestergaard,D,60,,0,NULL_UNRESOLVED,0,0,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Leicester,158710,Victor Kristiansen,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Leicester,182,Harry Winks,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Leicester,22233,Boubakary Soumaré,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Leicester,3428,Jordan Ayew,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Leicester,340573,Bilal El Khannouss,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Leicester,19004,Bobby Decordova-Reid,M,76,,0,NULL_UNRESOLVED,0,0,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Leicester,18788,Jamie Vardy,F,60,,0,NULL_UNRESOLVED,0,0,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Leicester,30427,Caleb Okoli,D,30,,0,NULL_UNRESOLVED,0,0,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Leicester,1098,Patson Daka,F,30,,0,NULL_UNRESOLVED,0,0,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Leicester,128338,Woyo Coulibaly,D,14,,0,NULL_UNRESOLVED,0,0,MATCH
+1208257,2025-02-01T15:00:00+00:00,Premier League,Everton,Leicester,Leicester,879,Stephy Mavididi,F,14,,0,NULL_UNRESOLVED,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Brighton,129058,Bart Verbruggen,G,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Brighton,383685,Yankuba Minteh,D,89,2,2,MATCH,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Brighton,537,Joël Veltman,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Brighton,38695,Jan Paul van Hecke,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Brighton,19265,Adam Webster,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Brighton,138815,Tariq Lamptey,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Brighton,90590,Georginio Rutter,M,73,,0,NULL_UNRESOLVED,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Brighton,356041,Carlos Baleba,M,84,,0,NULL_UNRESOLVED,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Brighton,305730,Jack Hinshelwood,M,74,,0,NULL_UNRESOLVED,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Brighton,106835,Kaoru Mitoma,M,90,1,1,MATCH,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Brighton,1469,Danny Welbeck,F,84,,0,NULL_UNRESOLVED,2,2,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Brighton,10329,João Pedro,F,17,,0,NULL_UNRESOLVED,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Brighton,278370,Diego Gómez,M,16,,0,NULL_UNRESOLVED,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Brighton,19030,Matt O'Riley,M,12,,0,NULL_UNRESOLVED,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Brighton,265820,Yasin Ayari,M,12,,0,NULL_UNRESOLVED,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Brighton,301771,Simon Adingra,F,1,,0,NULL_UNRESOLVED,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Chelsea,286616,Filip Jørgensen,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Chelsea,161907,Malo Gusto,D,65,,0,NULL_UNRESOLVED,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Chelsea,19720,Trevoh Chalobah,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Chelsea,152953,Levi Colwill,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Chelsea,47380,Marc Cucurella,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Chelsea,116117,Moisés Caicedo,M,65,,0,NULL_UNRESOLVED,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Chelsea,5996,Enzo Fernández,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Chelsea,136723,Noni Madueke,M,21,,0,NULL_UNRESOLVED,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Chelsea,152982,Cole Palmer,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Chelsea,1864,Pedro Neto,M,65,,0,NULL_UNRESOLVED,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Chelsea,269,Christopher Nkunku,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Chelsea,18,Jadon Sancho,F,69,,0,NULL_UNRESOLVED,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Chelsea,19545,Reece James,D,25,,0,NULL_UNRESOLVED,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Chelsea,148099,Kiernan Dewsbury-Hall,M,25,,0,NULL_UNRESOLVED,0,0,MATCH
+1208264,2025-02-14T20:00:00+00:00,Premier League,Brighton,Chelsea,Chelsea,334037,Tyrique George,F,25,,0,NULL_UNRESOLVED,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Liverpool,280,Alisson,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Liverpool,283,Trent Alexander-Arnold,D,64,,0,NULL_UNRESOLVED,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Liverpool,1145,Ibrahima Konaté,D,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Liverpool,290,Virgil van Dijk,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Liverpool,289,Andrew Robertson,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Liverpool,542,Ryan Gravenberch,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Liverpool,6716,Alexis Mac Allister,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Liverpool,306,Mohamed Salah,M,90,1,1,MATCH,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Liverpool,1096,Dominik Szoboszlai,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Liverpool,2489,Luis Díaz,M,71,1,1,MATCH,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Liverpool,2678,Diogo Jota,F,64,,0,NULL_UNRESOLVED,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Liverpool,158698,Jarell Quansah,D,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Liverpool,180317,Conor Bradley,D,26,,0,NULL_UNRESOLVED,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Liverpool,51617,Darwin Núñez,F,26,,0,NULL_UNRESOLVED,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Liverpool,8500,Wataru Endo,M,19,,0,NULL_UNRESOLVED,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Wolves,1590,José Sá,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Wolves,18742,Matt Doherty,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Wolves,135068,Emmanuel Agbadou,D,61,,0,NULL_UNRESOLVED,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Wolves,41606,Toti Gomes,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Wolves,130,Nélson Semedo,M,89,,0,NULL_UNRESOLVED,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Wolves,265784,André,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Wolves,195103,João Gomes,M,83,,0,NULL_UNRESOLVED,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Wolves,21138,Rayan Aït Nouri,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Wolves,2056,Pablo Sarabia,F,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Wolves,1165,Matheus Cunha,F,90,1,1,MATCH,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Wolves,925,Gonçalo Guedes,F,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Wolves,3080,Marshall Munetsi,M,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Wolves,20665,Jean-Ricner Bellegarde,M,45,,0,NULL_UNRESOLVED,1,1,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Wolves,135334,Santiago Bueno,D,29,,0,NULL_UNRESOLVED,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Wolves,144732,Tommy Doyle,M,14,,0,NULL_UNRESOLVED,0,0,MATCH
+1208268,2025-02-16T14:00:00+00:00,Premier League,Liverpool,Wolves,Wolves,449245,Pedro Lima,D,1,,0,NULL_UNRESOLVED,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Southampton,20355,Aaron Ramsdale,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Southampton,19719,James Bree,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Southampton,2999,Jan Bednarek,D,12,,0,NULL_UNRESOLVED,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Southampton,19825,Joe Aribo,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Southampton,171,Kyle Walker-Peters,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Southampton,270508,Lesley Ugochukwu,M,72,,0,NULL_UNRESOLVED,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Southampton,336585,Mateus Fernandes,M,88,,0,NULL_UNRESOLVED,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Southampton,180919,Welington,M,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Southampton,304317,Tyler Dibling,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Southampton,137302,Cameron Archer,F,72,,0,NULL_UNRESOLVED,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Southampton,199837,Kamaldeen Sulemana,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Southampton,25061,Armel Bella-Kotchap,D,78,,0,NULL_UNRESOLVED,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Southampton,32887,Yukinari Sugawara,D,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Southampton,130421,Will Smallbone,M,18,,0,NULL_UNRESOLVED,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Southampton,15812,Paul Onuachu,F,18,,0,NULL_UNRESOLVED,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Southampton,263177,Albert Grønbæk,M,2,,0,NULL_UNRESOLVED,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Brighton,129058,Bart Verbruggen,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Brighton,305730,Jack Hinshelwood,D,83,1,1,MATCH,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Brighton,38695,Jan Paul van Hecke,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Brighton,19265,Adam Webster,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Brighton,138815,Tariq Lamptey,D,67,,0,NULL_UNRESOLVED,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Brighton,356041,Carlos Baleba,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Brighton,265820,Yasin Ayari,M,67,,0,NULL_UNRESOLVED,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Brighton,383685,Yankuba Minteh,M,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Brighton,90590,Georginio Rutter,M,79,1,1,MATCH,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Brighton,106835,Kaoru Mitoma,M,79,1,1,MATCH,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Brighton,10329,João Pedro,F,90,1,1,MATCH,1,1,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Brighton,46731,Pervis Estupiñán,D,23,,0,NULL_UNRESOLVED,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Brighton,278370,Diego Gómez,M,23,,0,NULL_UNRESOLVED,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Brighton,301771,Simon Adingra,F,11,,0,NULL_UNRESOLVED,0,0,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Brighton,328225,Brajan Gruda,M,11,,0,NULL_UNRESOLVED,1,1,MATCH
+1208282,2025-02-22T15:00:00+00:00,Premier League,Southampton,Brighton,Brighton,92993,Mats Wieffer,M,12,,0,NULL_UNRESOLVED,0,0,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Crystal Palace,19088,Dean Henderson,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Crystal Palace,126949,Chris Richards,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Crystal Palace,20995,Maxence Lacroix,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Crystal Palace,67971,Marc Guéhi,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Crystal Palace,13736,Daniel Muñoz,M,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Crystal Palace,288102,Adam Wharton,M,78,,0,NULL_UNRESOLVED,0,0,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Crystal Palace,18806,Will Hughes,M,58,,0,NULL_UNRESOLVED,0,0,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Crystal Palace,182201,Tyrick Mitchell,M,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Crystal Palace,2218,Ismaïla Sarr,F,86,2,2,MATCH,0,0,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Crystal Palace,19586,Eberechi Eze,F,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Crystal Palace,25927,Jean-Philippe Mateta,F,90,1,1,MATCH,0,0,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Crystal Palace,2490,Jefferson Lerma,M,32,,0,NULL_UNRESOLVED,0,0,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Crystal Palace,2601,Daichi Kamada,M,12,,0,NULL_UNRESOLVED,0,0,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Crystal Palace,1468,Edward Nketiah,F,11,1,1,MATCH,0,0,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Aston Villa,19599,Emiliano Martínez,G,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Aston Villa,21998,Axel Disasi,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Aston Villa,19354,Ezri Konsa,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Aston Villa,284457,Lamare Bogarde,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Aston Villa,388013,Andrés García,M,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Aston Villa,19191,John McGinn,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Aston Villa,2926,Youri Tielemans,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Aston Villa,2724,Lucas Digne,M,78,,0,NULL_UNRESOLVED,0,0,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Aston Villa,19170,Morgan Rogers,F,90,1,1,MATCH,0,0,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Aston Villa,19366,Ollie Watkins,F,68,,0,NULL_UNRESOLVED,1,1,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Aston Villa,19192,Jacob Ramsey,F,68,,0,NULL_UNRESOLVED,0,0,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Aston Villa,766,Robin Olsen,G,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Aston Villa,983,Leon Bailey,M,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Aston Villa,909,Marcus Rashford,F,22,,0,NULL_UNRESOLVED,0,0,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Aston Villa,746,Marco Asensio,F,22,,0,NULL_UNRESOLVED,0,0,MATCH
+1208289,2025-02-25T19:30:00+00:00,Premier League,Crystal Palace,Aston Villa,Aston Villa,138816,Ian Maatsen,D,12,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Nottingham Forest,2919,Matz Sels,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Nottingham Forest,2771,Ola Aina,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Nottingham Forest,2817,Nikola Milenković,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Nottingham Forest,363695,Murillo,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Nottingham Forest,138780,Neco Williams,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Nottingham Forest,6056,Nicolás Domínguez,M,69,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Nottingham Forest,138908,Elliot Anderson,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Nottingham Forest,153430,Anthony Elanga,M,80,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Nottingham Forest,18746,Morgan Gibbs-White,M,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Nottingham Forest,2298,Callum Hudson-Odoi,M,87,1,1,MATCH,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Nottingham Forest,18931,Chris Wood,F,87,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Nottingham Forest,19305,Ryan Yates,M,21,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Nottingham Forest,22149,Ibrahim Sangaré,M,10,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Nottingham Forest,67943,Morato,D,8,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Nottingham Forest,8598,Taiwo Awoniyi,F,8,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Manchester City,617,Ederson,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Manchester City,41621,Matheus Nunes,D,61,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Manchester City,360114,Abdukodir Khusanov,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Manchester City,567,Rúben Dias,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Manchester City,129033,Joško Gvardiol,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Manchester City,161933,Nico González,M,61,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Manchester City,266657,Savinho,M,69,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Manchester City,636,Bernardo Silva,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Manchester City,631,Phil Foden,M,69,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Manchester City,1422,Jérémy Doku,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Manchester City,1100,Erling Haaland,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Manchester City,284230,Rico Lewis,D,29,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Manchester City,2291,Mateo Kovačić,M,29,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Manchester City,629,Kevin De Bruyne,M,21,,0,NULL_UNRESOLVED,0,0,MATCH
+1208299,2025-03-08T12:30:00+00:00,Premier League,Nottingham Forest,Manchester City,Manchester City,81573,Omar Marmoush,F,21,,0,NULL_UNRESOLVED,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Chelsea,18959,Robert Sánchez,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Chelsea,22094,Wesley Fofana,D,73,,0,NULL_UNRESOLVED,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Chelsea,19145,Tosin Adarabioyo,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Chelsea,152953,Levi Colwill,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Chelsea,47380,Marc Cucurella,D,90,1,1,MATCH,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Chelsea,5996,Enzo Fernández,M,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Chelsea,116117,Moisés Caicedo,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Chelsea,18,Jadon Sancho,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Chelsea,152982,Cole Palmer,M,73,,1,NULL_CONTRADICTED_BY_EVENT,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Chelsea,269,Christopher Nkunku,M,89,,0,NULL_UNRESOLVED,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Chelsea,1864,Pedro Neto,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Chelsea,19720,Trevoh Chalobah,D,17,,0,NULL_UNRESOLVED,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Chelsea,334037,Tyrique George,F,17,,0,NULL_UNRESOLVED,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Chelsea,366735,Josh Acheampong,D,8,,0,NULL_UNRESOLVED,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Leicester,15870,Mads Hermansen,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Leicester,8694,Wout Faes,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Leicester,18741,Conor Coady,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Leicester,152969,Luke Thomas,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Leicester,19760,James Justin,M,84,,0,NULL_UNRESOLVED,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Leicester,18786,Wilfred Ndidi,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Leicester,22233,Boubakary Soumaré,M,66,,0,NULL_UNRESOLVED,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Leicester,158710,Victor Kristiansen,M,83,,0,NULL_UNRESOLVED,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Leicester,1098,Patson Daka,F,84,,0,NULL_UNRESOLVED,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Leicester,340573,Bilal El Khannouss,F,73,,0,NULL_UNRESOLVED,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Leicester,18788,Jamie Vardy,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Leicester,182,Harry Winks,M,24,,0,NULL_UNRESOLVED,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Leicester,311334,Facundo Buonanotte,M,17,,0,NULL_UNRESOLVED,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Leicester,19004,Bobby Decordova-Reid,F,14,,0,NULL_UNRESOLVED,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Leicester,18771,Ricardo Pereira,D,13,,0,NULL_UNRESOLVED,0,0,MATCH
+1208295,2025-03-09T14:00:00+00:00,Premier League,Chelsea,Leicester,Leicester,879,Stephy Mavididi,F,13,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Fulham,1438,Bernd Leno,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Fulham,2920,Timothy Castagne,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Fulham,2729,Joachim Andersen,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Fulham,152967,Calvin Bassey,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Fulham,19549,Antonee Robinson,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Fulham,899,Andreas Pereira,M,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Fulham,1934,Sander Berge,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Fulham,1455,Alex Iwobi,M,63,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Fulham,1161,Emile Smith Rowe,M,72,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Fulham,2294,Willian,M,87,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Fulham,2887,Raúl Jiménez,F,63,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Fulham,18753,Adama Traoré,F,27,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Fulham,195106,Rodrigo Muniz,F,27,1,1,MATCH,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Fulham,19025,Tom Cairney,M,18,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Fulham,19032,Ryan Sessegnon,M,9,1,1,MATCH,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Tottenham,31354,Guglielmo Vicario,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Tottenham,19235,Djed Spence,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Tottenham,30776,Cristian Romero,D,68,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Tottenham,164,Ben Davies,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Tottenham,204039,Destiny Udogie,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Tottenham,863,Rodrigo Bentancur,M,86,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Tottenham,328089,Archie Gray,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Tottenham,18968,Yves Bissouma,M,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Tottenham,129711,Brennan Johnson,F,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Tottenham,18883,Dominic Solanke,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Tottenham,270510,Mathys Tel,F,77,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Tottenham,347316,Lucas Bergvall,M,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Tottenham,186,Heung-min Son,F,45,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Tottenham,18784,James Maddison,M,22,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Tottenham,336564,Wilson Odobert,F,13,,0,NULL_UNRESOLVED,0,0,MATCH
+1208307,2025-03-16T13:30:00+00:00,Premier League,Fulham,Tottenham,Tottenham,162552,Dane Scarlett,F,10,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Southampton,20355,Aaron Ramsdale,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Southampton,144729,Taylor Harwood-Bellis,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Southampton,2999,Jan Bednarek,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Southampton,18940,Jack Stephens,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Southampton,171,Kyle Walker-Peters,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Southampton,19733,Flynn Downes,M,89,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Southampton,270508,Lesley Ugochukwu,M,71,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Southampton,19587,Ryan Manning,M,81,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Southampton,336585,Mateus Fernandes,F,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Southampton,199837,Kamaldeen Sulemana,F,81,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Southampton,15812,Paul Onuachu,F,89,1,1,MATCH,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Southampton,19825,Joe Aribo,M,19,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Southampton,180919,Welington,D,9,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Southampton,304317,Tyler Dibling,M,9,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Southampton,32887,Yukinari Sugawara,D,10,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Southampton,137302,Cameron Archer,F,9,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Crystal Palace,19088,Dean Henderson,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Crystal Palace,18862,Nathaniel Clyne,D,59,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Crystal Palace,20995,Maxence Lacroix,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Crystal Palace,67971,Marc Guéhi,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Crystal Palace,13736,Daniel Muñoz,M,76,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Crystal Palace,288102,Adam Wharton,M,86,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Crystal Palace,2490,Jefferson Lerma,M,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Crystal Palace,182201,Tyrick Mitchell,M,58,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Crystal Palace,2218,Ismaïla Sarr,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Crystal Palace,19586,Eberechi Eze,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Crystal Palace,25927,Jean-Philippe Mateta,F,59,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Crystal Palace,2933,Ben Chilwell,D,32,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Crystal Palace,2601,Daichi Kamada,M,31,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Crystal Palace,1468,Edward Nketiah,F,31,,0,NULL_UNRESOLVED,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Crystal Palace,311157,Matheus França,F,14,1,1,MATCH,0,0,MATCH
+1208321,2025-04-02T18:45:00+00:00,Premier League,Southampton,Crystal Palace,Crystal Palace,286458,Justin Devenny,M,13,,0,NULL_UNRESOLVED,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Ipswich,82097,Alex Palmer,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Ipswich,19182,Axel Tuanzebe,D,81,,0,NULL_UNRESOLVED,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Ipswich,17597,Dara O'Shea,D,90,,0,NULL_UNRESOLVED,1,1,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Ipswich,20457,Cameron Burgess,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Ipswich,19152,Conor Townsend,D,81,,0,NULL_UNRESOLVED,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Ipswich,19558,Sam Morsy,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Ipswich,15797,Jens Cajuste,M,81,,0,NULL_UNRESOLVED,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Ipswich,18823,Ben Johnson,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Ipswich,126791,Nathan Broadhead,M,65,,0,NULL_UNRESOLVED,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Ipswich,70747,Julio Enciso,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Ipswich,161948,Liam Delap,F,81,1,1,MATCH,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Ipswich,18397,Jack Taylor,M,25,,0,NULL_UNRESOLVED,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Ipswich,19119,Leif Davis,D,9,,0,NULL_UNRESOLVED,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Ipswich,138931,Jaden Philogene-Bidace,F,9,,0,NULL_UNRESOLVED,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Ipswich,20007,Conor Chaplin,F,9,,0,NULL_UNRESOLVED,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Ipswich,8794,George Hirst,F,9,,0,NULL_UNRESOLVED,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Wolves,1590,José Sá,G,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Wolves,18742,Matt Doherty,D,65,,0,NULL_UNRESOLVED,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Wolves,135068,Emmanuel Agbadou,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Wolves,41606,Toti Gomes,D,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Wolves,130,Nélson Semedo,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Wolves,195103,João Gomes,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Wolves,265784,André,M,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Wolves,21138,Rayan Aït Nouri,M,88,,0,NULL_UNRESOLVED,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Wolves,3080,Marshall Munetsi,F,90,,0,NULL_UNRESOLVED,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Wolves,20665,Jean-Ricner Bellegarde,F,65,,0,NULL_UNRESOLVED,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Wolves,2032,Jørgen Strand Larsen,F,89,1,1,MATCH,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Wolves,282770,Rodrigo Gomes,F,25,,0,NULL_UNRESOLVED,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Wolves,2056,Pablo Sarabia,M,25,1,1,MATCH,1,1,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Wolves,135334,Santiago Bueno,D,11,,0,NULL_UNRESOLVED,0,0,MATCH
+1208328,2025-04-05T14:00:00+00:00,Premier League,Ipswich,Wolves,Wolves,303322,Nasser Djiga,D,1,,0,NULL_UNRESOLVED,0,0,MATCH
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Strasbourg,118307,Đorđe Petrović,G,99,,0,NULL_UNRESOLVED,,0,NULL_UNRESOLVED
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Strasbourg,161747,Guéla Doué,D,99,,0,NULL_UNRESOLVED,,0,NULL_UNRESOLVED
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Strasbourg,276184,Mamadou Sarr,D,99,,0,NULL_UNRESOLVED,,0,NULL_UNRESOLVED
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Strasbourg,271542,Ismael Doukoure,D,99,,0,NULL_UNRESOLVED,,0,NULL_UNRESOLVED
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Strasbourg,334035,Samuel Amo-Ameyaw,M,79,,0,NULL_UNRESOLVED,,0,NULL_UNRESOLVED
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Strasbourg,305834,Andrey Santos,M,99,1,1,MATCH,,0,NULL_UNRESOLVED
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Strasbourg,319572,Valentín Barco,M,99,,0,NULL_UNRESOLVED,,0,NULL_UNRESOLVED
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Strasbourg,335056,Diego Moreira,M,99,,0,NULL_UNRESOLVED,1,1,MATCH
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Strasbourg,325594,Félix Lemaréchal,F,83,1,1,MATCH,1,1,MATCH
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Strasbourg,226803,Sebastian Nanasi,F,87,,0,NULL_UNRESOLVED,,0,NULL_UNRESOLVED
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Strasbourg,203762,Emanuel Emegha,F,88,,0,NULL_UNRESOLVED,,0,NULL_UNRESOLVED
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Strasbourg,2259,Eduard Sobol,D,20,,0,NULL_UNRESOLVED,,0,NULL_UNRESOLVED
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Strasbourg,20521,Thomas Delaine,D,16,,0,NULL_UNRESOLVED,,0,NULL_UNRESOLVED
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Strasbourg,438752,Pape Diong,M,12,,0,NULL_UNRESOLVED,,0,NULL_UNRESOLVED
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Strasbourg,190686,Sékou Mara,F,11,,0,NULL_UNRESOLVED,,0,NULL_UNRESOLVED
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Toulouse,39104,Kjetil Haug,G,99,,0,NULL_UNRESOLVED,,0,NULL_UNRESOLVED
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Toulouse,102,Djibril Sidibé,D,76,,0,NULL_UNRESOLVED,,0,NULL_UNRESOLVED
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Toulouse,278392,Charlie Cresswell,D,99,,0,NULL_UNRESOLVED,,0,NULL_UNRESOLVED
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Toulouse,50735,Mark McKenzie,D,99,,0,NULL_UNRESOLVED,,0,NULL_UNRESOLVED
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Toulouse,39115,Aron Dønnum,M,99,,0,NULL_UNRESOLVED,,0,NULL_UNRESOLVED
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Toulouse,50956,Cristian Cásseres Jr.,M,85,,0,NULL_UNRESOLVED,,0,NULL_UNRESOLVED
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Toulouse,48491,Vincent Sierro,M,99,,0,NULL_UNRESOLVED,,0,NULL_UNRESOLVED
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Toulouse,11421,Gabriel Suazo,M,99,,0,NULL_UNRESOLVED,,0,NULL_UNRESOLVED
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Toulouse,328648,Shavy Warren Babicka,F,77,,0,NULL_UNRESOLVED,,0,NULL_UNRESOLVED
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Toulouse,84128,Yann Gboho,F,66,,0,NULL_UNRESOLVED,,0,NULL_UNRESOLVED
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Toulouse,174724,Frank Magri,F,99,1,1,MATCH,,0,NULL_UNRESOLVED
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Toulouse,334952,Rafik Messali,M,33,,0,NULL_UNRESOLVED,,0,NULL_UNRESOLVED
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Toulouse,18881,Joshua King,F,23,,0,NULL_UNRESOLVED,,0,NULL_UNRESOLVED
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Toulouse,430816,Noah Edjouma,F,22,,0,NULL_UNRESOLVED,,0,NULL_UNRESOLVED
+1213978,2025-03-16T16:15:00+00:00,Ligue 1,Strasbourg,Toulouse,Toulouse,1369,Miha Zajc,M,14,,0,NULL_UNRESOLVED,,0,NULL_UNRESOLVED
