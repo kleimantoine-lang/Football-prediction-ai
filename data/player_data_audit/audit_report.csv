@@ -15,19 +15,35 @@ Liga,assists,67,1500,656,0,70.5,2223
 Liga,key_passes,529,0,1694,0,23.8,2223
 Liga,total_passes,1548,0,675,0,69.6,2223
 Liga,tackles,841,0,1382,0,37.8,2223
-Serie A,minutes,1306,0,661,0,66.4,1967
-Serie A,total_shots,481,0,1486,0,24.5,1967
-Serie A,shots_on_target,272,0,1695,0,13.8,1967
-Serie A,goals,102,0,1865,0,5.2,1967
-Serie A,assists,71,1235,661,0,66.4,1967
-Serie A,key_passes,496,0,1471,0,25.2,1967
-Serie A,total_passes,1284,0,683,0,65.3,1967
-Serie A,tackles,713,0,1254,0,36.2,1967
-TOTAL,minutes,4395,0,1795,0,71.0,6190
-TOTAL,total_shots,1609,0,4581,0,26.0,6190
-TOTAL,shots_on_target,892,0,5298,0,14.4,6190
-TOTAL,goals,327,0,5863,0,5.3,6190
-TOTAL,assists,244,4151,1795,0,71.0,6190
-TOTAL,key_passes,1613,0,4577,0,26.1,6190
-TOTAL,total_passes,4332,0,1858,0,70.0,6190
-TOTAL,tackles,2412,0,3778,0,39.0,6190
+Serie A,minutes,1559,0,775,0,66.8,2334
+Serie A,total_shots,587,0,1747,0,25.1,2334
+Serie A,shots_on_target,328,0,2006,0,14.1,2334
+Serie A,goals,122,0,2212,0,5.2,2334
+Serie A,assists,85,1474,775,0,66.8,2334
+Serie A,key_passes,596,0,1738,0,25.5,2334
+Serie A,total_passes,1531,0,803,0,65.6,2334
+Serie A,tackles,838,0,1496,0,35.9,2334
+Bundesliga,minutes,1559,0,438,0,78.1,1997
+Bundesliga,total_shots,607,0,1390,0,30.4,1997
+Bundesliga,shots_on_target,378,0,1619,0,18.9,1997
+Bundesliga,goals,146,0,1851,0,7.3,1997
+Bundesliga,assists,109,1450,438,0,78.1,1997
+Bundesliga,key_passes,611,0,1386,0,30.6,1997
+Bundesliga,total_passes,1534,0,463,0,76.8,1997
+Bundesliga,tackles,805,0,1192,0,40.3,1997
+Ligue 1,minutes,1527,0,466,0,76.6,1993
+Ligue 1,total_shots,577,0,1416,0,29.0,1993
+Ligue 1,shots_on_target,342,0,1651,0,17.2,1993
+Ligue 1,goals,129,0,1864,0,6.5,1993
+Ligue 1,assists,88,1411,494,0,75.2,1993
+Ligue 1,key_passes,572,0,1421,0,28.7,1993
+Ligue 1,total_passes,1508,0,485,0,75.7,1993
+Ligue 1,tackles,870,0,1123,0,43.7,1993
+TOTAL,minutes,7734,0,2813,0,73.3,10547
+TOTAL,total_shots,2899,0,7648,0,27.5,10547
+TOTAL,shots_on_target,1668,0,8879,0,15.8,10547
+TOTAL,goals,622,0,9925,0,5.9,10547
+TOTAL,assists,455,7251,2841,0,73.1,10547
+TOTAL,key_passes,2896,0,7651,0,27.5,10547
+TOTAL,total_passes,7621,0,2926,0,72.3,10547
+TOTAL,tackles,4212,0,6335,0,39.9,10547
