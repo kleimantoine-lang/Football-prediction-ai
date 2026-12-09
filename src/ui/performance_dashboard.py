@@ -16,7 +16,7 @@ MARKET_LABELS = {
 }
 
 
-def _load_settled_predictions(db_path):
+def _load_settled_predictions():
     with postgres_connection() as connection:
         ensure_prediction_history_schema(connection)
         with connection.cursor() as cursor:
@@ -89,7 +89,7 @@ def _expand_market_rows(predictions):
     return pd.DataFrame(rows)
 
 
-def render_prediction_performance(db_path):
+def render_prediction_performance():
     """Render observed hit rates, calibration, ROI and performance breakdowns."""
     st.header("📈 Performances réelles des pronostics")
     st.caption(
@@ -97,7 +97,7 @@ def render_prediction_performance(db_path):
         "a été récupéré. Les analyses non réglées ne sont pas incluses."
     )
 
-    predictions = _load_settled_predictions(db_path)
+    predictions = _load_settled_predictions()
     if predictions.empty:
         st.info(
             "Aucun pronostic réglé pour le moment. Les indicateurs apparaîtront "
