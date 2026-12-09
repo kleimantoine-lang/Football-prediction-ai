@@ -89,42 +89,58 @@ def load_player_rows() -> list[dict[str, Any]]:
 
 
 def select_fixture_sample(rows: list[dict[str, Any]], sample_size: int) -> list[int]:
-    """Prioritize every fixture containing a played player with null assists.
+    """Select a balanced, league-stratified audit sample.
 
-    Then add positive goal/assist control fixtures, followed by a deterministic
-    spread of fixtures with null goal observations. This is a targeted sample,
-    not a random or season-representative sample.
+    Within each league, prioritize null-assist fixtures, positive controls,
+    then null-goal fixtures. Round-robin across leagues avoids fixture IDs
+    from one league dominating the sample. This is not a random sample.
     """
     grouped: dict[int, list[dict[str, Any]]] = defaultdict(list)
     for row in rows:
         if isinstance(row.get("minutes"), (int, float)) and row["minutes"] > 0:
             grouped[int(row["fixture_id"])].append(row)
 
-    null_assist = sorted(
-        fixture_id for fixture_id, players in grouped.items()
-        if any(p.get("raw_values", {}).get("assists") is None for p in players)
+    pools_by_league: dict[str, dict[str, list[int]]] = defaultdict(
+        lambda: {"null_assist": [], "controls": [], "null_goals": []}
     )
-    controls = sorted(
-        fixture_id for fixture_id, players in grouped.items()
+    for fixture_id, players in grouped.items():
+        league = str(players[0].get("league") or "UNKNOWN")
+        if any(p.get("raw_values", {}).get("assists") is None for p in players):
+            pools_by_league[league]["null_assist"].append(fixture_id)
         if any(
             (isinstance(p.get("raw_values", {}).get("assists"), (int, float)) and p["raw_values"]["assists"] > 0)
             or (isinstance(p.get("raw_values", {}).get("goals"), (int, float)) and p["raw_values"]["goals"] > 0)
             for p in players
-        )
-    )
-    null_goals = sorted(
-        fixture_id for fixture_id, players in grouped.items()
-        if any(p.get("raw_values", {}).get("goals") is None for p in players)
-    )
-    chosen: list[int] = []
-    for pool in (null_assist, controls, null_goals):
-        for fixture_id in pool:
-            if fixture_id not in chosen:
-                chosen.append(fixture_id)
-                if len(chosen) >= sample_size:
-                    return chosen
-    return chosen
+        ):
+            pools_by_league[league]["controls"].append(fixture_id)
+        if any(p.get("raw_values", {}).get("goals") is None for p in players):
+            pools_by_league[league]["null_goals"].append(fixture_id)
 
+    ordered_by_league: dict[str, list[int]] = {}
+    for league, pools in pools_by_league.items():
+        ordered: list[int] = []
+        for pool_name in ("null_assist", "controls", "null_goals"):
+            for fixture_id in sorted(pools[pool_name]):
+                if fixture_id not in ordered:
+                    ordered.append(fixture_id)
+        ordered_by_league[league] = ordered
+
+    chosen: list[int] = []
+    league_names = sorted(ordered_by_league)
+    position = 0
+    while len(chosen) < sample_size:
+        added = False
+        for league in league_names:
+            fixtures = ordered_by_league[league]
+            if position < len(fixtures):
+                chosen.append(fixtures[position])
+                added = True
+                if len(chosen) >= sample_size:
+                    break
+        if not added:
+            break
+        position += 1
+    return chosen
 
 def load_completed() -> set[int]:
     completed: set[int] = set()
@@ -246,7 +262,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Audit ciblé des nulls buts/passes décisives via les événements.")
     parser.add_argument("--max-calls", type=int, default=20, help="Nombre maximum d'appels API pendant cette exécution (défaut : 20).")
     parser.add_argument("--delay", type=float, default=7.0, help="Pause entre les appels API en secondes (défaut : 7).")
-    parser.add_argument("--sample-size", type=int, default=40, help="Nombre total de matchs dans l'échantillon ciblé (défaut : 40).")
+    parser.add_argument("--sample-size", type=int, default=50, help="Nombre total de matchs stratifiés (défaut : 50, environ 10 par championnat).")
     args = parser.parse_args()
     if args.max_calls < 1 or args.sample_size < 1 or args.delay < 0:
         parser.error("--max-calls et --sample-size doivent être >= 1 ; --delay doit être >= 0.")
