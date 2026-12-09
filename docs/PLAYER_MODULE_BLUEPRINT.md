@@ -24,19 +24,64 @@ Hors périmètre : cartons. Les cotes ne seront pas récupérées automatiquemen
 6. **Traçabilité** : conserver la version du modèle, l'heure de calcul, les données disponibles, la probabilité, la cote saisie et le résultat final.
 7. **Aucune promesse de gain** : afficher une estimation et son incertitude, jamais une certitude.
 
-## 3. Données à auditer avant de construire le modèle
+## 3. Résultats de l'audit API-Football — saison 2024
 
-L'audit saison 2024 porte sur 50 matchs par championnat (250 au total) et distingue pour chaque champ :
-- value : valeur renseignée et non nulle ;
-- zero : zéro explicite ;
-- null : champ présent avec valeur nulle ;
-- missing : champ ou chemin absent.
+Audit terminé le 9 décembre 2026 : 250 matchs (50 par championnat), 10 547 lignes joueur/match, sans erreur API dans le rapport final.
 
-Champs examinés : minutes, tirs totaux, tirs cadrés, buts, passes décisives, passes clés, passes totales et tacles.
+### 3.1 Lecture globale
 
-Le rapport final devra être lu par championnat et par statistique. La présence d'une couverture annoncée par le fournisseur ne garantit pas que chaque match ou chaque champ soit renseigné.
+| Champ | Valeurs renseignées sur toutes les lignes |
+|---|---:|
+| Minutes | 73,3 % |
+| Passes décisives | 73,1 % |
+| Passes totales | 72,3 % |
+| Tacles | 39,9 % |
+| Tirs totaux | 27,5 % |
+| Passes clés | 27,5 % |
+| Tirs cadrés | 15,8 % |
+| Buts | 5,9 % |
 
-**Décision reportée après audit :** sélectionner les compétitions et marchés réellement exploitables. Aucun seuil arbitraire de complétude n'est fixé avant de voir les résultats.
+Ces pourcentages globaux sont fortement affectés par 2 813 lignes (26,7 %) où les minutes et les huit champs audités sont tous null. Ces lignes correspondent à des joueurs sans minutes renseignées dans le match ; elles ne doivent pas être mélangées aux apparitions effectives dans le jeu d'entraînement.
+
+### 3.2 Couverture parmi les 7 734 lignes avec minutes > 0
+
+| Champ | Valeurs ou zéros explicitement renseignés |
+|---|---:|
+| Minutes | 100,0 % |
+| Passes décisives | 99,6 % |
+| Passes totales | 98,5 % |
+| Tacles | 54,5 % |
+| Tirs totaux | 37,5 % |
+| Passes clés | 37,4 % |
+| Tirs cadrés | 21,6 % |
+| Buts | 8,0 % |
+
+Les passes décisives sont renseignées sous forme de zéro explicite ou de valeur positive dans 7 706 apparitions sur 7 734. C'est le champ le plus prometteur pour une première expérimentation, sous réserve de vérifier les 28 null restants et la cohérence des valeurs positives avec les événements du match.
+
+Les passes totales et les minutes sont également très bien renseignées parmi les joueurs ayant joué. Elles peuvent servir de variables de contexte/qualité d'apparition, pas de marchés prioritaires.
+
+### 3.3 Comparaison par championnat parmi les joueurs avec minutes > 0
+
+| Championnat | Tirs totaux | Tirs cadrés | Buts | Passes décisives |
+|---|---:|---:|---:|---:|
+| Premier League | 38,8 % | 22,4 % | 8,5 % | 100,0 % |
+| Liga | 34,3 % | 17,8 % | 6,1 % | 100,0 % |
+| Serie A | 37,7 % | 21,0 % | 7,8 % | 100,0 % |
+| Bundesliga | 38,9 % | 24,2 % | 9,4 % | 100,0 % |
+| Ligue 1 | 37,8 % | 22,4 % | 8,4 % | 98,2 % |
+
+La Bundesliga ressort légèrement mieux pour les tirs cadrés et les buts renseignés, mais les écarts ne suffisent pas à eux seuls à déclarer un championnat fiable pour un marché.
+
+### 3.4 Interprétation et décisions provisoires
+
+- **Filtrage obligatoire :** séparer les joueurs ayant joué (minutes > 0) des lignes sans minutes. Une ligne sans minutes ne constitue pas une observation négative.
+- **Passes décisives :** candidat prioritaire pour un prototype de dataset et un backtest, car le champ est presque complet parmi les apparitions et contient des zéros explicites. Cela ne prouve pas encore que les probabilités seront prédictives ou bien calibrées.
+- **Tirs totaux et tirs cadrés :** données encore trop incomplètes pour transformer les null en zéro. Ne pas entraîner ces marchés avant une vérification dédiée.
+- **Buts :** seulement 8,0 % de valeurs non nulles parmi les joueurs ayant joué. Il faut déterminer si null signifie « aucun but » ou « donnée non disponible » en comparant les buts joueurs aux événements et aux scores de matchs. Aucun recodage automatique.
+- **Tacles :** couverture intermédiaire (54,5 % parmi les apparitions), à laisser de côté pour le périmètre initial.
+- **Zéro / null / champ absent :** conserver trois états distincts dans le stockage et le pipeline. Le script d'audit classe la réponse API telle qu'elle est reçue ; il ne détermine pas la signification métier d'un null.
+
+L'audit porte sur un échantillon de 250 matchs de la saison 2024, pas sur l'intégralité des saisons ni sur les saisons actuelles. Les conclusions sont des décisions de faisabilité initiales, pas une validation de modèle.
 
 ## 4. Données nécessaires pour une probabilité pré-match
 
@@ -141,10 +186,12 @@ Aucune migration Supabase ne sera exécutée avant validation de l'audit et acco
 - [ ] Ajouter saisie manuelle Winamax/Betclic et suivi des résultats.
 - [ ] Ne promouvoir un marché que si les tests le justifient.
 
-## 11. État actuel
+## 11. État actuel au 9 décembre 2026
 
-- L'audit API-Football est en cours sur la saison 2024.
-- Le premier lancement a traité 55 matchs, puis le deuxième a progressé jusqu'à 82 matchs avec les données précédemment sauvegardées avant l'épuisement du quota quotidien.
-- Les fichiers de résultats restent locaux : ils ne doivent pas être commités dans Git.
-- Le script d'audit est scripts/audit_player_data.py.
-- Aucun code de production du module joueurs ni aucune table Supabase n'a encore été créé.
+- Audit API-Football saison 2024 terminé : 250/250 matchs, 10 547 lignes joueur/match, cinq championnats.
+- Les rapports finaux sont disponibles dans `data/player_data_audit/audit_report.json` et `audit_report.csv`; les lignes détaillées sont dans `player_match_stats.jsonl`.
+- Les fichiers de rapport et les données brutes sont actuellement présents sur la branche `main`. Le JSONL représente environ 6,2 Mo. Toute décision de conservation ou de déplacement doit être explicite ; ne pas supprimer les données.
+- Le premier axe expérimental recommandé est le marché des passes décisives, après contrôle des 28 null restants et validation des événements. Les marchés tirs et buts restent bloqués tant que le sens des null n'est pas clarifié.
+- Prochaine étape : audit ciblé des null par comparaison avec les événements et les scores des matchs, puis construction d'un dataset d'apparitions chronologique. Les joueurs sans minutes (> 0) sont exclus des observations d'apparition ; leurs lignes ne sont pas des résultats négatifs.
+- Aucun modèle joueur de production, aucune migration Supabase et aucune modification du moteur classique n'ont été réalisés.
+- Le module doit rester indépendant de `matches`, `prediction_history` et du moteur de pronostics existant.
