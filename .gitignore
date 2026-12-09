@@ -224,3 +224,7 @@ __marimo__/
 
 # Sauvegardes locales de la base
 data/database/football_backup_before_supabase.db
+
+# Database backups
+backups/
+
