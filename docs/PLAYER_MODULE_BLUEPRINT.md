@@ -176,10 +176,11 @@ Aucune migration Supabase ne sera exécutée avant validation de l'audit et acco
 
 ## 10. Plan de réalisation
 
-- [ ] Terminer l'audit de 250 matchs.
-- [ ] Lire le rapport JSON/CSV et décider des compétitions/statistiques utilisables.
-- [ ] Vérifier les cas null à partir des données brutes et des événements lorsque possible.
-- [ ] Définir le schéma isolé et le processus d'import.
+- [x] Terminer l'audit de 250 matchs (saison 2024, cinq championnats).
+- [x] Lire les rapports JSON/CSV et comparer les champs par championnat.
+- [ ] Vérifier le sens des null pour buts, tirs et tirs cadrés en les comparant aux événements et scores des matchs.
+- [ ] Contrôler les 28 null du champ passes décisives parmi les apparitions.
+- [ ] Définir le schéma isolé et le processus d'import après validation sémantique des données.
 - [ ] Construire un jeu de données chronologique sans fuite d'information.
 - [ ] Backtester les modèles candidats et vérifier leur calibration.
 - [ ] Implémenter la rubrique Streamlit indépendante.
