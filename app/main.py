@@ -202,10 +202,10 @@ if page == "Accueil":
         st.caption("Une bonne couverture historique mesure le volume de données, pas la certitude d'un pronostic.")
 
 elif page == "Analyse de match":
-    render_upcoming_matches(DB_PATH, registry)
+    render_upcoming_matches(registry)
 
 elif page == "Performances":
-    render_prediction_performance(DB_PATH)
+    render_prediction_performance()
 
 st.markdown("---")
 st.caption("FOOTBALL PREDICTION AI · Outil statistique expérimental · Pas de garantie de gain")
