@@ -181,7 +181,7 @@ def compare_rows(rows: list[dict[str, Any]], event_records: dict[int, dict[str, 
             e for e in events
             if e.get("type") == "Goal" and e.get("detail") != "Own Goal" and e.get("player_id") is not None
         ]
-        assist_events = [e for e in events if e.get("type") == "Goal" and e.get("assist_id") is not None]
+        assist_events = [e for e in events if e.get("type") == "Goal" and e.get("detail") != "Own Goal" and e.get("assist_id") is not None]
         goals_by_player = Counter(int(e["player_id"]) for e in goal_events)
         assists_by_player = Counter(int(e["assist_id"]) for e in assist_events)
         fixture_results.append({
