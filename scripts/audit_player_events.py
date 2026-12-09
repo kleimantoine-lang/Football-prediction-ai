@@ -189,8 +189,6 @@ def compare_rows(rows: list[dict[str, Any]], event_records: dict[int, dict[str, 
             "league": players[0].get("league"),
             "home": players[0].get("home"),
             "away": players[0].get("away"),
-            "api_home_score": record.get("home_score"),
-            "api_away_score": record.get("away_score"),
             "event_goal_count_including_own_goals": sum(1 for e in events if e.get("type") == "Goal"),
             "event_player_goal_count_excluding_own_goals": sum(goals_by_player.values()),
             "event_assist_count": sum(assists_by_player.values()),
@@ -271,9 +269,6 @@ def main() -> int:
             try:
                 payload = api_get_events(fixture_id, api_key)
                 fixture_data = payload.get("response", [])
-                fixture_info = payload.get("parameters", {})
-                # /fixtures/events returns event rows; final score is obtained from the
-                # corresponding fixture object in the original match dataset when available.
                 normalized = [normalize_event(event) for event in fixture_data]
                 append_jsonl(EVENTS_FILE, {
                     "fixture_id": fixture_id,
@@ -281,7 +276,6 @@ def main() -> int:
                     "events": normalized,
                     "response_count": len(fixture_data),
                     "api_errors": payload.get("errors"),
-                    "parameters": fixture_info,
                 })
                 calls += 1
                 print(f"✓ {fixture_id}: {len(normalized)} événements récupérés ({calls}/{args.max_calls}).")
