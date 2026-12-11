@@ -390,6 +390,10 @@ def main() -> int:
                 raise RuntimeError(f"Schéma incomplet : {sorted(found)}")
 
             before_core = core_counts(cursor)
+            if args.apply:
+                cursor.execute(
+                    "LOCK TABLE public.player_match_stats IN SHARE ROW EXCLUSIVE MODE"
+                )
             mapped, missing = map_fixtures(cursor, fixtures)
             requested_exclusions = set(args.exclude_fixture)
             unknown_exclusions = requested_exclusions - set(missing)
