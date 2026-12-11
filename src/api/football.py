@@ -2,14 +2,34 @@
 from __future__ import annotations
 
 import json
+import warnings
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from src.api.quota import reserve_api_call
+from src.api.quota import reconcile_provider_quota, reserve_api_call
 
 BASE_URL = "https://v3.football.api-sports.io"
+
+
+def _reconcile_headers(headers: Any) -> None:
+    if headers is None:
+        return
+    limit = headers.get("x-ratelimit-requests-limit")
+    remaining = headers.get("x-ratelimit-requests-remaining")
+    if limit is None or remaining is None:
+        return
+    try:
+        reconcile_provider_quota(int(limit), int(remaining))
+    except (TypeError, ValueError):
+        return
+    except Exception as error:
+        warnings.warn(
+            f"Impossible de rapprocher le compteur local des en-têtes API-Football : {error}",
+            RuntimeWarning,
+            stacklevel=2,
+        )
 
 
 def api_get(
@@ -42,8 +62,11 @@ def api_get(
     )
     try:
         with urlopen(request, timeout=timeout) as response:
-            payload = json.loads(response.read().decode("utf-8"))
+            raw_body = response.read()
+            _reconcile_headers(response.headers)
+            payload = json.loads(raw_body.decode("utf-8"))
     except HTTPError as error:
+        _reconcile_headers(error.headers)
         body = error.read().decode("utf-8", errors="replace")
         if error.code == 429:
             raise RuntimeError(
