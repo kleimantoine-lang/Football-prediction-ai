@@ -12,8 +12,7 @@ import os
 import re
 import sys
 import unicodedata
-from collections import Counter
-from datetime import date, datetime
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -209,8 +208,25 @@ def load_source(path: Path) -> tuple[list[dict[str, Any]], dict[int, dict[str, A
             statuses = row.get("field_status")
             if not isinstance(raw_values, dict) or not isinstance(statuses, dict):
                 raise ValueError(f"raw_values/field_status invalides à la ligne {line_number}")
-            for field in STAT_FIELDS:
-                parse_stat(raw_values.get(field), statuses.get(field), field)
+            parsed = {
+                field: parse_stat(raw_values.get(field), statuses.get(field), field)
+                for field in STAT_FIELDS
+            }
+            if "minutes" in row:
+                top_level_minutes = row.get("minutes")
+                try:
+                    normalized_minutes = (
+                        None if top_level_minutes is None else int(top_level_minutes)
+                    )
+                except (TypeError, ValueError) as error:
+                    raise ValueError(
+                        f"Minutes non entières à la ligne {line_number}"
+                    ) from error
+                if normalized_minutes != parsed["minutes"]:
+                    raise ValueError(
+                        f"Minutes contradictoires à la ligne {line_number}: "
+                        f"minutes={top_level_minutes!r}, raw_values={raw_values.get('minutes')!r}"
+                    )
             rows.append(row)
     return rows, fixtures
 
