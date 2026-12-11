@@ -26,11 +26,6 @@ OUTPUT_DIR = ROOT / "data" / "player_event_audit"
 CSV_OUT = OUTPUT_DIR / "fixture_match_mapping.csv"
 JSON_OUT = OUTPUT_DIR / "fixture_match_mapping.json"
 
-EXCLUDED_PLAYOFF_FIXTURES = {
-    # Excluded intentionally: promotion/relegation playoffs, not regular league fixtures.
-    0: "playoff_not_in_regular_league_schedule",
-}
-
 # Les clés et valeurs sont normalisées par normalize_basic().
 ALIAS_GROUPS = [
     # Premier League
@@ -249,6 +244,15 @@ def main() -> int:
             excluded.append(row)
         else:
             unresolved_missing.append(row)
+
+    if missing:
+        print("\\nDÉTAIL DES FIXTURES NON RETROUVÉES :")
+        for row in missing:
+            print(
+                f"  fixture_id={row['fixture_id']} | date={row['date']} | "
+                f"competition={row['competition']} | "
+                f"{row['api_home']} - {row['api_away']}"
+            )
 
     print("\n========== BILAN ==========")
     print(f"Fixtures API uniques : {len(fixtures)}")
