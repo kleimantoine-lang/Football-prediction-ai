@@ -16,7 +16,6 @@ from __future__ import annotations
 
 import csv
 import json
-import random
 import sys
 import time
 import tomllib
@@ -24,9 +23,6 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
-from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
-from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -280,6 +276,7 @@ def main() -> int:
                 processed += 1
                 print(f"[{len(completed) + processed}/{len(manifest)}] {match['league']} | {match['home']} - {match['away']} | {len(player_rows)} joueurs")
             except ApiQuotaError as exc:
+                calls[0] -= 1
                 errors.append({"fixture_id": fixture_id, "league": match["league"], "error": str(exc)})
                 print(f"⛔ {exc}")
                 break
