@@ -48,10 +48,9 @@ def main() -> int:
                     """
                     INSERT INTO public.api_request_usage (
                         provider, usage_date, requests_used,
-                        baseline_requests, daily_limit, minute_requests_used,
-                        minute_window_started_at, last_endpoint
+                        baseline_requests, daily_limit, last_endpoint
                     )
-                    VALUES (%s, %s, %s, %s, %s, 0, NOW(), %s)
+                    VALUES (%s, %s, %s, %s, %s, %s)
                     ON CONFLICT (provider, usage_date) DO NOTHING
                     RETURNING requests_used, daily_limit
                     """,
