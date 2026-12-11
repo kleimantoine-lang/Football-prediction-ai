@@ -8,6 +8,7 @@ on:
     branches:
       - feature/supabase-local-postgresql
       - fix/postgres-target-neutrality
+      - feature/api-football-quota-manager
 
 permissions:
   contents: read
