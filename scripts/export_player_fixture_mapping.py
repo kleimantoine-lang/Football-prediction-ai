@@ -234,7 +234,7 @@ def main() -> int:
     duplicate_match_ids = sorted({x for x in match_ids if match_ids.count(x) > 1})
     duplicate_fixture_ids = sorted({x for x in fixture_ids if fixture_ids.count(x) > 1})
 
-    known_missing = {1223975, 1223997}  # SV Elversberg-Heidenheim and Metz-Reims playoffs
+    known_missing = {1375863, 1375858}  # SV Elversberg-Heidenheim (2025-05-26) and Metz-Reims (2025-05-21) playoffs
     excluded = []
     unresolved_missing = []
     for row in missing:
