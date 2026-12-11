@@ -34,19 +34,19 @@ def main() -> int:
         user_agent="FootballPredictionAI-api-smoke-test/1.0",
     )
 
-    print("\\n=== STRUCTURE BRUTE DES STATISTIQUES ===")
+    print("\n=== STRUCTURE BRUTE DES STATISTIQUES ===")
     for team in data.get("response", []):
         for player in team.get("players", []):
             profile = player.get("player", {})
             if profile.get("name") in {"Casemiro", "André Onana", "Amad Diallo"}:
-                print("\\nJOUEUR :", profile.get("name"))
+                print("\nJOUEUR :", profile.get("name"))
                 print(json.dumps(
                     player.get("statistics", []),
                     indent=2,
                     ensure_ascii=False,
                 ))
 
-    print("\\n=== FIN DU TEST ===")
+    print("\n=== FIN DU TEST ===")
     return 0
 
 
