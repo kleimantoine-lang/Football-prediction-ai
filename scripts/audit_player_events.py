@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Cross-check player goal/assist nulls against API-Football fixture events.
 
-This is a read-only audit. It never writes to the app or Supabase.
-It reads data/player_data_audit/player_match_stats.jsonl and writes only to
-data/player_event_audit/. Nulls are never converted to zero.
+This audit does not modify application match/player data. It reads
+data/player_data_audit/player_match_stats.jsonl, writes reports to
+data/player_event_audit/, and records API usage in the local PostgreSQL quota
+ledger. Nulls are never converted to zero.
 
 Run:
     python scripts/audit_player_events.py
