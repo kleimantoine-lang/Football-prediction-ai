@@ -1,0 +1,72 @@
+﻿fixture_id,league,home,away,event_goal_count_including_own_goals,event_player_goal_count_excluding_own_goals,event_assist_count,events_returned
+1208021,Premier League,Manchester United,Fulham,1,1,1,16
+1208029,Premier League,Chelsea,Manchester City,2,2,1,9
+1208034,Premier League,Crystal Palace,West Ham,2,2,1,12
+1208042,Premier League,Brentford,Southampton,4,4,2,15
+1208055,Premier League,Fulham,West Ham,2,2,2,17
+1208060,Premier League,Wolves,Newcastle,3,3,3,19
+1208061,Premier League,Aston Villa,Wolves,4,4,3,22
+1208073,Premier League,Brentford,West Ham,2,2,2,14
+1208088,Premier League,Leicester,Bournemouth,1,1,1,15
+1208099,Premier League,Tottenham,West Ham,5,4,3,20
+1208100,Premier League,Wolves,Manchester City,3,3,3,16
+1208109,Premier League,Everton,Fulham,2,2,2,12
+1208120,Premier League,Southampton,Everton,1,1,1,16
+1208129,Premier League,Nottingham Forest,Newcastle,4,4,3,14
+1208140,Premier League,Manchester City,Tottenham,4,4,4,17
+1208149,Premier League,Nottingham Forest,Ipswich,1,1,0,15
+1208159,Premier League,Leicester,West Ham,4,4,4,20
+1208153,Premier League,Bournemouth,Tottenham,1,1,1,15
+1208171,Premier League,Tottenham,Chelsea,7,7,4,22
+1208178,Premier League,Manchester City,Manchester United,3,3,1,13
+1208188,Premier League,Ipswich,Newcastle,4,4,3,17
+1208199,Premier League,Newcastle,Aston Villa,3,3,2,18
+1208194,Premier League,Arsenal,Ipswich,1,1,1,10
+1208203,Premier League,Aston Villa,Brighton,4,4,3,20
+1208216,Premier League,Crystal Palace,Chelsea,2,2,2,8
+1208224,Premier League,Brentford,Manchester City,4,4,3,9
+1208240,Premier League,Newcastle,Bournemouth,5,5,5,20
+1208237,Premier League,Ipswich,Manchester City,6,6,5,17
+1208249,Premier League,Manchester City,Chelsea,4,4,4,14
+1208257,Premier League,Everton,Leicester,4,4,3,12
+1208264,Premier League,Brighton,Chelsea,3,3,3,15
+1208268,Premier League,Liverpool,Wolves,3,3,1,17
+1208282,Premier League,Southampton,Brighton,4,4,3,16
+1208289,Premier League,Crystal Palace,Aston Villa,5,5,4,18
+1208299,Premier League,Nottingham Forest,Manchester City,1,1,1,14
+1208295,Premier League,Chelsea,Leicester,1,1,1,11
+1208307,Premier League,Fulham,Tottenham,2,2,1,11
+1208321,Premier League,Southampton,Crystal Palace,2,2,2,15
+1208328,Premier League,Ipswich,Wolves,3,3,2,16
+1208494,Liga,Athletic Club,Getafe,2,2,2,15
+1208512,Liga,Athletic Club,Valencia,1,1,1,15
+1208531,Liga,Real Betis,Leganes,2,2,1,15
+1208534,Liga,Las Palmas,Athletic Club,5,5,4,19
+1208547,Liga,Osasuna,Las Palmas,3,3,2,21
+1208562,Liga,Valladolid,Mallorca,3,3,2,18
+1208567,Liga,Real Madrid,Villarreal,2,2,2,12
+1208578,Liga,Girona,Real Sociedad,1,1,1,11
+1223598,Serie A,Genoa,Inter,4,4,2,20
+1223602,Serie A,Lecce,Atalanta,4,4,2,17
+1223613,Serie A,Torino,Atalanta,3,3,2,21
+1223621,Serie A,Lecce,Cagliari,1,1,1,17
+1223630,Serie A,Lazio,Hellas Verona,3,3,3,17
+1223642,Serie A,Monza,Bologna,3,3,2,17
+1223653,Serie A,Torino,Lazio,5,5,5,20
+1223664,Serie A,Udinese,Lecce,1,1,0,14
+1223975,Bundesliga,Borussia Mönchengladbach,Bayer Leverkusen,5,5,1,17
+1223977,Bundesliga,Borussia Dortmund,Eintracht Frankfurt,2,2,2,13
+1223991,Bundesliga,VfL Bochum,Borussia Mönchengladbach,2,2,2,13
+1223996,Bundesliga,SC Freiburg,VfL Bochum,3,3,1,17
+1223997,Bundesliga,FC Augsburg,FC St. Pauli,4,4,2,21
+1224008,Bundesliga,Union Berlin,1899 Hoffenheim,3,3,1,19
+1224016,Bundesliga,VfL Wolfsburg,VfB Stuttgart,4,4,3,23
+1224014,Bundesliga,1899 Hoffenheim,Werder Bremen,7,7,5,24
+1213754,Ligue 1,Le Havre,Paris Saint Germain,5,5,4,17
+1213748,Ligue 1,Montpellier,Strasbourg,2,2,1,16
+1213759,Ligue 1,Saint Etienne,Le Havre,2,2,1,18
+1213767,Ligue 1,Stade Brestois 29,Saint Etienne,4,4,0,20
+1213771,Ligue 1,Le Havre,Auxerre,4,3,1,20
+1213775,Ligue 1,Rennes,Montpellier,3,3,3,17
+1213783,Ligue 1,Lyon,Marseille,5,5,4,25
+1213978,Ligue 1,Strasbourg,Toulouse,3,3,2,13
