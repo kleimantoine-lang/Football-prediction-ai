@@ -1,4 +1,4 @@
-"""Persist prediction snapshots and settle them against Supabase match results."""
+"""Persist prediction snapshots and settle them against PostgreSQL match results."""
 import json
 from datetime import datetime, timezone
 
@@ -6,7 +6,7 @@ MARKETS = ("over_1.5", "over_2.5", "over_3.5", "btts")
 
 
 def ensure_prediction_history_schema(connection):
-    """Check that the migrated prediction table is present; schema is managed in Supabase."""
+    """Check that the prediction history table exists in the selected database."""
     with connection.cursor() as cursor:
         cursor.execute(
             """
@@ -18,7 +18,8 @@ def ensure_prediction_history_schema(connection):
         )
         if cursor.fetchone() is None:
             raise RuntimeError(
-                "La table public.prediction_history est absente de Supabase."
+                "La table public.prediction_history est absente "
+                "de la base PostgreSQL sélectionnée."
             )
 
 
