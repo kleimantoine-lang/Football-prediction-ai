@@ -2,7 +2,7 @@
 
 ## Objectif
 
-Tous les scripts API-Football locaux doivent partager un seul compteur PostgreSQL. Le projet utilise un budget interne de **90 requêtes par jour UTC** et **8 requêtes par fenêtre glissante de 60 secondes**. L'offre gratuite permet 100 requêtes par jour et 10 par minute : deux appels restent donc en réserve sur chaque limite. Les en-têtes de réponse du fournisseur sont aussi utilisés pour rapprocher le compteur local de la consommation réelle.
+Tous les scripts API-Football locaux doivent partager un seul compteur PostgreSQL. Le quota journalier du forfait gratuit est réinitialisé à 00:00 UTC. Le projet utilise un budget interne de **90 requêtes par jour UTC** et **8 requêtes par fenêtre glissante de 60 secondes**. L'offre gratuite permet 100 requêtes par jour et 10 par minute : deux appels restent donc en réserve sur chaque limite. Les en-têtes de réponse du fournisseur sont aussi utilisés pour rapprocher le compteur local de la consommation réelle.
 
 Le compteur est centralisé dans PostgreSQL local. Les scripts refusent d'appeler API-Football si la cible active n'est pas `local`, si la table n'existe pas ou si le compteur du jour n'a pas été initialisé.
 
