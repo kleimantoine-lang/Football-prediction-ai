@@ -1,4 +1,4 @@
-"""Synchronise OpenFootball fixtures and results directly into Supabase."""
+"""Synchronise OpenFootball fixtures and results to the selected PostgreSQL database."""
 import json
 import urllib.error
 import urllib.request
