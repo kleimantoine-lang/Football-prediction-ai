@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT_DIR))
 DB_PATH = ROOT_DIR / "data" / "database" / "football.db"
 CALIBRATOR_DIR = ROOT_DIR / "models" / "calibrators"
 
-from src.database.postgres import postgres_connection
+from src.database.postgres import get_database_target, postgres_connection
 from src.statistics import prediction_engine as engine
 from src.statistics.calibrated_prediction import predict_calibrated_match
 from src.statistics.calibration import CalibrationRegistry
@@ -82,7 +82,7 @@ footer, [data-testid="stDeployButton"] { visibility: hidden; }
 
 
 @st.cache_data
-def get_database_information():
+def get_database_information(database_target):
     with postgres_connection() as connection:
         cursor = connection.cursor()
         cursor.execute("SELECT COUNT(*) FROM matches")
@@ -147,9 +147,11 @@ st.title("Football Prediction AI")
 st.caption("Des statistiques expliquées simplement. Les détails techniques restent accessibles au clic.")
 
 try:
-    database = get_database_information()
+    database_target = get_database_target()
+    database = get_database_information(database_target)
 except Exception as error:
-    st.error(f"Connexion à Supabase impossible : {error}")
+    target_label = "PostgreSQL local" if "database_target" in locals() and database_target == "local" else "Supabase"
+    st.error(f"Connexion à {target_label} impossible : {error}")
     st.stop()
 
 if not database or not database["competitions"]:
@@ -197,7 +199,8 @@ if page == "Accueil":
     st.caption(f"Dernier résultat historique enregistré : {database['latest_date']}.")
     with st.expander("État technique du moteur"):
         st.write(f"Calibrateurs chargés : {calibrator_count}")
-        st.write("Base de données : Supabase / PostgreSQL")
+        target_label = "PostgreSQL local" if database_target == "local" else "Supabase"
+        st.write(f"Base de données : {target_label}")
         st.write("Source calendrier et scores : synchronisation OpenFootball")
         st.caption("Une bonne couverture historique mesure le volume de données, pas la certitude d'un pronostic.")
 
