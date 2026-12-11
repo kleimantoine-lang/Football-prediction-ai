@@ -1,20 +1,17 @@
 {
-  "generated_at_utc": "2026-12-10T22:26:12.697346+00:00",
-  "input_file": "data\\player_data_audit\\player_match_stats.jsonl",
-  "sample_size_requested": 40,
-  "selected_fixtures": 40,
-  "fixtures_with_events": 40,
-  "pending_fixtures": 0,
-  "api_calls_this_run": 1,
-  "players_compared": 2186,
+  "mode": "offline",
+  "selected_fixtures": 50,
+  "fixtures_with_events": 42,
+  "pending_fixtures": 8,
+  "api_calls_this_run": 0,
+  "players_compared": 1306,
   "goals_check_counts": {
-    "NULL_UNRESOLVED": 1991,
-    "MATCH": 195
+    "NULL_UNRESOLVED": 1191,
+    "MATCH": 115
   },
   "assists_check_counts": {
-    "MATCH": 2156,
+    "MATCH": 1276,
     "COUNT_MISMATCH": 2,
     "NULL_UNRESOLVED": 28
-  },
-  "null_interpretation": "A null contradicted by a positive event is demonstrably incomplete for that player/match. A null with no corresponding event remains unresolved; absence of an event alone does not prove that null means zero. Shot totals and shots on target cannot be validated by this goal-event endpoint and remain unresolved."
+  }
 }
