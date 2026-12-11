@@ -26,7 +26,7 @@ CREATE INDEX IF NOT EXISTS idx_api_request_events_provider_time
     ON public.api_request_events (provider, requested_at DESC);
 
 COMMENT ON TABLE public.api_request_usage IS
-    'UTC daily request ledger; API-Football defaults to 90 requests per day for safety.';
+    'UTC daily request ledger. API-Football defaults to 90 requests per day for safety.';
 
 COMMENT ON TABLE public.api_request_events IS
     'Timestamp ledger used to enforce the shared rolling 60-second API-Football request cap.';
