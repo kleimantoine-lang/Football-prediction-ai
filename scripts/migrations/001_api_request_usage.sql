@@ -1,6 +1,5 @@
 -- Shared daily and rolling per-minute API-Football request ledger.
--- Apply this migration manually to the LOCAL PostgreSQL database.
--- Do not run API-Football scripts until today's usage baseline is initialized.
+-- Apply manually to the LOCAL PostgreSQL database before running API scripts.
 
 CREATE TABLE IF NOT EXISTS public.api_request_usage (
     provider TEXT NOT NULL,
@@ -11,13 +10,23 @@ CREATE TABLE IF NOT EXISTS public.api_request_usage (
         CHECK (baseline_requests >= 0),
     daily_limit INTEGER NOT NULL DEFAULT 90
         CHECK (daily_limit > 0),
-    minute_requests_used INTEGER NOT NULL DEFAULT 0
-        CHECK (minute_requests_used >= 0),
-    minute_window_started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     last_endpoint TEXT,
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     CONSTRAINT api_request_usage_pkey PRIMARY KEY (provider, usage_date)
 );
 
+CREATE TABLE IF NOT EXISTS public.api_request_events (
+    id BIGSERIAL PRIMARY KEY,
+    provider TEXT NOT NULL,
+    requested_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    endpoint TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_api_request_events_provider_time
+    ON public.api_request_events (provider, requested_at DESC);
+
 COMMENT ON TABLE public.api_request_usage IS
-    'UTC daily and rolling per-minute request ledger; API-Football defaults to 90/day and 8/minute for safety.';
+    'UTC daily request ledger; API-Football defaults to 90 requests per day for safety.';
+
+COMMENT ON TABLE public.api_request_events IS
+    'Timestamp ledger used to enforce the shared rolling 60-second API-Football request cap.';
