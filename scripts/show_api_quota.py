@@ -26,6 +26,10 @@ def main() -> int:
 
     print(f"Requêtes utilisées : {usage['requests_used']}/{usage['daily_limit']}")
     print(f"Requêtes restantes : {usage['remaining']}")
+    print(
+        f"Fenêtre minute : {usage['minute_requests_used']}/"
+        f"{usage['minute_limit']} | Restant : {usage['minute_remaining']}"
+    )
     print(f"Base initiale : {usage['baseline_requests']}")
     print(f"Dernier endpoint : {usage['last_endpoint'] or '—'}")
     print(f"Dernière mise à jour : {usage['updated_at'] or '—'}")
