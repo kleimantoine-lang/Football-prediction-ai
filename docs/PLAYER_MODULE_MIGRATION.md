@@ -36,7 +36,7 @@ PostgreSQL du projet.
 Depuis la racine du dépôt :
 
 ```powershell
-python -m unittest tests.test_player_module_migration -v
+python -m unittest discover -s tests -p "test_player_module_migration.py" -v
 ```
 
 Ces tests contrôlent le contrat de la migration, mais ne remplacent pas un test
