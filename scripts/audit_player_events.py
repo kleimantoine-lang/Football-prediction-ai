@@ -24,10 +24,9 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
-
+import sys
 
 ROOT = Path(__file__).resolve().parent.parent
-import sys
 sys.path.insert(0, str(ROOT))
 
 from src.api.football import api_get as tracked_api_get
@@ -40,6 +39,8 @@ EVENTS_FILE = OUTPUT_DIR / "fixture_events.jsonl"
 PLAYER_REPORT = OUTPUT_DIR / "player_event_comparison.csv"
 FIXTURE_REPORT = OUTPUT_DIR / "fixture_event_comparison.csv"
 SUMMARY_FILE = OUTPUT_DIR / "audit_summary.json"
+
+
 def read_api_key() -> str:
     if not SECRETS_FILE.exists():
         raise RuntimeError(f"Configuration introuvable : {SECRETS_FILE}")
@@ -295,6 +296,7 @@ def main() -> int:
                 })
                 print(f"✓ {fixture_id}: {len(normalized)} événements récupérés ({calls}/{args.max_calls}).")
             except ApiQuotaError as exc:
+                calls -= 1
                 print(f"⛔ {exc}")
                 break
             except RuntimeError as exc:
