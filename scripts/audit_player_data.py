@@ -29,6 +29,11 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from src.api.football import api_get as tracked_api_get
+from src.api.quota import ApiQuotaError
+
 OUTPUT_DIR = ROOT / "data" / "player_data_audit"
 SECRETS_FILE = ROOT / ".streamlit" / "secrets.toml"
 
@@ -68,22 +73,12 @@ def read_api_key() -> str:
 
 
 def api_get(path: str, params: dict[str, Any], api_key: str) -> dict[str, Any]:
-    url = f"{BASE_URL}/{path}?{urlencode(params)}"
-    req = Request(url, headers={"x-apisports-key": api_key, "User-Agent": "FootballPredictionAI-player-audit/1.0"})
-    try:
-        with urlopen(req, timeout=40) as response:
-            payload = json.loads(response.read().decode("utf-8"))
-    except HTTPError as exc:
-        if exc.code == 429:
-            raise RuntimeError("HTTP 429 : limite de requêtes atteinte. Relance le script plus tard, il reprendra automatiquement.") from exc
-        body = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"Erreur API HTTP {exc.code}: {body[:500]}") from exc
-    except (URLError, TimeoutError) as exc:
-        raise RuntimeError(f"Erreur réseau : {exc}") from exc
-    errors = payload.get("errors")
-    if errors:
-        raise RuntimeError(f"Erreur renvoyée par API-Football : {errors}")
-    return payload
+    return tracked_api_get(
+        path,
+        params,
+        api_key,
+        user_agent="FootballPredictionAI-player-audit/1.0",
+    )
 
 
 def nested(obj: dict[str, Any], *path: str) -> Any:
@@ -112,8 +107,8 @@ def fixture_manifest(api_key: str, calls: list[int]) -> list[dict[str, Any]]:
 
     selected: list[dict[str, Any]] = []
     for league_name, league_id in LEAGUES.items():
-        payload = api_get("fixtures", {"league": league_id, "season": SEASON, "status": "FT"}, api_key)
         calls[0] += 1
+        payload = api_get("fixtures", {"league": league_id, "season": SEASON, "status": "FT"}, api_key)
         fixtures = payload.get("response", [])
         if not fixtures:
             print(f"⚠️ Aucun match terminé renvoyé pour {league_name}.")
@@ -254,8 +249,8 @@ def main() -> int:
                 break
             fixture_id = int(match["fixture_id"])
             try:
-                payload = api_get("fixtures/players", {"fixture": fixture_id}, api_key)
                 calls[0] += 1
+                payload = api_get("fixtures/players", {"fixture": fixture_id}, api_key)
                 player_rows: list[dict[str, Any]] = []
                 for team_block in payload.get("response", []):
                     team = team_block.get("team", {}).get("name")
@@ -284,6 +279,10 @@ def main() -> int:
                     errors.append({"fixture_id": fixture_id, "league": match["league"], "error": "Aucun joueur retourné par l'API"})
                 processed += 1
                 print(f"[{len(completed) + processed}/{len(manifest)}] {match['league']} | {match['home']} - {match['away']} | {len(player_rows)} joueurs")
+            except ApiQuotaError as exc:
+                errors.append({"fixture_id": fixture_id, "league": match["league"], "error": str(exc)})
+                print(f"⛔ {exc}")
+                break
             except RuntimeError as exc:
                 errors.append({"fixture_id": fixture_id, "league": match["league"], "error": str(exc)})
                 print(f"⚠️ Match {fixture_id}: {exc}")
