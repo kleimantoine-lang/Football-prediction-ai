@@ -150,7 +150,11 @@ try:
     database_target = get_database_target()
     database = get_database_information(database_target)
 except Exception as error:
-    target_label = "PostgreSQL local" if "database_target" in locals() and database_target == "local" else "Supabase"
+    target_label = (
+        "PostgreSQL local" if "database_target" in locals() and database_target == "local"
+        else "Supabase" if "database_target" in locals() and database_target == "supabase"
+        else "la base PostgreSQL sélectionnée"
+    )
     st.error(f"Connexion à {target_label} impossible : {error}")
     st.stop()
 
