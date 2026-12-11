@@ -81,7 +81,7 @@ Dans les paramètres du dépôt GitHub, créer un secret Actions nommé `SUPABAS
 
 ## API-Football et protection du quota
 
-Les appels API-Football passent par un client commun et un compteur PostgreSQL local partagé. Le budget interne est limité à 90 requêtes par jour UTC afin de garder 10 appels de marge sur le forfait gratuit de 100.
+Les appels API-Football passent par un client commun et un compteur PostgreSQL local partagé. Le budget interne est limité à 90 requêtes par jour UTC et 8 requêtes sur toute fenêtre glissante de 60 secondes, afin de garder une marge sur le forfait gratuit (100 par jour et 10 par minute). Les en-têtes API-Football permettent aussi de rapprocher le compteur local du quota réellement consommé.
 
 Avant le premier appel :
 1. Appliquer `scripts/migrations/001_api_request_usage.sql` sur la base PostgreSQL locale.
@@ -101,7 +101,7 @@ Avant le premier appel :
 
    Remplacer `12` par le nombre réel de requêtes déjà utilisées pendant la journée UTC. En cas de doute, attendre le prochain jour UTC et initialiser avec `--used-today 0`.
 
-Les scripts d'audit joueurs et le test API partagent ce même compteur. Les appels échoués sont également comptés. Ils refusent de fonctionner si la base active n'est pas PostgreSQL local ou si le compteur n'est pas initialisé.
+Les scripts d'audit joueurs et le test API partagent ces compteurs. Les appels échoués sont également comptés. Ils refusent de fonctionner si la base active n'est pas PostgreSQL local ou si le compteur n'est pas initialisé.
 
 Détails : `docs/API_FOOTBALL_QUOTA.md`. Ne jamais lancer des appels API-Football directs en dehors de `src.api.football.api_get()`.
 
