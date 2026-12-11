@@ -28,5 +28,5 @@ jobs:
       - name: Check Python syntax
         run: python -m compileall -q app src scripts
 
-      - name: Smoke-test PostgreSQL helper imports
-        run: python -c "from src.database.postgres import get_database_target, connect_postgres; print('PostgreSQL helpers import successfully')"
+      - name: Smoke-test PostgreSQL and API quota imports
+        run: python -c "from src.database.postgres import get_database_target, connect_postgres; from src.api.football import api_get; from src.api.quota import reserve_api_call, get_daily_usage; print('Database and API quota helpers import successfully')"
