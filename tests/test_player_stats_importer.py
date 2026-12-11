@@ -130,10 +130,6 @@ class PlayerStatsImporterTests(unittest.TestCase):
         self.assertEqual(record["assists"], 0)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 from scripts.audit_player_identity import analyze_rows, normalize_player_name
 
 
@@ -238,3 +234,7 @@ class PlayerIdentityAuditTests(unittest.TestCase):
         report = analyze_rows([row])
         self.assertEqual(report["flagged_provider_players"], 0)
         self.assertEqual(report["flagged_observations"], [])
+
+
+if __name__ == "__main__":
+    unittest.main()
