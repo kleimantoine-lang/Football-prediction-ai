@@ -89,6 +89,8 @@ def analyze_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
             classification, priority = "multiple_teams_and_names", "high"
         elif len(team_keys) > 1:
             classification, priority = "multiple_teams_review", "high"
+        elif raw_name_mismatches:
+            classification, priority = "raw_player_name_mismatch", "medium"
         elif len(normalized_names) > 1:
             classification, priority = "name_variants_review", "medium"
         elif len(names) > 1 or raw_name_mismatches:
