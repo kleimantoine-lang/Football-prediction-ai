@@ -2,7 +2,7 @@
 
 ## Objectif
 
-Tous les scripts API-Football locaux doivent partager un seul compteur PostgreSQL. Le projet utilise un budget interne de **90 requêtes par jour UTC**, même si l'offre gratuite permet 100 requêtes, afin de conserver une marge de sécurité de 10 appels.
+Tous les scripts API-Football locaux doivent partager un seul compteur PostgreSQL. Le projet utilise un budget interne de **90 requêtes par jour UTC** et **8 requêtes par fenêtre glissante de 60 secondes**. L'offre gratuite permet 100 requêtes par jour et 10 par minute : deux appels restent donc en réserve sur chaque limite. Les en-têtes de réponse du fournisseur sont aussi utilisés pour rapprocher le compteur local de la consommation réelle.
 
 Le compteur est centralisé dans PostgreSQL local. Les scripts refusent d'appeler API-Football si la cible active n'est pas `local`, si la table n'existe pas ou si le compteur du jour n'a pas été initialisé.
 
@@ -43,7 +43,7 @@ python scripts/show_api_quota.py
 - `scripts/test_api_football.py`
 - Tout futur client/synchroniseur doit impérativement utiliser `src.api.football.api_get()`.
 
-Chaque requête est réservée atomiquement avant l'appel HTTP. Une requête en erreur réseau ou HTTP reste comptée, car elle a tout de même pu atteindre le fournisseur.
+Chaque requête est réservée atomiquement avant l'appel HTTP. Une requête en erreur réseau ou HTTP reste comptée, car elle a tout de même pu atteindre le fournisseur. Les deux limites (journalière et par minute) sont appliquées en base, y compris si plusieurs scripts tournent en parallèle.
 
 Les plafonds par exécution des scripts d'audit restent actifs en plus du plafond journalier partagé. Ainsi, plusieurs scripts ne peuvent plus chacun consommer leur propre quota indépendant.
 
