@@ -16,6 +16,7 @@ class PlayerStatsImporterTests(unittest.TestCase):
         self.assertEqual(normalize("Wolves"), normalize("Wolverhampton Wanderers FC"))
         self.assertEqual(normalize("Metz"), normalize("FC Metz"))
         self.assertEqual(normalize("Brighton"), normalize("Brighton & Hove Albion FC"))
+        self.assertEqual(normalize("Verona"), normalize("Hellas Verona FC"))
 
     def test_preserves_null_zero_and_positive_values(self):
         self.assertIsNone(parse_stat(None, "null", "goals"))
