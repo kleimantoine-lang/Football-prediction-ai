@@ -24,11 +24,15 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
-from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
-from urllib.request import Request, urlopen
+
 
 ROOT = Path(__file__).resolve().parent.parent
+import sys
+sys.path.insert(0, str(ROOT))
+
+from src.api.football import api_get as tracked_api_get
+from src.api.quota import ApiQuotaError
+
 INPUT_FILE = ROOT / "data" / "player_data_audit" / "player_match_stats.jsonl"
 SECRETS_FILE = ROOT / ".streamlit" / "secrets.toml"
 OUTPUT_DIR = ROOT / "data" / "player_event_audit"
@@ -36,9 +40,6 @@ EVENTS_FILE = OUTPUT_DIR / "fixture_events.jsonl"
 PLAYER_REPORT = OUTPUT_DIR / "player_event_comparison.csv"
 FIXTURE_REPORT = OUTPUT_DIR / "fixture_event_comparison.csv"
 SUMMARY_FILE = OUTPUT_DIR / "audit_summary.json"
-BASE_URL = "https://v3.football.api-sports.io"
-
-
 def read_api_key() -> str:
     if not SECRETS_FILE.exists():
         raise RuntimeError(f"Configuration introuvable : {SECRETS_FILE}")
@@ -51,24 +52,12 @@ def read_api_key() -> str:
 
 
 def api_get_events(fixture_id: int, api_key: str) -> dict[str, Any]:
-    query = urlencode({"fixture": fixture_id})
-    request = Request(
-        f"{BASE_URL}/fixtures/events?{query}",
-        headers={"x-apisports-key": api_key, "User-Agent": "FootballPredictionAI-player-event-audit/1.0"},
+    return tracked_api_get(
+        "fixtures/events",
+        {"fixture": fixture_id},
+        api_key,
+        user_agent="FootballPredictionAI-player-event-audit/1.0",
     )
-    try:
-        with urlopen(request, timeout=40) as response:
-            payload = json.loads(response.read().decode("utf-8"))
-    except HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="replace")
-        if exc.code == 429:
-            raise RuntimeError("HTTP 429 : limite API atteinte. Relance plus tard, la progression est conservée.") from exc
-        raise RuntimeError(f"Erreur API HTTP {exc.code}: {body[:400]}") from exc
-    except (URLError, TimeoutError) as exc:
-        raise RuntimeError(f"Erreur réseau : {exc}") from exc
-    if payload.get("errors"):
-        raise RuntimeError(f"Erreur API-Football : {payload['errors']}")
-    return payload
 
 
 def load_player_rows() -> list[dict[str, Any]]:
@@ -293,6 +282,7 @@ def main() -> int:
             if calls >= args.max_calls:
                 break
             try:
+                calls += 1
                 payload = api_get_events(fixture_id, api_key)
                 fixture_data = payload.get("response", [])
                 normalized = [normalize_event(event) for event in fixture_data]
@@ -303,8 +293,10 @@ def main() -> int:
                     "response_count": len(fixture_data),
                     "api_errors": payload.get("errors"),
                 })
-                calls += 1
                 print(f"✓ {fixture_id}: {len(normalized)} événements récupérés ({calls}/{args.max_calls}).")
+            except ApiQuotaError as exc:
+                print(f"⛔ {exc}")
+                break
             except RuntimeError as exc:
                 print(f"⚠️ Match {fixture_id}: {exc}")
                 if "429" in str(exc):
