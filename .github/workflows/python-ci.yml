@@ -1,0 +1,32 @@
+name: Python CI
+
+on:
+  pull_request:
+    branches:
+      - feature/supabase-local-postgresql
+  push:
+    branches:
+      - feature/supabase-local-postgresql
+      - fix/postgres-target-neutrality
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    name: Compile Python sources
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check Python syntax
+        run: python -m compileall -q app src scripts
+
+      - name: Smoke-test PostgreSQL helper imports
+        run: python -c "from src.database.postgres import get_database_target, connect_postgres; print('PostgreSQL helpers import successfully')"
