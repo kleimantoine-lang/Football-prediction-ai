@@ -70,7 +70,7 @@ ALIAS_GROUPS = [
     ("torino", "torino fc"),
     ("cagliari", "cagliari calcio"),
     ("lazio", "ss lazio", "lazio roma"),
-    ("hellas verona", "hellas verona fc"),
+    ("hellas verona", "hellas verona fc", "verona"),
     ("ac milan", "milan"),
     ("roma", "as roma"),
     ("fiorentina", "acf fiorentina"),
