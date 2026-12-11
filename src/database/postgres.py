@@ -20,8 +20,8 @@ def _get_secrets():
         return {}
 
 
-def _get_database_target() -> str:
-    """Select the database, defaulting to Supabase for compatibility."""
+def get_database_target() -> str:
+    """Return the active database target without exposing credentials."""
     secrets = _get_secrets()
     database = secrets.get("database", {})
     target = os.environ.get(
@@ -39,6 +39,11 @@ def _get_database_target() -> str:
     return target
 
 
+def _get_database_target() -> str:
+    """Backward-compatible alias for the active database target."""
+    return get_database_target()
+
+
 def connect_postgres():
     """Open a PostgreSQL connection to the selected database."""
     try:
@@ -51,7 +56,7 @@ def connect_postgres():
 
     secrets = _get_secrets()
     database = secrets.get("database", {})
-    target = _get_database_target()
+    target = get_database_target()
 
     if target == "local":
         local = database.get("local", {})
