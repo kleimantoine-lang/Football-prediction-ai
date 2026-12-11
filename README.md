@@ -79,6 +79,32 @@ Le workflow se trouve dans `.github/workflows/daily-data-sync.yml`. Dans GitHub 
 
 Dans les paramètres du dépôt GitHub, créer un secret Actions nommé `SUPABASE_DB_URL` contenant l'URI PostgreSQL privée. Le workflow échoue volontairement si ce secret n'est pas configuré.
 
+## API-Football et protection du quota
+
+Les appels API-Football passent par un client commun et un compteur PostgreSQL local partagé. Le budget interne est limité à 90 requêtes par jour UTC afin de garder 10 appels de marge sur le forfait gratuit de 100.
+
+Avant le premier appel :
+1. Appliquer `scripts/migrations/001_api_request_usage.sql` sur la base PostgreSQL locale.
+2. Ajouter la clé dans le fichier privé `.streamlit/secrets.toml` :
+
+   ```toml
+   [api]
+   API_FOOTBALL_KEY = "CLE_API_PRIVEE"
+   ```
+
+3. Consulter le quota déjà consommé aujourd'hui dans le tableau de bord API-Football, puis initialiser le compteur avec cette valeur :
+
+   ```powershell
+   python scripts/init_api_quota.py --used-today 12
+   python scripts/show_api_quota.py
+   ```
+
+   Remplacer `12` par le nombre réel de requêtes déjà utilisées pendant la journée UTC. En cas de doute, attendre le prochain jour UTC et initialiser avec `--used-today 0`.
+
+Les scripts d'audit joueurs et le test API partagent ce même compteur. Les appels échoués sont également comptés. Ils refusent de fonctionner si la base active n'est pas PostgreSQL local ou si le compteur n'est pas initialisé.
+
+Détails : `docs/API_FOOTBALL_QUOTA.md`. Ne jamais lancer des appels API-Football directs en dehors de `src.api.football.api_get()`.
+
 ## Limites de la source gratuite
 
 OpenFootball fournit principalement des calendriers et des scores. Il ne fournit pas de flux live ni de statistiques avancées telles que tirs, possession, xG, blessures ou compositions officielles. Les statistiques affichées par le moteur sont calculées à partir de l'historique des scores stockés dans PostgreSQL. La couverture et la fraîcheur des calendriers dépendent de la publication des fichiers de saison OpenFootball.
