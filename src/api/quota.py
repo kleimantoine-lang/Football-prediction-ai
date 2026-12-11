@@ -1,8 +1,4 @@
-"""Shared daily and per-minute quota ledger for API-Football.
-
-The ledger lives in local PostgreSQL so every local script consumes the same
-budget. The schema is installed explicitly with the SQL migration.
-"""
+"""Shared daily and rolling per-minute quota ledger for API-Football."""
 from __future__ import annotations
 
 from datetime import datetime, timezone
@@ -11,8 +7,8 @@ from typing import Any
 from src.database.postgres import get_database_target, postgres_connection
 
 PROVIDER = "api-football"
-DAILY_BUDGET = 90  # Keep 10 requests in reserve on the 100-request free plan.
-MINUTE_BUDGET = 8  # Keep 2 requests in reserve on the 10-requests/minute limit.
+DAILY_BUDGET = 90
+MINUTE_BUDGET = 8
 
 
 class ApiQuotaError(RuntimeError):
@@ -36,12 +32,10 @@ def _today_utc():
 
 
 def _require_local_database() -> None:
-    target = get_database_target()
-    if target != "local":
+    if get_database_target() != "local":
         raise RuntimeError(
-            "Le compteur API-Football partagé est volontairement centralisé "
-            "sur PostgreSQL local. Sélectionne DATABASE_TARGET=local avant "
-            "d'exécuter un script API-Football."
+            "Le compteur API-Football partagé est centralisé sur PostgreSQL local. "
+            "Sélectionne DATABASE_TARGET=local avant d'exécuter un script API-Football."
         )
 
 
@@ -49,15 +43,15 @@ def _missing_table_error(error: Exception) -> bool:
     return getattr(error, "sqlstate", None) == "42P01"
 
 
-def _retry_after_seconds(window_started_at: datetime) -> int:
-    if window_started_at.tzinfo is None:
-        window_started_at = window_started_at.replace(tzinfo=timezone.utc)
-    elapsed = (datetime.now(timezone.utc) - window_started_at).total_seconds()
+def _retry_after_seconds(oldest_request_at: datetime) -> int:
+    if oldest_request_at.tzinfo is None:
+        oldest_request_at = oldest_request_at.replace(tzinfo=timezone.utc)
+    elapsed = (datetime.now(timezone.utc) - oldest_request_at).total_seconds()
     return max(1, int(60 - elapsed) + 1)
 
 
 def get_daily_usage() -> dict[str, Any]:
-    """Return today's UTC quota status without reserving a request."""
+    """Return daily and rolling 60-second usage without reserving a request."""
     _require_local_database()
     today = _today_utc()
     try:
@@ -66,18 +60,27 @@ def get_daily_usage() -> dict[str, Any]:
                 cursor.execute(
                     """
                     SELECT requests_used, baseline_requests, daily_limit,
-                           last_endpoint, updated_at, minute_requests_used,
-                           minute_window_started_at
+                           last_endpoint, updated_at
                     FROM public.api_request_usage
                     WHERE provider = %s AND usage_date = %s
                     """,
                     (PROVIDER, today),
                 )
                 row = cursor.fetchone()
+                cursor.execute(
+                    """
+                    SELECT COUNT(*)
+                    FROM public.api_request_events
+                    WHERE provider = %s
+                      AND requested_at > NOW() - INTERVAL '1 minute'
+                    """,
+                    (PROVIDER,),
+                )
+                minute_used = int(cursor.fetchone()[0])
     except Exception as error:
         if _missing_table_error(error):
             raise ApiQuotaNotInitialized(
-                "La table de quota API-Football n'existe pas encore. "
+                "Les tables de quota API-Football n'existent pas encore. "
                 "Applique scripts/migrations/001_api_request_usage.sql."
             ) from error
         raise
@@ -91,22 +94,14 @@ def get_daily_usage() -> dict[str, Any]:
             "baseline_requests": None,
             "daily_limit": DAILY_BUDGET,
             "remaining": None,
-            "minute_requests_used": None,
+            "minute_requests_used": minute_used,
             "minute_limit": MINUTE_BUDGET,
-            "minute_remaining": None,
+            "minute_remaining": max(0, MINUTE_BUDGET - minute_used),
             "last_endpoint": None,
             "updated_at": None,
         }
 
-    used, baseline, limit, endpoint, updated_at, minute_used, minute_started = row
-    if minute_started is not None:
-        minute_age = (datetime.now(timezone.utc) - (
-            minute_started.replace(tzinfo=timezone.utc)
-            if minute_started.tzinfo is None else minute_started
-        )).total_seconds()
-        if minute_age >= 60:
-            minute_used = 0
-
+    used, baseline, limit, endpoint, updated_at = row
     return {
         "provider": PROVIDER,
         "usage_date": today.isoformat(),
@@ -115,19 +110,20 @@ def get_daily_usage() -> dict[str, Any]:
         "baseline_requests": int(baseline),
         "daily_limit": int(limit),
         "remaining": max(0, int(limit) - int(used)),
-        "minute_requests_used": int(minute_used),
+        "minute_requests_used": minute_used,
         "minute_limit": MINUTE_BUDGET,
-        "minute_remaining": max(0, MINUTE_BUDGET - int(minute_used)),
+        "minute_remaining": max(0, MINUTE_BUDGET - minute_used),
         "last_endpoint": endpoint,
         "updated_at": updated_at.isoformat() if updated_at else None,
     }
 
 
 def reserve_api_call(endpoint: str) -> dict[str, int]:
-    """Atomically reserve one request under both shared limits.
+    """Atomically reserve one API request under both shared limits.
 
-    The rolling 60-second limiter is intentionally stricter than the free
-    provider limit. Failed HTTP/network attempts still consume a reservation.
+    The daily row is locked so simultaneous scripts cannot race past either
+    limit. A separate timestamp table enforces a true rolling 60-second cap.
+    Failed HTTP/network attempts still consume a reservation.
     """
     _require_local_database()
     today = _today_utc()
@@ -138,82 +134,88 @@ def reserve_api_call(endpoint: str) -> dict[str, int]:
             with connection.cursor() as cursor:
                 cursor.execute(
                     """
+                    SELECT requests_used, daily_limit
+                    FROM public.api_request_usage
+                    WHERE provider = %s AND usage_date = %s
+                    FOR UPDATE
+                    """,
+                    (PROVIDER, today),
+                )
+                current = cursor.fetchone()
+                if current is None:
+                    connection.commit()
+                    raise ApiQuotaNotInitialized(
+                        "Le quota API-Football n'est pas initialisé pour aujourd'hui (UTC). "
+                        "Consulte le tableau de bord du fournisseur, puis lance : "
+                        "python scripts/init_api_quota.py --used-today N"
+                    )
+
+                if int(current[0]) >= int(current[1]):
+                    connection.commit()
+                    raise ApiQuotaExceeded(
+                        f"Budget API-Football atteint : {current[0]}/{current[1]} "
+                        "requêtes réservées aujourd'hui (UTC). Reprise demain."
+                    )
+
+                cursor.execute(
+                    """
+                    DELETE FROM public.api_request_events
+                    WHERE provider = %s
+                      AND requested_at < NOW() - INTERVAL '1 day'
+                    """,
+                    (PROVIDER,),
+                )
+                cursor.execute(
+                    """
+                    SELECT COUNT(*), MIN(requested_at)
+                    FROM public.api_request_events
+                    WHERE provider = %s
+                      AND requested_at > NOW() - INTERVAL '1 minute'
+                    """,
+                    (PROVIDER,),
+                )
+                minute_used, oldest_request_at = cursor.fetchone()
+                if int(minute_used) >= MINUTE_BUDGET:
+                    connection.commit()
+                    retry_after = _retry_after_seconds(oldest_request_at)
+                    raise ApiRateLimitExceeded(
+                        f"Limite interne de {MINUTE_BUDGET} requêtes sur 60 secondes atteinte. "
+                        f"Attends environ {retry_after} seconde(s) avant de relancer."
+                    )
+
+                cursor.execute(
+                    """
+                    INSERT INTO public.api_request_events (provider, requested_at, endpoint)
+                    VALUES (%s, NOW(), %s)
+                    """,
+                    (PROVIDER, endpoint),
+                )
+                cursor.execute(
+                    """
                     UPDATE public.api_request_usage
                     SET requests_used = requests_used + 1,
-                        minute_requests_used = CASE
-                            WHEN minute_window_started_at <= NOW() - INTERVAL '1 minute'
-                                THEN 1
-                            ELSE minute_requests_used + 1
-                        END,
-                        minute_window_started_at = CASE
-                            WHEN minute_window_started_at <= NOW() - INTERVAL '1 minute'
-                                THEN NOW()
-                            ELSE minute_window_started_at
-                        END,
                         last_endpoint = %s,
                         updated_at = NOW()
-                    WHERE provider = %s
-                      AND usage_date = %s
-                      AND requests_used < daily_limit
-                      AND (
-                          minute_window_started_at <= NOW() - INTERVAL '1 minute'
-                          OR minute_requests_used < %s
-                      )
-                    RETURNING requests_used, daily_limit, minute_requests_used
+                    WHERE provider = %s AND usage_date = %s
+                    RETURNING requests_used, daily_limit
                     """,
-                    (endpoint, PROVIDER, today, MINUTE_BUDGET),
+                    (endpoint, PROVIDER, today),
                 )
-                row = cursor.fetchone()
-
-                if row is None:
-                    cursor.execute(
-                        """
-                        SELECT requests_used, daily_limit, minute_requests_used,
-                               minute_window_started_at
-                        FROM public.api_request_usage
-                        WHERE provider = %s AND usage_date = %s
-                        """,
-                        (PROVIDER, today),
-                    )
-                    current = cursor.fetchone()
-                    connection.commit()
-                    if current is None:
-                        raise ApiQuotaNotInitialized(
-                            "Le quota API-Football n'est pas initialisé pour "
-                            "aujourd'hui (UTC). Consulte le compteur API dans "
-                            "le tableau de bord du fournisseur, puis lance : "
-                            "python scripts/init_api_quota.py --used-today N"
-                        )
-                    if int(current[0]) >= int(current[1]):
-                        raise ApiQuotaExceeded(
-                            f"Budget API-Football atteint : {current[0]}/{current[1]} "
-                            "requêtes réservées aujourd'hui (UTC). Reprise demain."
-                        )
-                    retry_after = _retry_after_seconds(current[3])
-                    raise ApiRateLimitExceeded(
-                        f"Limite interne de {MINUTE_BUDGET} requêtes par minute "
-                        f"atteinte. Attends environ {retry_after} seconde(s) avant "
-                        "de relancer."
-                    )
-
+                updated = cursor.fetchone()
                 connection.commit()
     except Exception as error:
         if _missing_table_error(error):
             raise ApiQuotaNotInitialized(
-                "La table de quota API-Football n'existe pas encore. "
+                "Les tables de quota API-Football n'existent pas encore. "
                 "Applique scripts/migrations/001_api_request_usage.sql."
             ) from error
         raise
 
-    return {
-        "requests_used": int(row[0]),
-        "daily_limit": int(row[1]),
-        "minute_requests_used": int(row[2]),
-    }
+    return {"requests_used": int(updated[0]), "daily_limit": int(updated[1])}
 
 
 def reconcile_provider_quota(provider_limit: int, provider_remaining: int) -> None:
-    """Reconcile the ledger with API-Football's daily response headers."""
+    """Reconcile the daily ledger with API-Football's response headers."""
     _require_local_database()
     provider_limit = int(provider_limit)
     provider_remaining = int(provider_remaining)
