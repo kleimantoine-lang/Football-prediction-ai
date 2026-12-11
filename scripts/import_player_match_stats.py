@@ -156,15 +156,12 @@ def parse_stat(raw: Any, status: Any, field: str) -> int | None:
     if isinstance(raw, bool):
         raise ValueError(f"{field}: booléen non accepté comme statistique")
     try:
-        number = int(raw)
+        numeric = float(raw)
     except (TypeError, ValueError) as error:
-        raise ValueError(f"{field}: valeur non entière {raw!r}") from error
-    if str(raw).strip() not in {str(number), f"{number}.0"} and not isinstance(raw, int):
-        try:
-            if float(raw) != number:
-                raise ValueError
-        except (TypeError, ValueError):
-            raise ValueError(f"{field}: valeur non entière {raw!r}") from error
+        raise ValueError(f"{field}: valeur non numérique {raw!r}") from error
+    if not numeric.is_integer():
+        raise ValueError(f"{field}: valeur non entière {raw!r}")
+    number = int(numeric)
     if number < 0:
         raise ValueError(f"{field}: valeur négative {number}")
     if status == "zero" and number != 0:
@@ -479,12 +476,6 @@ def main() -> int:
                         } else record[column]
                         for column in DB_COLUMNS
                     ))
-                if values:
-                    with cursor.copy(
-                        f"COPY public.player_match_stats ({columns_sql}) FROM STDIN"
-                    ) as copy:
-                        # COPY cannot express ON CONFLICT, so use executemany below instead.
-                        raise AssertionError("Chemin COPY inattendu.")
                 # executemany is parameterized and remains inside this transaction.
                 if values:
                     cursor.executemany(insert_sql, values)
