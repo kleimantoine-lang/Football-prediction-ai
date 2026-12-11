@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Audit API-Football player statistics coverage without modifying the app or database.
+"""Audit API-Football player statistics without modifying application data.
+
+API calls are recorded in the shared local PostgreSQL quota ledger.
 
 Run:
     python scripts/audit_player_data.py
