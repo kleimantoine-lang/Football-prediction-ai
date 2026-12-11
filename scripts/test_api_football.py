@@ -1,46 +1,54 @@
+#!/usr/bin/env python3
+"""Inspect a known API-Football fixture through the shared quota manager."""
+from __future__ import annotations
 
-import tomllib
-import urllib.request
-import urllib.parse
 import json
+import sys
+import tomllib
 from pathlib import Path
 
-with open(".streamlit/secrets.toml", "rb") as file:
-    secrets = tomllib.load(file)
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
-api_key = secrets["api"]["API_FOOTBALL_KEY"]
+from src.api.football import api_get
 
-fixture_id = 1208021
+SECRETS_FILE = ROOT / ".streamlit" / "secrets.toml"
+FIXTURE_ID = 1208021
 
-url = (
-    "https://v3.football.api-sports.io/fixtures/players?"
-    + urllib.parse.urlencode({"fixture": fixture_id})
-)
 
-request = urllib.request.Request(
-    url,
-    headers={"x-apisports-key": api_key}
-)
+def main() -> int:
+    if not SECRETS_FILE.exists():
+        raise RuntimeError(f"Fichier de configuration introuvable : {SECRETS_FILE}")
 
-with urllib.request.urlopen(request, timeout=30) as response:
-    data = json.loads(response.read().decode("utf-8"))
+    with SECRETS_FILE.open("rb") as file:
+        secrets = tomllib.load(file)
 
-print("\n=== STRUCTURE BRUTE DES STATISTIQUES ===")
+    api_key = secrets.get("api", {}).get("API_FOOTBALL_KEY")
+    if not api_key:
+        raise RuntimeError("Clé absente de [api].API_FOOTBALL_KEY dans secrets.toml.")
 
-for equipe in data.get("response", []):
-    for joueur in equipe.get("players", []):
-        profil = joueur.get("player", {})
+    data = api_get(
+        "fixtures/players",
+        {"fixture": FIXTURE_ID},
+        str(api_key),
+        user_agent="FootballPredictionAI-api-smoke-test/1.0",
+    )
 
-        if profil.get("name") in [
-            "Casemiro",
-            "André Onana",
-            "Amad Diallo"
-        ]:
-            print("\nJOUEUR :", profil.get("name"))
-            print(json.dumps(
-                joueur.get("statistics", []),
-                indent=2,
-                ensure_ascii=False
-            ))
+    print("\\n=== STRUCTURE BRUTE DES STATISTIQUES ===")
+    for team in data.get("response", []):
+        for player in team.get("players", []):
+            profile = player.get("player", {})
+            if profile.get("name") in {"Casemiro", "André Onana", "Amad Diallo"}:
+                print("\\nJOUEUR :", profile.get("name"))
+                print(json.dumps(
+                    player.get("statistics", []),
+                    indent=2,
+                    ensure_ascii=False,
+                ))
 
-print("\n=== FIN DU TEST ===")
+    print("\\n=== FIN DU TEST ===")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
