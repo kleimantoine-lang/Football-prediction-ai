@@ -63,8 +63,8 @@ def load_player_observations(search, missing_field=None):
         WHERE (%s = '' OR s.player_name ILIKE %s
                OR COALESCE(s.team_name_snapshot, '') ILIKE %s
                OR CAST(s.id AS TEXT) = %s)
-          AND (%s IS NULL OR (s.minutes > 0 AND
-               CASE %s
+          AND (%s::text IS NULL OR (s.minutes > 0 AND
+               CASE %s::text
                    WHEN 'goals' THEN s.goals IS NULL
                    WHEN 'assists' THEN s.assists IS NULL
                    WHEN 'total_shots' THEN s.total_shots IS NULL
