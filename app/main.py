@@ -18,6 +18,7 @@ from src.statistics.calibration import CalibrationRegistry
 from src.ui.upcoming_matches import render_upcoming_matches
 from src.ui.performance_dashboard import render_prediction_performance
 from src.ui.visual_components import render_market_card, render_probability_legend
+from src.ui.data_quality_manager import render_data_quality_manager
 
 st.set_page_config(
     page_title="Football Prediction AI",
@@ -135,7 +136,7 @@ with st.sidebar:
     st.markdown("### Navigation")
     page = st.radio(
         "Menu",
-        ["Accueil", "Analyse de match", "Performances"],
+        ["Accueil", "Analyse de match", "Administration des données", "Performances"],
         label_visibility="collapsed",
     )
     st.markdown("---")
@@ -204,6 +205,9 @@ if page == "Accueil":
 
 elif page == "Analyse de match":
     render_upcoming_matches(registry)
+
+elif page == "Administration des données":
+    render_data_quality_manager()
 
 elif page == "Performances":
     render_prediction_performance()
