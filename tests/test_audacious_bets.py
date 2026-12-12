@@ -1,6 +1,6 @@
 import unittest
 
-from src.statistics.audacious_bets import extract_recorded_prices
+from src.statistics.audacious_bets import build_goal_proposals, extract_recorded_prices
 
 
 class AudaciousBetSafetyTests(unittest.TestCase):
@@ -21,6 +21,22 @@ class AudaciousBetSafetyTests(unittest.TestCase):
     def test_flat_legacy_odds_are_not_misread_as_bookmaker_prices(self):
         rows = [(1, "2026-12-13", "League", "A", "B", "{}", '{"over_2.5":2.2}')]
         self.assertEqual(extract_recorded_prices(rows), [])
+
+    def test_goal_proposals_are_built_for_selected_match_probabilities(self):
+        result = build_goal_proposals({
+            "over_3.5": 0.21, "over_2.5": 0.46, "btts": 0.51
+        })
+        self.assertEqual(
+            [item["market"] for item in result],
+            ["over_3.5", "over_2.5", "btts"],
+        )
+        self.assertEqual(result[0]["risk"], "Très élevé")
+
+    def test_invalid_or_missing_probabilities_are_not_proposed(self):
+        result = build_goal_proposals({
+            "over_3.5": None, "over_2.5": "bad", "btts": 1.2
+        })
+        self.assertEqual(result, [])
 
 
 if __name__ == "__main__":
