@@ -1,6 +1,6 @@
 import unittest
 
-from src.ui.audacious_bets import extract_recorded_prices
+from src.statistics.audacious_bets import extract_recorded_prices
 
 
 class AudaciousBetSafetyTests(unittest.TestCase):
