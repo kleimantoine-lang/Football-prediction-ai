@@ -2,16 +2,15 @@
 
 Application Streamlit d'analyse statistique du football et de probabilités Over/Under et BTTS.
 
-## Architecture actuelle
+## Architecture
 
-- Cinq championnats : Premier League, Liga, Serie A, Bundesliga et Ligue 1.
-- Base PostgreSQL sélectionnable : Supabase ou PostgreSQL local.
-- Application Streamlit connectée via psycopg 3.
-- Historique des pronostics et règlement automatique dans la base sélectionnée.
-- Synchronisation gratuite des calendriers et scores via les fichiers JSON OpenFootball.
-- Workflow GitHub Actions quotidien à 05:15 UTC, avec lancement manuel possible. Le workflow hébergé utilise Supabase ; il ne synchronise pas une base PostgreSQL installée sur le PC local.
+- PostgreSQL local est l'unique base de données de l'application.
+- Connexions via psycopg 3.
+- Historique des pronostics et règlement automatique stockés dans PostgreSQL local.
+- Synchronisation des calendriers et scores à partir des fichiers JSON OpenFootball.
+- Les statistiques joueurs sont stockées dans les tables dédiées du même PostgreSQL local.
 
-Les anciennes bases SQLite ne sont plus utilisées par l'application ni par la synchronisation quotidienne. Les sauvegardes locales éventuelles restent hors du dépôt Git.
+Aucune base distante n'est utilisée par l'application.
 
 ## Configuration locale
 
@@ -21,22 +20,9 @@ Les anciennes bases SQLite ne sont plus utilisées par l'application ni par la s
    pip install streamlit pandas numpy scipy scikit-learn joblib "psycopg[binary]>=3.2,<4"
    ```
 
-2. Créer localement `.streamlit/secrets.toml`. Pour Supabase :
+2. Créer le fichier privé `.streamlit/secrets.toml` :
 
    ```toml
-   [database]
-   target = "supabase"
-   url = "URI_POSTGRESQL_PRIVEE"
-   ```
-
-   Le fichier est ignoré par Git. Ne jamais partager ni commiter l'URI privée.
-
-3. Pour sélectionner un PostgreSQL local, utiliser la même section avec :
-
-   ```toml
-   [database]
-   target = "local"
-
    [database.local]
    host = "localhost"
    port = 5432
@@ -45,46 +31,42 @@ Les anciennes bases SQLite ne sont plus utilisées par l'application ni par la s
    password = "MOT_DE_PASSE_LOCAL"
    ```
 
-   Adapter les paramètres aux identifiants réellement configurés sur la machine. Une variable d'environnement `DATABASE_TARGET=local` ou `DATABASE_TARGET=supabase` prend priorité sur `database.target`.
+   Adapter les identifiants aux paramètres réellement configurés sur la machine. Ce fichier ne doit jamais être commité.
 
-4. Vérifier la connexion en lecture seule :
+3. Vérifier la connexion en lecture seule :
 
-   ```bash
+   ```powershell
    python -c "from src.database.postgres import check_database; print(check_database())"
    ```
 
-   La commande affiche le nombre d'équipes, de matchs et de pronostics ainsi que les tables détectées, sans modifier les données.
+4. Lancer l'application :
 
-5. Lancer l'application :
-
-   ```bash
+   ```powershell
    streamlit run app/main.py
    ```
 
+La connexion utilise toujours le PostgreSQL local défini dans `.streamlit/secrets.toml`. Aucune variable de sélection de base n'est nécessaire.
+
 ## Synchronisation des calendriers et résultats
 
-Le script `scripts/sync_fixtures.py` importe les rencontres des saisons courante et précédente dans la base PostgreSQL sélectionnée par `DATABASE_TARGET` ou `[database].target`. Il ajoute les matchs à venir, met à jour les scores finaux et évite les doublons en recherchant une rencontre par championnat, date et équipes. Il règle ensuite les pronostics en attente à partir des scores finaux disponibles.
+Le script `scripts/sync_fixtures.py` télécharge les fichiers OpenFootball et écrit les rencontres et scores dans PostgreSQL local.
 
-Lancer manuellement :
+Lancer manuellement depuis le PC qui héberge PostgreSQL :
 
-```bash
+```powershell
 python scripts/sync_fixtures.py
 ```
 
-Attention : ce script écrit dans la base sélectionnée. Vérifier la cible avant de l'exécuter.
+Ce script écrit dans la base locale. Ne le lancer que lorsque PostgreSQL est démarré et que la configuration locale est correcte.
 
-### GitHub Actions
-
-Le workflow se trouve dans `.github/workflows/daily-data-sync.yml`. Dans GitHub Actions, le job utilise le secret `SUPABASE_DB_URL` et synchronise Supabase. Il ne peut pas accéder au PostgreSQL local installé sur le PC.
-
-Dans les paramètres du dépôt GitHub, créer un secret Actions nommé `SUPABASE_DB_URL` contenant l'URI PostgreSQL privée. Le workflow échoue volontairement si ce secret n'est pas configuré.
+La synchronisation planifiée depuis un runner GitHub hébergé a été retirée : un runner distant ne peut pas accéder au serveur PostgreSQL installé sur ce PC. Une automatisation future devra s'exécuter sur cette machine.
 
 ## API-Football et protection du quota
 
-Les appels API-Football passent par un client commun et un compteur PostgreSQL local partagé. Le budget interne est limité à 90 requêtes par jour UTC et 8 requêtes sur toute fenêtre glissante de 60 secondes, afin de garder une marge sur le forfait gratuit (100 par jour et 10 par minute). Les en-têtes API-Football permettent aussi de rapprocher le compteur local du quota réellement consommé.
+Les appels API-Football passent par un client commun et un compteur PostgreSQL local partagé. Le budget interne est limité à 90 requêtes par jour UTC et 8 requêtes sur toute fenêtre glissante de 60 secondes, afin de garder une marge sur le forfait gratuit.
 
 Avant le premier appel :
-1. Appliquer `scripts/migrations/001_api_request_usage.sql` sur la base PostgreSQL locale.
+1. Appliquer `scripts/migrations/001_api_request_usage.sql` sur PostgreSQL local.
 2. Ajouter la clé dans le fichier privé `.streamlit/secrets.toml` :
 
    ```toml
@@ -92,21 +74,21 @@ Avant le premier appel :
    API_FOOTBALL_KEY = "CLE_API_PRIVEE"
    ```
 
-3. Consulter le quota déjà consommé aujourd'hui dans le tableau de bord API-Football, puis initialiser le compteur avec cette valeur :
+3. Initialiser le compteur avec le quota réellement consommé aujourd'hui :
 
    ```powershell
    python scripts/init_api_quota.py --used-today 12
    python scripts/show_api_quota.py
    ```
 
-   Remplacer `12` par le nombre réel de requêtes déjà utilisées pendant la journée UTC. En cas de doute, attendre le prochain jour UTC et initialiser avec `--used-today 0`.
+   Remplacer `12` par le nombre réel de requêtes déjà utilisées pendant la journée UTC.
 
-Les scripts d'audit joueurs et le test API partagent ces compteurs. Les appels échoués sont également comptés. Ils refusent de fonctionner si la base active n'est pas PostgreSQL local ou si le compteur n'est pas initialisé.
+Les scripts d'audit joueurs et le test API partagent ces compteurs. Les appels échoués sont également comptés. Ils refusent de fonctionner si la base PostgreSQL locale ou le compteur ne sont pas correctement configurés.
 
 Détails : `docs/API_FOOTBALL_QUOTA.md`. Ne jamais lancer des appels API-Football directs en dehors de `src.api.football.api_get()`.
 
 ## Limites de la source gratuite
 
-OpenFootball fournit principalement des calendriers et des scores. Il ne fournit pas de flux live ni de statistiques avancées telles que tirs, possession, xG, blessures ou compositions officielles. Les statistiques affichées par le moteur sont calculées à partir de l'historique des scores stockés dans PostgreSQL. La couverture et la fraîcheur des calendriers dépendent de la publication des fichiers de saison OpenFootball.
+OpenFootball fournit principalement des calendriers et des scores. Il ne fournit pas de flux live ni de statistiques avancées telles que tirs, possession, xG, blessures ou compositions officielles. La couverture et la fraîcheur des calendriers dépendent de la publication des fichiers de saison OpenFootball.
 
-Les probabilités sont des estimations statistiques et ne garantissent pas la réussite d'un pari. Le projet ne doit pas présenter une probabilité comme une certitude.
+Les probabilités sont des estimations statistiques et ne garantissent pas la réussite d'un pari.
