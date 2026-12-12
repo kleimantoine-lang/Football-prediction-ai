@@ -63,7 +63,7 @@ BEGIN
         UPDATE public.player_match_stats
            SET assists = 0,
                raw_values = jsonb_set(COALESCE(r.raw_values, '{}'::jsonb), '{assists}', '0'::jsonb, TRUE),
-               field_status = jsonb_set(COALESCE(r.field_status, '{}'::jsonb), '{assists}', '"verified_zero"'::jsonb, TRUE),
+               field_status = jsonb_set(COALESCE(r.field_status, '{}'::jsonb), '{assists}', '"zero"'::jsonb, TRUE),
                updated_at = NOW()
          WHERE id = r.id;
     END LOOP;
