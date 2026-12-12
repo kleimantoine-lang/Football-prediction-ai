@@ -211,7 +211,7 @@ elif page == "Pronostics joueurs":
     render_player_predictions()
 
 elif page == "Paris Audacieux":
-    render_audacious_bets()
+    render_audacious_bets(registry)
 
 elif page == "Performances":
     render_prediction_performance()
