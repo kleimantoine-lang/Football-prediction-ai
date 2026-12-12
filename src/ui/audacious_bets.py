@@ -1,8 +1,7 @@
 """Match-first Paris Audacieux page.
 
-Only goal markets currently backed by the existing calibrated match model are
-proposed. Other markets are explicitly marked unavailable until reliable
-match-specific inputs exist.
+The selected fixture is always analyzed first. Only markets backed by a
+validated, match-specific model are allowed to produce probabilities.
 """
 import pandas as pd
 import streamlit as st
@@ -10,6 +9,15 @@ import streamlit as st
 from src.database.postgres import postgres_connection
 from src.statistics.calibrated_prediction import predict_calibrated_match
 from src.statistics.audacious_bets import build_goal_proposals
+
+
+MARKET_STATUS = {
+    "Buts": ("Disponible", "Probabilités issues du modèle de buts calibré."),
+    "Cartons": ("En préparation", "Pas encore de données disciplinaires historiques fiables reliées aux équipes."),
+    "Passes": ("En préparation", "Les statistiques joueurs existent, mais les participants du prochain match ne sont pas connus."),
+    "Tirs": ("En préparation", "La couverture historique des tirs est trop incomplète pour publier des probabilités."),
+    "Corners": ("En préparation", "Pas de données historiques de corners exploitables dans le modèle actuel."),
+}
 
 
 def load_upcoming_matches(limit=300):
@@ -41,33 +49,21 @@ def load_upcoming_matches(limit=300):
     )
 
 
-def _render_unsupported_market(market):
-    messages = {
-        "Cartons": (
-            "Le site ne possède pas encore de statistiques disciplinaires "
-            "historiques suffisamment fiables et reliées aux équipes de ce match."
-        ),
-        "Passes décisives": (
-            "Les statistiques historiques des joueurs existent, mais les compositions "
-            "et joueurs susceptibles de participer à ce match ne sont pas connus. "
-            "Je ne vais donc pas inventer de passeur."
-        ),
-        "Tirs": (
-            "Les données de tirs sont trop incomplètes pour produire une proposition "
-            "sérieuse à ce stade."
-        ),
-        "Corners": (
-            "Aucune source de corners exploitable n'est actuellement reliée au modèle."
-        ),
-    }
-    st.info(messages[market])
+def _render_market_status():
+    with st.expander("État des marchés disponibles", expanded=False):
+        for name, (status, explanation) in MARKET_STATUS.items():
+            if status == "Disponible":
+                st.markdown(f"**{name} — {status}**")
+            else:
+                st.markdown(f"**{name} — {status}**")
+            st.caption(explanation)
 
 
 def render_audacious_bets(registry=None):
     st.header("🔥 Paris Audacieux")
     st.caption(
-        "Sélectionne une rencontre : les propositions sont construites pour ce match, "
-        "à partir des données historiques disponibles."
+        "Choisis une rencontre, puis un marché. Les scénarios les plus risqués "
+        "sont affichés en premier. Aucune cote bookmaker n'est inventée."
     )
 
     try:
@@ -95,39 +91,43 @@ def render_audacious_bets(registry=None):
     )
     selected = matches.loc[matches["id"] == selected_id].iloc[0]
 
-    st.markdown(
-        f"### {selected['home_team']} – {selected['away_team']}"
-    )
+    st.markdown(f"### {selected['home_team']} – {selected['away_team']}")
     st.caption(
         f"{selected['competition']} · "
         f"{selected['match_date'].strftime('%d/%m/%Y %H:%M') if hasattr(selected['match_date'], 'strftime') else selected['match_date']}"
     )
 
     market = st.selectbox(
-        "2. Quel type de pari veux-tu explorer ?",
-        ["Tous les marchés disponibles", "Buts", "Cartons", "Passes décisives", "Tirs", "Corners"],
+        "2. Choisis le marché à analyser",
+        ["Tous les marchés disponibles", "Buts", "Cartons", "Passes", "Tirs", "Corners"],
         key="audacious_market",
     )
+    _render_market_status()
 
-    if market in ("Cartons", "Passes décisives", "Tirs", "Corners"):
-        _render_unsupported_market(market)
+    if market in ("Cartons", "Passes", "Tirs", "Corners"):
+        status, explanation = MARKET_STATUS[market]
+        st.info(f"{market} — {status}. {explanation}")
         st.caption(
-            "Ces marchés seront activés lorsqu'une donnée pré-match fiable sera disponible. "
-            "Aucune cote ni probabilité ne sera fabriquée pour remplir la page."
+            "Ce marché apparaîtra ici dès que les données permettront une estimation "
+            "pré-match sérieuse. En attendant, aucune proposition artificielle n'est affichée."
         )
         return
 
     if registry is None or not getattr(registry, "calibrators", None):
         st.warning(
             "Les calibrateurs ne sont pas disponibles. Les propositions de buts "
-            "restent désactivées plutôt que d'afficher des probabilités brutes comme "
-            "si elles étaient validées."
+            "restent désactivées plutôt que d'afficher des probabilités brutes."
         )
         return
 
-    if st.button("🎯 Générer les propositions pour ce match", type="primary", use_container_width=True):
+    if st.button(
+        "🎯 Générer les propositions pour ce match",
+        type="primary",
+        use_container_width=True,
+        key="generate_audacious_match_proposals",
+    ):
         try:
-            with st.spinner("Analyse des résultats historiques des deux équipes..."):
+            with st.spinner("Analyse de l'historique des deux équipes..."):
                 with postgres_connection() as connection:
                     result = predict_calibrated_match(
                         cursor=connection.cursor(),
@@ -148,15 +148,15 @@ def render_audacious_bets(registry=None):
 
     saved = st.session_state.get("audacious_result")
     if not saved or saved["match_id"] != int(selected_id):
-        st.info("Choisis un match puis lance la génération pour afficher ses propositions.")
+        st.info("Lance la génération pour afficher les propositions de cette rencontre.")
         return
 
     result = saved["result"]
     coverage = result["data_coverage"]
     st.warning(
-        "Les estimations restent expérimentales. La couverture historique mesure le "
-        "volume de données, pas la fiabilité garantie d'un pari. Les cotes bookmaker "
-        "ne sont pas récupérées automatiquement."
+        "Estimations expérimentales : une probabilité n'est pas une garantie. "
+        "La cote juste est une référence mathématique issue du modèle, pas une cote "
+        "Winamax/Betclic. Aucune valeur (EV) n'est calculée sans cote réelle saisie."
     )
     st.caption(
         f"Couverture historique : {coverage['level']} · "
@@ -167,18 +167,20 @@ def render_audacious_bets(registry=None):
     st.markdown("#### 3. Propositions pour cette rencontre")
     proposals = build_goal_proposals(result["calibrated_probabilities"])
     if not proposals:
-        st.info("Aucune proposition ne franchit les critères de génération pour ce match.")
+        st.info("Le modèle n'a fourni aucune probabilité exploitable pour ce match.")
         return
 
     for proposal in proposals:
         with st.container(border=True):
-            left, right = st.columns([4, 1])
+            left, right = st.columns([3, 1])
             left.markdown(f"**{proposal['label']}**")
             left.caption(proposal["explanation"])
-            right.metric("Estimation modèle", f"{proposal['probability']:.1%}")
+            left.caption(f"Risque estimé : **{proposal['risk']}**")
+            right.metric("Probabilité modèle", f"{proposal['probability']:.1%}")
+            right.metric("Cote juste indicative", f"{proposal['fair_odds']:.2f}")
             st.caption(
-                f"Niveau de risque : {proposal['risk']} · "
-                "Cote bookmaker : à renseigner / vérifier chez l'opérateur."
+                "Compare cette référence à une cote réelle chez ton bookmaker. "
+                "Une cote élevée augmente aussi le risque de perte."
             )
 
     with st.expander("Voir les statistiques qui expliquent les propositions"):
