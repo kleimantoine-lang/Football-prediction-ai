@@ -1,18 +1,11 @@
-
-"""PostgreSQL connection helpers for Supabase and local PostgreSQL.
-
-DATABASE_TARGET=local selects the local database.
-By default, the application continues to use Supabase.
-Credentials must never be committed to the repository.
-"""
+"""Connexion unique à PostgreSQL installé sur la machine locale."""
 from __future__ import annotations
 
-import os
 from contextlib import contextmanager
 
 
 def _get_secrets():
-    """Read Streamlit secrets without exposing their values."""
+    """Lire les secrets Streamlit sans exposer leurs valeurs."""
     try:
         import streamlit as st
         return st.secrets
@@ -21,31 +14,17 @@ def _get_secrets():
 
 
 def get_database_target() -> str:
-    """Return the active database target without exposing credentials."""
-    secrets = _get_secrets()
-    database = secrets.get("database", {})
-    target = os.environ.get(
-        "DATABASE_TARGET",
-        database.get("target", "supabase"),
-    )
-    target = str(target).strip().lower()
-
-    if target not in {"local", "supabase"}:
-        raise RuntimeError(
-            "DATABASE_TARGET invalide. Valeurs autorisées : "
-            "'local' ou 'supabase'."
-        )
-
-    return target
+    """Conserver l'API interne historique : la cible est toujours locale."""
+    return "local"
 
 
 def _get_database_target() -> str:
-    """Backward-compatible alias for the active database target."""
+    """Alias rétrocompatible."""
     return get_database_target()
 
 
 def connect_postgres():
-    """Open a PostgreSQL connection to the selected database."""
+    """Ouvrir une connexion vers l'unique PostgreSQL local configuré."""
     try:
         import psycopg
     except ImportError as error:
@@ -54,42 +33,24 @@ def connect_postgres():
             "'pip install \"psycopg[binary]>=3.2,<4\"'."
         ) from error
 
-    secrets = _get_secrets()
-    database = secrets.get("database", {})
-    target = get_database_target()
+    database = _get_secrets().get("database", {})
+    local = database.get("local", {})
+    required = ("host", "port", "dbname", "user", "password")
+    missing = [key for key in required if not local.get(key)]
 
-    if target == "local":
-        local = database.get("local", {})
-        required = ("host", "port", "dbname", "user", "password")
-        missing = [key for key in required if not local.get(key)]
-
-        if missing:
-            raise RuntimeError(
-                "Configuration PostgreSQL locale incomplète. "
-                "Paramètres manquants : " + ", ".join(missing)
-            )
-
-        return psycopg.connect(
-            host=str(local["host"]),
-            port=int(local["port"]),
-            dbname=str(local["dbname"]),
-            user=str(local["user"]),
-            password=str(local["password"]),
-            connect_timeout=10,
-            application_name="FootballPredictionAI",
-        )
-
-    url = os.environ.get("SUPABASE_DB_URL") or database.get("url")
-
-    if not url:
+    if missing:
         raise RuntimeError(
-            "Connexion Supabase non configurée. Définis "
-            "SUPABASE_DB_URL ou [database].url dans "
-            ".streamlit/secrets.toml."
+            "Configuration PostgreSQL locale incomplète. "
+            "Paramètres manquants dans [database.local] : "
+            + ", ".join(missing)
         )
 
     return psycopg.connect(
-        str(url),
+        host=str(local["host"]),
+        port=int(local["port"]),
+        dbname=str(local["dbname"]),
+        user=str(local["user"]),
+        password=str(local["password"]),
         connect_timeout=10,
         application_name="FootballPredictionAI",
     )
@@ -97,7 +58,7 @@ def connect_postgres():
 
 @contextmanager
 def postgres_connection():
-    """Yield a connection and always close it afterwards."""
+    """Fournir une connexion et toujours la fermer."""
     connection = connect_postgres()
     try:
         yield connection
@@ -106,7 +67,7 @@ def postgres_connection():
 
 
 def check_database():
-    """Return basic row counts and schema checks without modifying data."""
+    """Contrôler les volumes et tables essentiels en lecture seule."""
     with postgres_connection() as connection:
         with connection.cursor() as cursor:
             cursor.execute(
@@ -136,7 +97,7 @@ def check_database():
     expected = {"teams", "matches", "prediction_history"}
     if set(tables) != expected:
         raise RuntimeError(
-            "Schéma PostgreSQL incomplet. Tables trouvées : "
+            "Schéma PostgreSQL local incomplet. Tables trouvées : "
             + ", ".join(tables)
         )
 
