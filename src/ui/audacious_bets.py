@@ -1,7 +1,7 @@
 """Match-first Paris Audacieux page.
 
-The selected fixture is always analyzed first. Only markets backed by a
-validated, match-specific model are allowed to produce probabilities.
+Only goals, cards and shots are in scope. Probabilities are shown only when
+backed by a validated, match-specific model.
 """
 import pandas as pd
 import streamlit as st
@@ -12,11 +12,17 @@ from src.statistics.audacious_bets import build_goal_proposals
 
 
 MARKET_STATUS = {
-    "Buts": ("Disponible", "Probabilités issues du modèle de buts calibré."),
-    "Cartons": ("En préparation", "Pas encore de données disciplinaires historiques fiables reliées aux équipes."),
-    "Passes": ("En préparation", "Les statistiques joueurs existent, mais les participants du prochain match ne sont pas connus."),
-    "Tirs": ("En préparation", "La couverture historique des tirs est trop incomplète pour publier des probabilités."),
-    "Corners": ("En préparation", "Pas de données historiques de corners exploitables dans le modèle actuel."),
+    "Buts": ("Disponible", "Propositions calculées avec le modèle de buts calibré."),
+    "Cartons": (
+        "En préparation",
+        "Les données historiques de cartons ne sont pas encore disponibles "
+        "dans la base locale sous une forme fiable par match.",
+    ),
+    "Tirs": (
+        "En préparation",
+        "Les statistiques de tirs sont trop incomplètes pour calculer "
+        "des probabilités pré-match fiables.",
+    ),
 }
 
 
@@ -50,20 +56,18 @@ def load_upcoming_matches(limit=300):
 
 
 def _render_market_status():
-    with st.expander("État des marchés disponibles", expanded=False):
+    with st.expander("État des 3 marchés", expanded=False):
         for name, (status, explanation) in MARKET_STATUS.items():
-            if status == "Disponible":
-                st.markdown(f"**{name} — {status}**")
-            else:
-                st.markdown(f"**{name} — {status}**")
+            st.markdown(f"**{name} — {status}**")
             st.caption(explanation)
 
 
 def render_audacious_bets(registry=None):
     st.header("🔥 Paris Audacieux")
     st.caption(
-        "Choisis une rencontre, puis un marché. Les scénarios les plus risqués "
-        "sont affichés en premier. Aucune cote bookmaker n'est inventée."
+        "Sélectionne un match puis un marché : buts, cartons ou tirs. "
+        "Les propositions les plus risquées passent en premier. "
+        "Aucune cote bookmaker n'est inventée."
     )
 
     try:
@@ -99,17 +103,18 @@ def render_audacious_bets(registry=None):
 
     market = st.selectbox(
         "2. Choisis le marché à analyser",
-        ["Tous les marchés disponibles", "Buts", "Cartons", "Passes", "Tirs", "Corners"],
+        ["Buts", "Cartons", "Tirs"],
         key="audacious_market",
     )
     _render_market_status()
 
-    if market in ("Cartons", "Passes", "Tirs", "Corners"):
+    if market in ("Cartons", "Tirs"):
         status, explanation = MARKET_STATUS[market]
-        st.info(f"{market} — {status}. {explanation}")
+        st.info(f"{market} — {status}.")
+        st.write(explanation)
         st.caption(
-            "Ce marché apparaîtra ici dès que les données permettront une estimation "
-            "pré-match sérieuse. En attendant, aucune proposition artificielle n'est affichée."
+            "Aucune proposition ne sera affichée tant que les données "
+            "nécessaires et le modèle correspondant ne seront pas validés."
         )
         return
 
