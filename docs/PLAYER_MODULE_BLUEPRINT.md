@@ -172,7 +172,7 @@ Tables séparées, sans modifier matches ni prediction_history :
 
 Contraintes à prévoir : clés uniques fournisseur pour rendre les imports idempotents, clés étrangères, index de recherche, timestamps UTC et conservation des valeurs manquantes sans conversion silencieuse.
 
-Aucune migration Supabase ne sera exécutée avant validation de l'audit et accord explicite.
+Les évolutions du module seront appliquées exclusivement au PostgreSQL local, après validation de l'audit.
 
 ## 10. Plan de réalisation
 
@@ -194,5 +194,37 @@ Aucune migration Supabase ne sera exécutée avant validation de l'audit et acco
 - Les fichiers de rapport et les données brutes sont actuellement présents sur la branche `main`. Le JSONL représente environ 6,2 Mo. Toute décision de conservation ou de déplacement doit être explicite ; ne pas supprimer les données.
 - Le premier axe expérimental recommandé est le marché des passes décisives, après contrôle des 28 null restants et validation des événements. Les marchés tirs et buts restent bloqués tant que le sens des null n'est pas clarifié.
 - Prochaine étape : audit ciblé des null par comparaison avec les événements et les scores des matchs, puis construction d'un dataset d'apparitions chronologique. Les joueurs sans minutes (> 0) sont exclus des observations d'apparition ; leurs lignes ne sont pas des résultats négatifs.
-- Aucun modèle joueur de production, aucune migration Supabase et aucune modification du moteur classique n'ont été réalisés.
+- Aucun modèle joueur de production ni aucune modification du moteur classique n'ont été réalisés.
 - Le module doit rester indépendant de `matches`, `prediction_history` et du moteur de pronostics existant.
+
+
+## 12. Audit des identités fournisseur
+
+Le script `scripts/audit_player_identity.py` contrôle les identifiants joueurs déjà importés dans PostgreSQL local.
+
+Exécution :
+
+```powershell
+$env:DATABASE_TARGET = "local"
+python scripts/audit_player_identity.py
+```
+
+Le script force la cible `local`, vérifie que la base connectée est exactement `football_prediction`, puis ouvre une transaction PostgreSQL en lecture seule. Il ne fait aucun appel API et ne modifie aucune table.
+
+Rapports produits dans `reports/player_identity_audit/` :
+- `identity_audit.json` : synthèse complète, classifications et observations ;
+- `identity_audit_summary.csv` : identifiants à examiner, noms, équipes, compétitions et priorités ;
+- `identity_audit_observations.csv` : détail des observations des identifiants signalés.
+
+Classifications :
+- `raw_identity_mismatch` : identifiant joueur ou fixture du payload brut différent de la colonne normalisée ;
+- `multiple_teams_and_names` : plusieurs équipes et plusieurs noms normalisés pour le même identifiant ;
+- `multiple_teams_review` : plusieurs équipes pour le même identifiant ; un transfert peut être légitime, donc ce n'est pas une collision automatiquement confirmée ;
+- `raw_player_name_mismatch` : nom du payload brut différent du nom normalisé ;
+- `name_variants_review` : plusieurs noms réellement différents pour le même identifiant ;
+- `formatting_variants` : différences limitées aux accents, à la ponctuation ou à la casse ;
+- `consistent` : aucune anomalie détectée par ces contrôles.
+
+Les niveaux de priorité sont des priorités de revue, pas une décision d'identité. Le script ne fusionne, ne renomme et ne supprime aucun joueur. Les transferts et les changements de nom doivent être vérifiés avant toute correction.
+
+Tests unitaires : `python -m unittest discover -s tests -p "test_player_stats_importer.py" -v`.

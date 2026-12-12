@@ -150,12 +150,7 @@ try:
     database_target = get_database_target()
     database = get_database_information(database_target)
 except Exception as error:
-    target_label = (
-        "PostgreSQL local" if "database_target" in locals() and database_target == "local"
-        else "Supabase" if "database_target" in locals() and database_target == "supabase"
-        else "la base PostgreSQL sélectionnée"
-    )
-    st.error(f"Connexion à {target_label} impossible : {error}")
+    st.error(f"Connexion à PostgreSQL local impossible : {error}")
     st.stop()
 
 if not database or not database["competitions"]:
@@ -203,8 +198,7 @@ if page == "Accueil":
     st.caption(f"Dernier résultat historique enregistré : {database['latest_date']}.")
     with st.expander("État technique du moteur"):
         st.write(f"Calibrateurs chargés : {calibrator_count}")
-        target_label = "PostgreSQL local" if database_target == "local" else "Supabase"
-        st.write(f"Base de données : {target_label}")
+        st.write("Base de données : PostgreSQL local")
         st.write("Source calendrier et scores : synchronisation OpenFootball")
         st.caption("Une bonne couverture historique mesure le volume de données, pas la certitude d'un pronostic.")
 

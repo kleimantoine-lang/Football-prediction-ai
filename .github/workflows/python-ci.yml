@@ -29,6 +29,9 @@ jobs:
       - name: Check Python syntax
         run: python -m compileall -q app src scripts tests
 
+      - name: Test player stats importer safeguards
+        run: python -m unittest discover -s tests -p "test_player_stats_importer.py" -v
+
       - name: Smoke-test PostgreSQL and API quota imports
         run: python -c "from src.database.postgres import get_database_target, connect_postgres; from src.api.football import api_get; from src.api.quota import reserve_api_call, get_daily_usage; print('Database and API quota helpers import successfully')"
 
