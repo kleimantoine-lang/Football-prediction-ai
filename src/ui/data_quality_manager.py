@@ -213,14 +213,18 @@ def render_data_quality_manager():
     field = st.selectbox(
         "Statistique à corriger",
         list(EDITABLE_FIELDS),
+        index=(
+            list(EDITABLE_FIELDS).index(missing_field)
+            if missing_field in EDITABLE_FIELDS else 0
+        ),
         format_func=lambda value: field_labels[value],
-        key=f"dq_field_{selected[0]}",
+        key=f"dq_field_{selected[0]}_{missing_field or 'all'}",
     )
     old_value = selected[5 + list(EDITABLE_FIELDS).index(field)]
     st.write(f"Valeur actuellement enregistrée : **{old_value if old_value is not None else 'NULL (inconnue)'}**")
     new_text = st.text_input(
         "Nouvelle valeur entière (laisser vide pour conserver NULL)",
-        value="" if old_value is None else str(old_value),
+        value="",
         key=f"dq_value_{selected[0]}_{field}",
     )
     reason = st.text_input("Justification / source de vérification", key="dq_reason")
