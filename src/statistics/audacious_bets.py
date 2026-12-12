@@ -46,11 +46,16 @@ def extract_recorded_prices(rows):
 
 
 def build_goal_proposals(probabilities):
-    """Build match-specific goal scenarios from calibrated model outputs only."""
+    """Build match-specific goal scenarios from calibrated model outputs only.
+
+    The displayed fair odds are the inverse of the model probability. They are
+    theoretical reference prices, never bookmaker odds or a claim of value.
+    """
     markets = (
-        ("over_3.5", "Plus de 3,5 buts", "Scénario de match très ouvert : au moins 4 buts."),
+        ("over_3.5", "Plus de 3,5 buts", "Scénario très ouvert : au moins 4 buts."),
         ("over_2.5", "Plus de 2,5 buts", "Il faut au moins 3 buts dans la rencontre."),
         ("btts", "Les deux équipes marquent", "Chaque équipe doit inscrire au moins un but."),
+        ("over_1.5", "Plus de 1,5 but", "Il faut au moins 2 buts dans la rencontre."),
     )
     proposals = []
     for key, label, explanation in markets:
@@ -65,15 +70,17 @@ def build_goal_proposals(probabilities):
             risk = "Très élevé"
         elif probability < 0.40:
             risk = "Élevé"
-        else:
+        elif probability < 0.60:
             risk = "Intermédiaire"
+        else:
+            risk = "Modéré"
         proposals.append({
             "market": key,
             "label": label,
             "explanation": explanation,
             "probability": probability,
+            "fair_odds": 1.0 / probability,
             "risk": risk,
         })
-    return sorted(proposals, key=lambda item: item["probability"])
-
-
+    # Priorité aux scénarios les plus risqués / aux cotes justes les plus hautes.
+    return sorted(proposals, key=lambda item: item["fair_odds"], reverse=True)
