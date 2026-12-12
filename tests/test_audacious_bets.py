@@ -31,6 +31,20 @@ class AudaciousBetSafetyTests(unittest.TestCase):
             ["over_3.5", "over_2.5", "btts"],
         )
         self.assertEqual(result[0]["risk"], "Très élevé")
+        self.assertAlmostEqual(result[0]["fair_odds"], 1 / 0.21)
+
+    def test_goal_proposals_include_all_available_calibrated_lines_and_sort_riskiest_first(self):
+        result = build_goal_proposals({
+            "over_1.5": 0.72,
+            "over_2.5": 0.48,
+            "over_3.5": 0.22,
+            "btts": 0.53,
+        })
+        self.assertEqual(
+            [item["market"] for item in result],
+            ["over_3.5", "over_2.5", "btts", "over_1.5"],
+        )
+        self.assertGreater(result[0]["fair_odds"], result[-1]["fair_odds"])
 
     def test_invalid_or_missing_probabilities_are_not_proposed(self):
         result = build_goal_proposals({
