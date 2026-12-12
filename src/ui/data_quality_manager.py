@@ -25,11 +25,14 @@ def load_quality_summary():
     fields = list(EDITABLE_FIELDS)
     expressions = ["COUNT(*)"]
     for field in fields:
+        # Minutes are counted across every observation. Other statistics are
+        # evaluated only for appearances with known minutes > 0.
+        population = "" if field == "minutes" else "minutes > 0 AND "
         expressions.append(
-            f"COUNT(*) FILTER (WHERE minutes > 0 AND {field} IS NOT NULL)"
+            f"COUNT(*) FILTER (WHERE {population}{field} IS NOT NULL)"
         )
         expressions.append(
-            f"COUNT(*) FILTER (WHERE minutes > 0 AND {field} IS NULL)"
+            f"COUNT(*) FILTER (WHERE {population}{field} IS NULL)"
         )
     query = "SELECT " + ", ".join(expressions) + " FROM public.player_match_stats"
     with postgres_connection() as connection:
@@ -43,8 +46,9 @@ def load_quality_summary():
     for index, field in enumerate(fields):
         rows.append({
             "Statistique": field.replace("_", " ").capitalize(),
-            "Valeurs connues (minutes > 0)": result[1 + index * 2],
-            "Valeurs NULL (minutes > 0)": result[2 + index * 2],
+            "Périmètre": "Toutes les observations" if field == "minutes" else "Minutes > 0",
+            "Valeurs connues": result[1 + index * 2],
+            "Valeurs NULL": result[2 + index * 2],
         })
     return result[0], pd.DataFrame(rows)
 
