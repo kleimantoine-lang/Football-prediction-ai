@@ -53,7 +53,7 @@ def load_quality_summary():
     return result[0], pd.DataFrame(rows)
 
 
-def load_player_observations(search):
+def load_player_observations(search, missing_field=None):
     query = """
         SELECT s.id, s.player_name, s.team_name_snapshot, m.match_date,
                m.competition, s.minutes, s.goals, s.assists, s.total_shots,
@@ -63,13 +63,26 @@ def load_player_observations(search):
         WHERE (%s = '' OR s.player_name ILIKE %s
                OR COALESCE(s.team_name_snapshot, '') ILIKE %s
                OR CAST(s.id AS TEXT) = %s)
+          AND (%s IS NULL OR (s.minutes > 0 AND
+               CASE %s
+                   WHEN 'goals' THEN s.goals IS NULL
+                   WHEN 'assists' THEN s.assists IS NULL
+                   WHEN 'total_shots' THEN s.total_shots IS NULL
+                   WHEN 'shots_on_target' THEN s.shots_on_target IS NULL
+                   WHEN 'key_passes' THEN s.key_passes IS NULL
+                   WHEN 'total_passes' THEN s.total_passes IS NULL
+                   WHEN 'tackles' THEN s.tackles IS NULL
+                   ELSE FALSE
+               END))
         ORDER BY m.match_date DESC NULLS LAST, s.id DESC
         LIMIT 300
     """
     pattern = f"%{search}%"
     with postgres_connection() as connection:
         with connection.cursor() as cursor:
-            cursor.execute(query, (search, pattern, pattern, search))
+            cursor.execute(
+                query, (search, pattern, pattern, search, missing_field, missing_field)
+            )
             rows = cursor.fetchall()
     return rows
 
@@ -156,8 +169,24 @@ def render_data_quality_manager():
         return
 
     search = st.text_input("Rechercher un joueur, une équipe ou un ID", key="dq_search")
+    missing_labels = {
+        "": "Toutes les observations",
+        "assists": "Passes décisives NULL (minutes > 0)",
+        "goals": "Buts NULL (minutes > 0)",
+        "total_shots": "Tirs totaux NULL (minutes > 0)",
+        "shots_on_target": "Tirs cadrés NULL (minutes > 0)",
+        "key_passes": "Passes clés NULL (minutes > 0)",
+        "total_passes": "Passes totales NULL (minutes > 0)",
+        "tackles": "Tacles NULL (minutes > 0)",
+    }
+    missing_field = st.selectbox(
+        "Filtrer les données manquantes",
+        list(missing_labels),
+        format_func=lambda value: missing_labels[value],
+        key="dq_missing_filter",
+    )
     try:
-        observations = load_player_observations(search.strip())
+        observations = load_player_observations(search.strip(), missing_field or None)
     except Exception as error:
         st.error(f"Recherche impossible : {error}")
         return
