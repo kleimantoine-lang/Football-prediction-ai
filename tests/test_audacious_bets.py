@@ -23,5 +23,5 @@ class AudaciousBetSafetyTests(unittest.TestCase):
         self.assertEqual(extract_recorded_prices(rows), [])
 
 
-if __python__:
+if __name__ == "__main__":
     unittest.main()
