@@ -172,7 +172,7 @@ Tables séparées, sans modifier matches ni prediction_history :
 
 Contraintes à prévoir : clés uniques fournisseur pour rendre les imports idempotents, clés étrangères, index de recherche, timestamps UTC et conservation des valeurs manquantes sans conversion silencieuse.
 
-Aucune migration Supabase ne sera exécutée avant validation de l'audit et accord explicite.
+Les évolutions du module seront appliquées exclusivement au PostgreSQL local, après validation de l'audit.
 
 ## 10. Plan de réalisation
 
@@ -194,7 +194,7 @@ Aucune migration Supabase ne sera exécutée avant validation de l'audit et acco
 - Les fichiers de rapport et les données brutes sont actuellement présents sur la branche `main`. Le JSONL représente environ 6,2 Mo. Toute décision de conservation ou de déplacement doit être explicite ; ne pas supprimer les données.
 - Le premier axe expérimental recommandé est le marché des passes décisives, après contrôle des 28 null restants et validation des événements. Les marchés tirs et buts restent bloqués tant que le sens des null n'est pas clarifié.
 - Prochaine étape : audit ciblé des null par comparaison avec les événements et les scores des matchs, puis construction d'un dataset d'apparitions chronologique. Les joueurs sans minutes (> 0) sont exclus des observations d'apparition ; leurs lignes ne sont pas des résultats négatifs.
-- Aucun modèle joueur de production, aucune migration Supabase et aucune modification du moteur classique n'ont été réalisés.
+- Aucun modèle joueur de production ni aucune modification du moteur classique n'ont été réalisés.
 - Le module doit rester indépendant de `matches`, `prediction_history` et du moteur de pronostics existant.
 
 
