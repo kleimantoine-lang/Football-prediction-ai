@@ -45,6 +45,26 @@ def extract_recorded_prices(rows):
     return sorted(candidates, key=lambda item: item["Cote"], reverse=True)
 
 
+def keep_only_calibrated_probabilities(probabilities, registry, competition):
+    """Keep probabilities only for markets with a fitted competition calibrator.
+
+    CalibrationRegistry.predict falls back to the raw probability when no
+    calibrator exists. This filter prevents those raw values from being
+    displayed as calibrated estimates in Paris Audacieux.
+    """
+    if not registry or not isinstance(getattr(registry, "calibrators", None), dict):
+        return {}
+
+    competition_key = str(competition).strip()
+    calibrated = {}
+    for market, probability in (probabilities or {}).items():
+        key = (competition_key, str(market).strip().lower())
+        calibrator = registry.calibrators.get(key)
+        if calibrator is not None and getattr(calibrator, "is_fitted", False):
+            calibrated[market] = probability
+    return calibrated
+
+
 def build_goal_proposals(probabilities):
     """Build match-specific goal scenarios from calibrated model outputs only.
 
