@@ -2,10 +2,12 @@ name: Python CI
 # Includes syntax, player-module safeguards, audacious-bets rules and PostgreSQL quota integration.
 
 on:
+  workflow_dispatch:
   pull_request:
     branches:
       - feature/supabase-local-postgresql
       - feature/player-predictions-audacious-bets
+      - chore/repository-cleanup
   push:
     branches:
       - feature/supabase-local-postgresql
@@ -13,6 +15,7 @@ on:
       - feature/api-football-quota-manager
       - feature/player-predictions-audacious-bets
       - chore/repository-cleanup # Validate repository cleanup changes
+      - 'audit/**' # Validate PostgreSQL audit branches
 
 permissions:
   contents: read
