@@ -8,7 +8,10 @@ import streamlit as st
 
 from src.database.postgres import postgres_connection
 from src.statistics.calibrated_prediction import predict_calibrated_match
-from src.statistics.audacious_bets import (\n    build_goal_proposals,\n    keep_only_calibrated_probabilities,\n)
+from src.statistics.audacious_bets import (
+    build_goal_proposals,
+    keep_only_calibrated_probabilities,
+)
 
 
 MARKET_STATUS = {
