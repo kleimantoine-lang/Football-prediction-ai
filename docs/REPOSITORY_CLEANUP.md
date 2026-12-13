@@ -15,6 +15,8 @@ Clarifier le dépôt après l'abandon de l'ancienne architecture SQLite / base d
 - Retrait de 20 anciens scripts qui ouvraient directement `data/database/football.db` avec `sqlite3` : anciens audits, diagnostics d'équipes, opérations de fusion SQLite et évaluations de modèles. Ils ne sont plus proposés comme outils actifs dans `scripts/`. Leur contenu reste récupérable dans l'historique Git antérieur au nettoyage.
 - Suppression des modules historiques `src/database/db.py`, `src/statistics/match_comparison.py` et `src/statistics/team_analysis.py`, qui ouvraient eux aussi directement l'ancienne base SQLite. L'application utilise les modules PostgreSQL et le moteur actuel ; ces anciens modules n'étaient pas référencés par les recherches d'import.
 - Ajout de `archive/legacy_sqlite/README.md` pour expliquer pourquoi ces scripts ne doivent pas être réutilisés tels quels. Tout besoin fonctionnel doit être porté vers PostgreSQL et testé avant réintroduction.
+- Ajout de `scripts/audit_postgres_database.py` : inventaire en lecture seule de toutes les tables publiques, colonnes, contraintes, index et volumes exacts. La transaction est explicitement placée en `READ ONLY`.
+- Mise à jour du README pour documenter la commande d'audit PostgreSQL.
 
 ## Éléments volontairement conservés
 
