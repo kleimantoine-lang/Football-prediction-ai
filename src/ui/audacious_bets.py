@@ -154,13 +154,6 @@ def load_upcoming_matches(limit=300):
     )
 
 
-def _render_market_status():
-    with st.expander("État des 3 marchés", expanded=False):
-        for name, (status, explanation) in MARKET_STATUS.items():
-            st.markdown(f"**{name} — {status}**")
-            st.caption(explanation)
-
-
 def render_audacious_bets(registry=None):
     st.header("🔥 Paris Audacieux")
     st.caption(
