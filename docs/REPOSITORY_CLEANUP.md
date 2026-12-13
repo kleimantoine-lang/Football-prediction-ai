@@ -12,25 +12,26 @@ Clarifier le dépôt après l'abandon de l'ancienne architecture SQLite / base d
 - Suppression de `scripts/backup_supabase.py` : outil de sauvegarde d'une ancienne configuration distante.
 - Suppression de `scripts/migrate_sqlite_to_supabase.py` : migration ponctuelle depuis l'ancienne base SQLite vers l'ancienne architecture distante.
 - Renommage de `scripts/validate_calibrators_supabase.py` en `scripts/validate_calibrators.py` : le script valide les calibrateurs sur PostgreSQL local et compare le registre actif au registre candidat ; son ancien nom était trompeur.
+- Retrait de 20 anciens scripts qui ouvraient directement `data/database/football.db` avec `sqlite3` : anciens audits, diagnostics d'équipes, opérations de fusion SQLite et évaluations de modèles. Ils ne sont plus proposés comme outils actifs dans `scripts/`. Leur contenu reste récupérable dans l'historique Git antérieur au nettoyage.
+- Ajout de `archive/legacy_sqlite/README.md` pour expliquer pourquoi ces scripts ne doivent pas être réutilisés tels quels. Tout besoin fonctionnel doit être porté vers PostgreSQL et testé avant réintroduction.
 
 ## Éléments volontairement conservés
 
 - `src/api/`, `scripts/init_api_quota.py`, `scripts/show_api_quota.py`, `scripts/migrations/001_api_request_usage.sql` et leur documentation : ces fichiers forment encore un ensemble cohérent de client API et de quota. Aucun appel API n'est lancé par ce nettoyage.
 - `data/player_data_audit/`, `data/player_event_audit/` et `reports/` : éléments de preuve et résultats d'audits utiles pour comprendre la qualité des données importées.
 - `models/calibrators/` et ses fichiers de sauvegarde : ne pas supprimer de registre historique sans avoir comparé les empreintes, les dates et les performances.
-- Les scripts ponctuels de rapprochement / correction d'équipes : ils peuvent documenter des corrections historiques. Leur suppression nécessite de vérifier qu'ils ne sont pas la seule trace des opérations.
-- Les scripts SQLite d'audit : ils sont probablement obsolètes pour la base active, mais doivent être examinés et éventuellement remplacés par des audits PostgreSQL avant suppression définitive.
+- `models/calibrators_candidate/registry.joblib` : conservé car `scripts/validate_calibrators.py` le charge pour comparer le registre candidat au registre actif. Même si les deux fichiers ont actuellement la même empreinte Git, le chemin candidat fait partie du protocole de validation.
+- Les scripts PostgreSQL d'audit, d'import et de diagnostic encore utilisés restent dans `scripts/`.
 
-## À examiner lors d'une seconde passe
+## Points restant à contrôler
 
-1. Vérifier les références et usages de tous les scripts d'audit et de maintenance.
-2. Distinguer les scripts PostgreSQL actifs des anciens scripts SQLite.
-3. Vérifier les registres de calibration actifs et leurs sauvegardes avant d'archiver ou supprimer des artefacts.
-4. Déterminer si les exports JSONL volumineux doivent rester dans Git ou être archivés hors du dépôt.
-5. Contrôler la documentation et les migrations pour confirmer qu'elles correspondent au schéma PostgreSQL local réellement installé.
+1. Vérifier les artefacts de calibration et décider séparément du sort des sauvegardes historiques, sans toucher au registre actif.
+2. Examiner les fichiers volumineux de données et de rapports pour décider s'ils doivent rester versionnés ou être stockés ailleurs.
+3. Contrôler les migrations et la documentation par rapport au schéma PostgreSQL local réellement installé.
+4. Exécuter les tests CI et les contrôles locaux avant toute fusion.
 
 ## Limites
 
-Ce nettoyage ne modifie aucune donnée PostgreSQL, aucun modèle actif, aucune clé API ni aucun historique de pronostics. Les suppressions sont limitées aux fichiers identifiés comme sauvegardes, copies, artefacts accidentels ou outils explicitement liés à l'ancienne migration distante.
+Ce nettoyage ne modifie aucune donnée PostgreSQL, aucun modèle actif, aucune clé API ni aucun historique de pronostics. Les suppressions concernent des fichiers de sauvegarde, copies, artefacts accidentels, scripts d'ancienne migration distante et anciens outils explicitement liés à SQLite.
 
-La validation complète doit encore être faite par CI et sur l'environnement local de développement avant fusion.
+La validation complète doit encore être faite par CI et sur l'environnement local de développement avant fusion. Le fait qu'un script ait été retiré du répertoire actif ne signifie pas que son ancienne logique a été réécrite pour PostgreSQL.
