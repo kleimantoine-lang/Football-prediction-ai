@@ -35,4 +35,4 @@ Clarifier le dépôt après l'abandon de l'ancienne architecture SQLite / base d
 
 Ce nettoyage ne modifie aucune donnée PostgreSQL, aucun modèle actif, aucune clé API ni aucun historique de pronostics. Les suppressions concernent des fichiers de sauvegarde, copies, artefacts accidentels, scripts d'ancienne migration distante et anciens outils explicitement liés à SQLite.
 
-La validation complète doit encore être faite par CI et sur l'environnement local de développement avant fusion. Le fait qu'un script ait été retiré du répertoire actif ne signifie pas que son ancienne logique a été réécrite pour PostgreSQL.
+La CI doit être verte sur le dernier commit et l'application doit être testée sur l'environnement local de développement avant fusion. Le fait qu'un script ait été retiré du répertoire actif ne signifie pas que son ancienne logique a été réécrite pour PostgreSQL.
