@@ -11,7 +11,7 @@ on:
       - fix/postgres-target-neutrality
       - feature/api-football-quota-manager
       - feature/player-predictions-audacious-bets
-      - chore/repository-cleanup
+      - chore/repository-cleanup # Validate repository cleanup changes
 
 permissions:
   contents: read
