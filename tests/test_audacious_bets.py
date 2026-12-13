@@ -55,3 +55,43 @@ class AudaciousBetSafetyTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_match_markets_require_match_level_data(self):
+        from src.statistics.audacious_bets import market_data_is_publishable
+
+        result = market_data_is_publishable(
+            match_level_fields=[],
+            player_level_fields=["total_shots", "shots_on_target"],
+            player_field_coverage={
+                "total_shots": {"known": 2877, "unknown": 4795},
+                "shots_on_target": {"known": 1658, "unknown": 6014},
+            },
+        )
+        self.assertFalse(result["cards"])
+        self.assertFalse(result["shots"])
+        self.assertFalse(result["player_shots_diagnostic"]["total_shots"]["complete"])
+        self.assertFalse(result["player_shots_diagnostic"]["shots_on_target"]["complete"])
+
+    def test_match_markets_enable_only_with_explicit_match_columns(self):
+        from src.statistics.audacious_bets import market_data_is_publishable
+
+        result = market_data_is_publishable(
+            match_level_fields=["home_yellow_cards", "away_total_shots"],
+            player_level_fields=[],
+        )
+        self.assertTrue(result["cards"])
+        self.assertTrue(result["shots"])
+
+    def test_null_player_shot_values_are_not_treated_as_zero(self):
+        from src.statistics.audacious_bets import market_data_is_publishable
+
+        result = market_data_is_publishable(
+            match_level_fields=[],
+            player_level_fields=["total_shots"],
+            player_field_coverage={"total_shots": {"known": 10, "unknown": 3}},
+        )
+        self.assertEqual(
+            result["player_shots_diagnostic"]["total_shots"],
+            {"known": 10, "unknown": 3, "complete": False},
+        )
