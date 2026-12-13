@@ -17,16 +17,112 @@ from src.statistics.audacious_bets import (
 MARKET_STATUS = {
     "Buts": ("Disponible", "Propositions calculées avec le modèle de buts calibré."),
     "Cartons": (
-        "En préparation",
-        "Les données historiques de cartons ne sont pas encore disponibles "
-        "dans la base locale sous une forme fiable par match.",
+        "Bloqué par les données",
+        "Aucune statistique historique de cartons n'est présente dans la base locale.",
     ),
     "Tirs": (
-        "En préparation",
-        "Les statistiques de tirs sont trop incomplètes pour calculer "
-        "des probabilités pré-match fiables.",
+        "Bloqué par la qualité des données",
+        "Les tirs ne sont pas disponibles au niveau du match et les statistiques "
+        "joueurs comportent trop de valeurs inconnues.",
     ),
 }
+
+
+@st.cache_data(ttl=300)
+def load_market_data_quality():
+    """Inspecter les champs et la couverture des marchés sans modifier la base."""
+    card_terms = ("card", "yellow", "red", "booking")
+    shot_terms = ("shot", "shots")
+    with postgres_connection() as connection:
+        with connection.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT table_name, column_name
+                FROM information_schema.columns
+                WHERE table_schema = 'public'
+                  AND table_name IN ('matches', 'player_match_stats')
+                ORDER BY table_name, ordinal_position
+                """
+            )
+            columns = cursor.fetchall()
+            match_columns = {name for table, name in columns if table == "matches"}
+            player_columns = {
+                name for table, name in columns if table == "player_match_stats"
+            }
+            match_cards = sorted(
+                name for name in match_columns
+                if any(term in name.lower() for term in card_terms)
+            )
+            player_cards = sorted(
+                name for name in player_columns
+                if any(term in name.lower() for term in card_terms)
+            )
+            match_shots = sorted(
+                name for name in match_columns
+                if any(term in name.lower() for term in shot_terms)
+            )
+            player_shots = sorted(
+                name for name in player_columns
+                if any(term in name.lower() for term in shot_terms)
+            )
+            shot_counts = {}
+            if "minutes" in player_columns:
+                for field in ("total_shots", "shots_on_target"):
+                    if field in player_columns:
+                        cursor.execute(
+                            f"""
+                            SELECT
+                                COUNT(*) FILTER (
+                                    WHERE minutes > 0 AND {field} IS NOT NULL
+                                ),
+                                COUNT(*) FILTER (
+                                    WHERE minutes > 0 AND {field} IS NULL
+                                )
+                            FROM public.player_match_stats
+                            """
+                        )
+                        known, unknown = cursor.fetchone()
+                        shot_counts[field] = {
+                            "known": int(known),
+                            "unknown": int(unknown),
+                        }
+    return {
+        "match_cards": match_cards,
+        "player_cards": player_cards,
+        "match_shots": match_shots,
+        "player_shots": player_shots,
+        "shot_counts": shot_counts,
+    }
+
+
+def _render_market_status(audit):
+    with st.expander("État des 3 marchés et qualité des données", expanded=False):
+        st.markdown("**Buts — Disponible**")
+        st.caption("Le modèle de buts existant peut analyser le match sélectionné.")
+        st.markdown("**Cartons — Bloqué par les données**")
+        card_fields = audit["match_cards"] + audit["player_cards"]
+        if card_fields:
+            st.caption(f"Champs détectés : {', '.join(card_fields)}")
+        else:
+            st.caption(
+                "Aucun champ cartons détecté dans matches ou player_match_stats. "
+                "Pas de prédiction publiée pour éviter d'inventer des statistiques."
+            )
+        st.markdown("**Tirs — Bloqué par la qualité des données**")
+        st.caption(
+            "Champs match détectés : "
+            + (", ".join(audit["match_shots"]) if audit["match_shots"] else "aucun")
+        )
+        for field, counts in audit["shot_counts"].items():
+            st.caption(
+                f"{field} : {counts['known']:,} valeurs connues et "
+                f"{counts['unknown']:,} valeurs NULL parmi les joueurs ayant joué."
+            )
+        st.caption(
+            "Les statistiques joueurs ne permettent pas de calculer le total d'une "
+            "équipe pour un match : les valeurs NULL restent inconnues et les "
+            "compositions futures ne sont pas connues."
+        )
 
 
 def load_upcoming_matches(limit=300):
@@ -109,16 +205,27 @@ def render_audacious_bets(registry=None):
         ["Buts", "Cartons", "Tirs"],
         key="audacious_market",
     )
-    _render_market_status()
+    try:
+        audit = load_market_data_quality()
+    except Exception as error:
+        st.error(f"Contrôle des données impossible : {error}")
+        return
+    _render_market_status(audit)
 
     if market in ("Cartons", "Tirs"):
         status, explanation = MARKET_STATUS[market]
-        st.info(f"{market} — {status}.")
+        st.warning(f"{market} — {status}.")
         st.write(explanation)
-        st.caption(
-            "Aucune proposition ne sera affichée tant que les données "
-            "nécessaires et le modèle correspondant ne seront pas validés."
-        )
+        if market == "Cartons":
+            st.caption(
+                "Prochaine étape : ajouter une source historique fiable de cartons "
+                "par match, puis entraîner et tester le modèle chronologiquement."
+            )
+        else:
+            st.caption(
+                "Prochaine étape : obtenir des statistiques de tirs complètes au "
+                "niveau du match, puis valider le modèle avant publication."
+            )
         return
 
     if registry is None or not getattr(registry, "calibrators", None):
