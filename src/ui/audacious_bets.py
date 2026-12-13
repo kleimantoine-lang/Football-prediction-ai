@@ -8,7 +8,7 @@ import streamlit as st
 
 from src.database.postgres import postgres_connection
 from src.statistics.calibrated_prediction import predict_calibrated_match
-from src.statistics.audacious_bets import build_goal_proposals
+from src.statistics.audacious_bets import (\n    build_goal_proposals,\n    keep_only_calibrated_probabilities,\n)
 
 
 MARKET_STATUS = {
@@ -170,7 +170,12 @@ def render_audacious_bets(registry=None):
     )
 
     st.markdown("#### 3. Propositions pour cette rencontre")
-    proposals = build_goal_proposals(result["calibrated_probabilities"])
+    calibrated_probabilities = keep_only_calibrated_probabilities(
+        result["calibrated_probabilities"],
+        registry,
+        selected["competition"],
+    )
+    proposals = build_goal_proposals(calibrated_probabilities)
     if not proposals:
         st.info("Le modèle n'a fourni aucune probabilité exploitable pour ce match.")
         return
