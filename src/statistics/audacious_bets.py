@@ -104,3 +104,40 @@ def build_goal_proposals(probabilities):
         })
     # Priorité aux scénarios les plus risqués / aux cotes justes les plus hautes.
     return sorted(proposals, key=lambda item: item["fair_odds"], reverse=True)
+
+
+def market_data_is_publishable(
+    match_level_fields,
+    player_level_fields,
+    player_field_coverage=None,
+):
+    """Fail closed: only match-level source fields can publish match markets.
+
+    Player aggregates are insufficient for team match totals: missing player
+    values and unknown future lineups can undercount the match.
+    """
+    match_level_fields = set(match_level_fields or ())
+    player_level_fields = set(player_level_fields or ())
+    coverage = player_field_coverage or {}
+    return {
+        "cards": bool(match_level_fields.intersection({
+            "home_yellow_cards", "away_yellow_cards",
+            "home_red_cards", "away_red_cards",
+            "home_cards", "away_cards",
+        })),
+        "shots": bool(match_level_fields.intersection({
+            "home_total_shots", "away_total_shots",
+            "home_shots", "away_shots",
+            "home_shots_on_target", "away_shots_on_target",
+        })),
+        "player_shots_diagnostic": {
+            field: {
+                "known": int(values.get("known", 0)),
+                "unknown": int(values.get("unknown", 0)),
+                "complete": int(values.get("unknown", 0)) == 0
+                    and int(values.get("known", 0)) > 0,
+            }
+            for field, values in coverage.items()
+        },
+        "player_fields_detected": sorted(player_level_fields),
+    }
