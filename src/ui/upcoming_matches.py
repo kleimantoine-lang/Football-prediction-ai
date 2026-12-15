@@ -623,8 +623,9 @@ def render_upcoming_matches(registry):
     if matches.empty:
         st.info(
             "Aucun match à venir n'est actuellement présent dans la base. "
-            "Lance le workflow de synchronisation GitHub Actions ou vérifie "
-            "la disponibilité des fichiers de saison OpenFootball."
+            "Depuis le PC qui héberge PostgreSQL local, lance "
+            "`python scripts/sync_fixtures.py`, puis actualise cette page. "
+            "Vérifie également la disponibilité des fichiers de saison OpenFootball."
         )
         _render_prediction_history()
         return
