@@ -19,7 +19,10 @@ if (-not (Test-Path -LiteralPath $runner)) {
     throw "Script d'exécution introuvable : $runner"
 }
 
-$powerShellExe = Join-Path $PSHOME "powershell.exe"
+$powerShellExe = Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell.exe"
+if (-not (Test-Path -LiteralPath $powerShellExe)) {
+    throw "Windows PowerShell introuvable : $powerShellExe"
+}
 $arguments = "-NoProfile -NonInteractive -ExecutionPolicy Bypass -File `"$runner`""
 
 $action = New-ScheduledTaskAction -Execute $powerShellExe -Argument $arguments -WorkingDirectory $projectRoot
