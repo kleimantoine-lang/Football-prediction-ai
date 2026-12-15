@@ -34,7 +34,7 @@ class SeasonLabelTests(unittest.TestCase):
     def test_july_starts_new_season(self):
         self.assertEqual(
             season_labels(date(2026, 7, 1)),
-            ["2024-25", "2026-27"] if False else ["2025-26", "2026-27"],
+            ["2025-26", "2026-27"],
         )
 
     def test_june_stays_in_previous_season(self):
