@@ -39,7 +39,15 @@ Aucune base distante n'est utilisée par l'application.
    python -c "from src.database.postgres import check_database; print(check_database())"
    ```
 
-4. Lancer l'application :
+4. Auditer le schéma et les volumes PostgreSQL en lecture seule :
+
+   ```powershell
+   python scripts/audit_postgres_database.py
+   ```
+
+   Ce diagnostic inventorie toutes les tables publiques, leurs colonnes, contraintes, index et volumes exacts. Il démarre une transaction PostgreSQL en lecture seule.
+
+5. Lancer l'application :
 
    ```powershell
    streamlit run app/main.py

@@ -1,23 +1,17 @@
 import sys
 from pathlib import Path
-from datetime import date, timedelta
-
 import streamlit as st
-import pandas as pd
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR))
 
-DB_PATH = ROOT_DIR / "data" / "database" / "football.db"
 CALIBRATOR_DIR = ROOT_DIR / "models" / "calibrators"
 
 from src.database.postgres import get_database_target, postgres_connection
 from src.statistics import prediction_engine as engine
-from src.statistics.calibrated_prediction import predict_calibrated_match
 from src.statistics.calibration import CalibrationRegistry
 from src.ui.upcoming_matches import render_upcoming_matches
 from src.ui.performance_dashboard import render_prediction_performance
-from src.ui.visual_components import render_market_card, render_probability_legend
 from src.ui.player_predictions import render_player_predictions
 from src.ui.audacious_bets import render_audacious_bets
 

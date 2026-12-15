@@ -1,6 +1,6 @@
 """Paired bootstrap test for active vs candidate calibrators.
 
-Uses the same out-of-sample season as validate_calibrators_supabase.py.
+Uses the same out-of-sample season as validate_calibrators.py.
 Positive delta means the candidate has a lower (better) Brier score.
 Read-only: no database writes and no model files are modified.
 """
