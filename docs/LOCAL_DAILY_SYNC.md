@@ -16,7 +16,7 @@ Par défaut, la synchronisation est planifiée tous les jours à **06:15, heure 
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install_daily_sync_task.ps1 -StartTime "07:00"
 ~~~
 
-La tâche est enregistrée pour le compte Windows courant, avec un niveau de privilège standard. Elle s'exécute lorsque la session Windows de ce compte est ouverte. Si le PC est éteint à l'heure prévue, le Planificateur la lancera au prochain démarrage grâce à l'option « démarrer dès que possible après un démarrage planifié manqué ».
+La tâche est enregistrée pour le compte Windows courant, avec un niveau de privilège standard. Elle s'exécute lorsque la session Windows de ce compte est ouverte. Si une tâche portant déjà le même nom existe, l'installation la remplace avec sa nouvelle configuration. Si le PC est éteint à l'heure prévue, le Planificateur la lancera au prochain démarrage grâce à l'option « démarrer dès que possible après un démarrage planifié manqué ».
 
 ## Pré-requis
 
