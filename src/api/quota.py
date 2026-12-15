@@ -35,7 +35,7 @@ def _require_local_database() -> None:
     if get_database_target() != "local":
         raise RuntimeError(
             "Le compteur API-Football partagé est centralisé sur PostgreSQL local. "
-            "Sélectionne DATABASE_TARGET=local avant d'exécuter un script API-Football."
+            "La configuration doit pointer vers l'unique PostgreSQL local avant d'exécuter un script API-Football."
         )
 
 

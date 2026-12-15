@@ -81,7 +81,7 @@ def main():
     }
 
     print("=" * 72)
-    print("VALIDATION HORS ÉCHANTILLON — CALIBRATEURS SUPABASE")
+    print("VALIDATION HORS ÉCHANTILLON — CALIBRATEURS")
     print("=" * 72)
     print(f"Période test : {TEST_START} à {TEST_END} (fin exclue)")
     print("Entraînement arrêté avant le 01/07/2025")

@@ -1,4 +1,4 @@
-"""Import completed historical Ligue 1 matches from OpenFootball into Supabase.
+"""Import completed historical Ligue 1 matches from OpenFootball into local PostgreSQL.
 
 Dry-run by default. Pass --apply to write to the database.
 Imports seasons 2016-17 through 2024-25, within the model training date window.
@@ -27,7 +27,7 @@ DATE_START = date(2016, 7, 1)
 DATE_END = date(2025, 7, 1)
 
 # OpenFootball utilise parfois des variantes de noms différentes de notre
-# référentiel Supabase. On réutilise les fiches existantes pour éviter les doublons.
+# référentiel PostgreSQL local. On réutilise les fiches existantes pour éviter les doublons.
 TEAM_NAME_ALIASES = {
     "AS Monaco": "AS Monaco FC",
     "ESTAC Troyes": "ES Troyes AC",

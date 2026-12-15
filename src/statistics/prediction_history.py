@@ -6,7 +6,7 @@ MARKETS = ("over_1.5", "over_2.5", "over_3.5", "btts")
 
 
 def ensure_prediction_history_schema(connection):
-    """Check that the prediction history table exists in the selected database."""
+    """Check that the prediction history table exists in the local PostgreSQL database."""
     with connection.cursor() as cursor:
         cursor.execute(
             """
@@ -19,7 +19,7 @@ def ensure_prediction_history_schema(connection):
         if cursor.fetchone() is None:
             raise RuntimeError(
                 "La table public.prediction_history est absente "
-                "de la base PostgreSQL sélectionnée."
+                "de l'unique base PostgreSQL locale."
             )
 
 

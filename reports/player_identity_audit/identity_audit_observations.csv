@@ -1,0 +1,603 @@
+﻿provider,provider_player_id,player_name,team_id,team_name,provider_fixture_id,match_id,match_date,competition,position,minutes,raw_player_id,raw_player_name,raw_fixture_id,audit_classification,audit_priority
+api_football,22,Jacob Bruun Larsen,16744,TSG 1899 Hoffenheim,1224008,14165,2024-09-21,Bundesliga,F,11,22,Jacob Bruun Larsen,1224008,multiple_teams_review,high
+api_football,22,Jacob Bruun Larsen,16744,TSG 1899 Hoffenheim,1224014,14179,2024-09-29,Bundesliga,F,14,22,Jacob Bruun Larsen,1224014,multiple_teams_review,high
+api_football,22,Jacob Bruun Larsen,16744,TSG 1899 Hoffenheim,1224051,14210,2024-11-02,Bundesliga,F,10,22,Jacob Bruun Larsen,1224051,multiple_teams_review,high
+api_football,22,Jacob Bruun Larsen,2297,VfB Stuttgart,1224182,14342,2025-02-28,Bundesliga,F,9,22,Jacob Bruun Larsen,1224182,multiple_teams_review,high
+api_football,123,Pietro Pellegri,1532,Torino FC,1223613,13780,2024-08-25,Serie A,F,,123,Pietro Pellegri,1223613,multiple_teams_review,high
+api_football,123,Pietro Pellegri,1527,Empoli FC,1223628,13796,2024-09-14,Serie A,F,27,123,Pietro Pellegri,1223628,multiple_teams_review,high
+api_football,123,Pietro Pellegri,1527,Empoli FC,1223730,13896,2024-11-30,Serie A,F,75,123,Pietro Pellegri,1223730,multiple_teams_review,high
+api_football,143,Carles Aleñá,764,Getafe CF,1208494,13395,2024-08-15,Liga,M,50,143,Carles Aleñá,1208494,multiple_teams_review,high
+api_football,143,Carles Aleñá,764,Getafe CF,1208505,13409,2024-08-24,Liga,M,75,143,Carles Aleñá,1208505,multiple_teams_review,high
+api_football,143,Carles Aleñá,764,Getafe CF,1208603,13519,2024-11-10,Liga,M,10,143,Carles Aleñá,1208603,multiple_teams_review,high
+api_football,143,Carles Aleñá,15227,Deportivo Alavés,1208808,13743,2025-05-11,Liga,M,87,143,Carles Aleñá,1208808,multiple_teams_review,high
+api_football,249,Donyell Malen,2293,Borussia Dortmund,1223977,14141,2024-08-24,Bundesliga,M,59,249,Donyell Malen,1223977,multiple_teams_review,high
+api_football,249,Donyell Malen,14493,Aston Villa FC,1208289,13277,2025-02-25,Premier League,F,,249,Donyell Malen,1208289,multiple_teams_review,high
+api_football,258,Juan Bernat,778,Villarreal CF,1208567,13480,2024-10-05,Liga,D,11,258,Juan Bernat,1208567,multiple_teams_review,high
+api_football,258,Juan Bernat,778,Villarreal CF,1208591,13496,2024-10-26,Liga,D,1,258,Juan Bernat,1208591,multiple_teams_review,high
+api_football,258,Juan Bernat,778,Villarreal CF,1208629,13550,2024-12-08,Liga,D,90,258,Juan Bernat,1208629,multiple_teams_review,high
+api_football,258,Juan Bernat,764,Getafe CF,1208725,13650,2025-03-02,Liga,M,56,258,Juan Bernat,1208725,multiple_teams_review,high
+api_football,258,Juan Bernat,764,Getafe CF,1212941,13704,2025-04-18,Liga,D,8,258,Juan Bernat,1212941,multiple_teams_review,high
+api_football,530,Mitchel Bakker,15996,Atalanta BC,1223602,13773,2024-08-19,Serie A,D,21,530,Mitchel Bakker,1223602,multiple_teams_review,high
+api_football,530,Mitchel Bakker,66446,Lille OSC,1213789,20867,2024-09-21,Ligue 1,D,17,530,Mitchel Bakker,1213789,multiple_teams_review,high
+api_football,530,Mitchel Bakker,66446,Lille OSC,1213803,20886,2024-10-05,Ligue 1,D,23,530,Mitchel Bakker,1213803,multiple_teams_review,high
+api_football,530,Mitchel Bakker,66446,Lille OSC,1213844,20924,2024-11-10,Ligue 1,D,90,530,Mitchel Bakker,1213844,multiple_teams_review,high
+api_football,530,Mitchel Bakker,66446,Lille OSC,1213860,20942,2024-12-01,Ligue 1,D,77,530,Mitchel Bakker,1213860,multiple_teams_review,high
+api_football,530,Mitchel Bakker,66446,Lille OSC,1214027,21117,2025-05-04,Ligue 1,D,18,530,Mitchel Bakker,1214027,multiple_teams_review,high
+api_football,530,Mitchel Bakker,66446,Lille OSC,1214042,21125,2025-05-10,Ligue 1,M,33,530,Mitchel Bakker,1214042,multiple_teams_review,high
+api_football,583,João Félix,11,Chelsea FC,1208171,13162,2024-12-08,Premier League,F,8,583,João Félix,1208171,multiple_teams_review,high
+api_football,583,João Félix,11,Chelsea FC,1208216,13206,2025-01-04,Premier League,F,,583,João Félix,1208216,multiple_teams_review,high
+api_football,583,João Félix,1530,AC Milan,1223920,14090,2025-04-20,Serie A,F,15,583,João Félix,1223920,multiple_teams_review,high
+api_football,659,Maxence Caqueret,66440,Olympique Lyonnais,1213783,20874,2024-09-22,Ligue 1,M,23,659,Maxence Caqueret,1213783,multiple_teams_review,high
+api_football,659,Maxence Caqueret,66440,Olympique Lyonnais,1213798,20880,2024-09-29,Ligue 1,M,90,659,Maxence Caqueret,1213798,multiple_teams_review,high
+api_football,659,Maxence Caqueret,27548,Como 1907,1223805,13974,2025-01-25,Serie A,M,22,659,Maxence Caqueret,1223805,multiple_teams_review,high
+api_football,659,Maxence Caqueret,27548,Como 1907,1223906,14082,2025-04-13,Serie A,M,71,659,Maxence Caqueret,1223906,multiple_teams_review,high
+api_football,659,Maxence Caqueret,27548,Como 1907,1223967,15897,2025-05-23,Serie A,M,45,659,Maxence Caqueret,1223967,multiple_teams_review,high
+api_football,711,Stefan Posch,15994,Bologna FC 1909,1223642,13811,2024-09-22,Serie A,D,12,711,Stefan Posch,1223642,multiple_teams_review,high
+api_football,711,Stefan Posch,15994,Bologna FC 1909,1223668,13836,2024-10-19,Serie A,D,90,711,Stefan Posch,1223668,multiple_teams_review,high
+api_football,711,Stefan Posch,15996,Atalanta BC,1223835,14005,2025-02-15,Serie A,D,90,711,Stefan Posch,1223835,multiple_teams_review,high
+api_football,746,Marco Asensio,66454,Paris Saint-Germain FC,1213754,20830,2024-08-16,Ligue 1,M,71,746,Marco Asensio,1213754,multiple_teams_review,high
+api_football,746,Marco Asensio,66454,Paris Saint-Germain FC,1213802,20892,2024-10-06,Ligue 1,F,12,746,Marco Asensio,1213802,multiple_teams_review,high
+api_football,746,Marco Asensio,66454,Paris Saint-Germain FC,1213846,20930,2024-11-22,Ligue 1,F,90,746,Marco Asensio,1213846,multiple_teams_review,high
+api_football,746,Marco Asensio,14493,Aston Villa FC,1208289,13277,2025-02-25,Premier League,F,22,746,Marco Asensio,1208289,multiple_teams_review,high
+api_football,786,Nicolò Zaniolo,15996,Atalanta BC,1223613,13780,2024-08-25,Serie A,M,20,786,Nicolò Zaniolo,1223613,multiple_teams_review,high
+api_football,786,Nicolò Zaniolo,15996,Atalanta BC,1223735,13904,2024-12-06,Serie A,F,,786,Nicolò Zaniolo,1223735,multiple_teams_review,high
+api_football,786,Nicolò Zaniolo,15996,Atalanta BC,1223793,13952,2025-01-11,Serie A,F,29,786,Nicolò Zaniolo,1223793,multiple_teams_review,high
+api_football,786,Nicolò Zaniolo,15996,Atalanta BC,1223795,13966,2025-01-18,Serie A,F,13,786,Nicolò Zaniolo,1223795,multiple_teams_review,high
+api_football,786,Nicolò Zaniolo,15996,Atalanta BC,1223805,13974,2025-01-25,Serie A,F,,786,Nicolò Zaniolo,1223805,multiple_teams_review,high
+api_football,786,Nicolò Zaniolo,1529,ACF Fiorentina,1223848,14020,2025-02-23,Serie A,M,84,786,Nicolò Zaniolo,1223848,multiple_teams_review,high
+api_football,876,Nicolò Fagioli,15991,Juventus FC,1223628,13796,2024-09-14,Serie A,M,23,876,Nicolò Fagioli,1223628,multiple_teams_review,high
+api_football,876,Nicolò Fagioli,1529,ACF Fiorentina,1223848,14020,2025-02-23,Serie A,M,23,876,Nicolò Fagioli,1223848,multiple_teams_review,high
+api_football,876,Nicolò Fagioli,1529,ACF Fiorentina,1223956,14127,2025-05-18,Serie A,M,89,876,Nicolò Fagioli,1223956,multiple_teams_review,high
+api_football,903,Scott McTominay,14481,Manchester United FC,1208021,13015,2024-08-16,Premier League,M,11,903,Scott McTominay,1208021,multiple_teams_review,high
+api_football,903,Scott McTominay,1540,SSC Napoli,1223791,13958,2025-01-12,Serie A,M,77,903,Scott McTominay,1223791,multiple_teams_review,high
+api_football,903,Scott McTominay,1540,SSC Napoli,1223795,13966,2025-01-18,Serie A,M,90,903,Scott McTominay,1223795,multiple_teams_review,high
+api_football,903,Scott McTominay,1540,SSC Napoli,1223896,14074,2025-04-07,Serie A,M,70,903,Scott McTominay,1223896,multiple_teams_review,high
+api_football,909,Marcus Rashford,14481,Manchester United FC,1208021,13015,2024-08-16,Premier League,M,90,909,Marcus Rashford,1208021,multiple_teams_review,high
+api_football,909,Marcus Rashford,14493,Aston Villa FC,1208289,13277,2025-02-25,Premier League,F,22,909,Marcus Rashford,1208289,multiple_teams_review,high
+api_football,930,Carlos Soler,66454,Paris Saint-Germain FC,1213754,20830,2024-08-16,Ligue 1,M,,930,Carlos Soler,1213754,multiple_teams_review,high
+api_football,930,Carlos Soler,14467,West Ham United FC,1208055,13048,2024-09-14,Premier League,M,20,930,Carlos Soler,1208055,multiple_teams_review,high
+api_football,930,Carlos Soler,14467,West Ham United FC,1208073,13067,2024-09-28,Premier League,M,45,930,Carlos Soler,1208073,multiple_teams_review,high
+api_football,930,Carlos Soler,14467,West Ham United FC,1208099,13085,2024-10-19,Premier League,M,29,930,Carlos Soler,1208099,multiple_teams_review,high
+api_football,930,Carlos Soler,14467,West Ham United FC,1208131,13117,2024-11-09,Premier League,M,23,930,Carlos Soler,1208131,multiple_teams_review,high
+api_football,930,Carlos Soler,14467,West Ham United FC,1208159,13146,2024-12-03,Premier League,M,62,930,Carlos Soler,1208159,multiple_teams_review,high
+api_football,930,Carlos Soler,14467,West Ham United FC,1208377,13371,2025-05-11,Premier League,M,17,930,Carlos Soler,1208377,multiple_teams_review,high
+api_football,1135,Odsonne Édouard,14463,Crystal Palace FC,1208034,13026,2024-08-24,Premier League,F,71,1135,Odsonne Édouard,1208034,multiple_teams_review,high
+api_football,1135,Odsonne Édouard,14470,Leicester City FC,1208088,13078,2024-10-05,Premier League,F,16,1135,Odsonne Édouard,1208088,multiple_teams_review,high
+api_football,1627,Davide Calabria,1530,AC Milan,1223700,13866,2024-11-02,Serie A,D,8,1627,Davide Calabria,1223700,multiple_teams_review,high
+api_football,1627,Davide Calabria,1530,AC Milan,1223730,13896,2024-11-30,Serie A,D,,1627,Davide Calabria,1223730,multiple_teams_review,high
+api_football,1627,Davide Calabria,1530,AC Milan,1223735,13904,2024-12-06,Serie A,D,,1627,Davide Calabria,1223735,multiple_teams_review,high
+api_football,1627,Davide Calabria,15994,Bologna FC 1909,1223876,14051,2025-03-16,Serie A,D,90,1627,Davide Calabria,1223876,multiple_teams_review,high
+api_football,1627,Davide Calabria,15994,Bologna FC 1909,1223935,14113,2025-05-04,Serie A,D,8,1627,Davide Calabria,1223935,multiple_teams_review,high
+api_football,1627,Davide Calabria,15994,Bologna FC 1909,1223956,14127,2025-05-18,Serie A,D,80,1627,Davide Calabria,1223956,multiple_teams_review,high
+api_football,1826,Sébastien Haller,2293,Borussia Dortmund,1223977,14141,2024-08-24,Bundesliga,F,,1826,Sébastien Haller,1223977,multiple_teams_review,high
+api_football,1826,Sébastien Haller,3670,CD Leganés,1208531,13434,2024-09-13,Liga,F,90,1826,Sébastien Haller,1208531,multiple_teams_review,high
+api_football,1826,Sébastien Haller,3670,CD Leganés,1208622,13534,2024-11-30,Liga,F,,1826,Sébastien Haller,1208622,multiple_teams_review,high
+api_football,2063,André Silva,5190,RB Leipzig,1224091,14248,2024-12-07,Bundesliga,F,27,2063,André Silva,1224091,multiple_teams_review,high
+api_football,2063,André Silva,5190,RB Leipzig,1224092,14260,2024-12-15,Bundesliga,F,8,2063,André Silva,1224092,multiple_teams_review,high
+api_football,2063,André Silva,16749,SV Werder Bremen,1224203,14364,2025-03-15,Bundesliga,F,67,2063,André Silva,1224203,multiple_teams_review,high
+api_football,2063,André Silva,16749,SV Werder Bremen,1224261,14418,2025-05-03,Bundesliga,F,,2063,André Silva,1224261,multiple_teams_review,high
+api_football,2219,Jordan Siebatcheu,13865,1. FC Union Berlin,1224008,14165,2024-09-21,Bundesliga,F,45,2219,Jordan Siebatcheu,1224008,multiple_teams_review,high
+api_football,2219,Jordan Siebatcheu,13865,1. FC Union Berlin,1224062,14216,2024-11-08,Bundesliga,F,17,2219,Jordan Siebatcheu,1224062,multiple_teams_review,high
+api_football,2219,Jordan Siebatcheu,67066,Stade de Reims,1214020,21106,2025-04-27,Ligue 1,F,59,2219,Jordan Siebatcheu,1214020,multiple_teams_review,high
+api_football,2465,Juan Musso,15996,Atalanta BC,1223602,13773,2024-08-19,Serie A,G,90,2465,Juan Musso,1223602,multiple_teams_review,high
+api_football,2465,Juan Musso,15996,Atalanta BC,1223613,13780,2024-08-25,Serie A,G,,2465,Juan Musso,1223613,multiple_teams_review,high
+api_football,2465,Juan Musso,15261,Club Atlético de Madrid,1208697,13619,2025-02-08,Liga,G,,2465,Juan Musso,1208697,multiple_teams_review,high
+api_football,2465,Juan Musso,15261,Club Atlético de Madrid,1208811,13751,2025-05-15,Liga,G,,2465,Juan Musso,1208811,multiple_teams_review,high
+api_football,2669,Mario Hermoso,1522,AS Roma,1223747,13920,2024-12-15,Serie A,D,90,2669,Mario Hermoso,1223747,multiple_teams_review,high
+api_football,2669,Mario Hermoso,1522,AS Roma,1223762,13927,2024-12-22,Serie A,D,,2669,Mario Hermoso,1223762,multiple_teams_review,high
+api_football,2669,Mario Hermoso,16758,Bayer 04 Leverkusen,1224160,14316,2025-02-08,Bundesliga,D,90,2669,Mario Hermoso,1224160,multiple_teams_review,high
+api_football,2669,Mario Hermoso,16758,Bayer 04 Leverkusen,1224184,14348,2025-03-01,Bundesliga,D,90,2669,Mario Hermoso,1224184,multiple_teams_review,high
+api_football,2734,Philip Billing,3,AFC Bournemouth,1208153,13154,2024-12-05,Premier League,M,12,2734,Philip Billing,1208153,multiple_teams_review,high
+api_football,2734,Philip Billing,1540,SSC Napoli,1223795,13966,2025-01-18,Serie A,M,,2734,Philip Billing,1223795,multiple_teams_review,high
+api_football,2734,Philip Billing,1540,SSC Napoli,1223896,14074,2025-04-07,Serie A,M,,2734,Philip Billing,1223896,multiple_teams_review,high
+api_football,2741,Mathew Ryan,1522,AS Roma,1223747,13920,2024-12-15,Serie A,G,,2741,Mathew Ryan,1223747,multiple_teams_review,high
+api_football,2741,Mathew Ryan,1522,AS Roma,1223762,13927,2024-12-22,Serie A,G,,2741,Mathew Ryan,1223762,multiple_teams_review,high
+api_football,2741,Mathew Ryan,66439,Racing Club de Lens,1213915,20999,2025-01-26,Ligue 1,G,90,2741,Mathew Ryan,1213915,multiple_teams_review,high
+api_football,2741,Mathew Ryan,66439,Racing Club de Lens,1213971,21049,2025-03-08,Ligue 1,G,90,2741,Mathew Ryan,1213971,multiple_teams_review,high
+api_football,2938,James Ward-Prowse,14467,West Ham United FC,1208034,13026,2024-08-24,Premier League,M,,2938,James Ward-Prowse,1208034,multiple_teams_review,high
+api_football,2938,James Ward-Prowse,20252,Nottingham Forest FC,1208129,13122,2024-11-10,Premier League,M,10,2938,James Ward-Prowse,1208129,multiple_teams_review,high
+api_football,2938,James Ward-Prowse,20252,Nottingham Forest FC,1208149,13138,2024-11-30,Premier League,M,,2938,James Ward-Prowse,1208149,multiple_teams_review,high
+api_football,2938,James Ward-Prowse,14467,West Ham United FC,1208377,13371,2025-05-11,Premier League,M,90,2938,James Ward-Prowse,1208377,multiple_teams_review,high
+api_football,2973,Michael Murillo,66438,Olympique de Marseille,1213783,20874,2024-09-22,Ligue 1,D,90,2973,Michael Murillo,1213783,name_variants_review,medium
+api_football,2973,Michael Murillo,66438,Olympique de Marseille,1213866,20955,2024-12-08,Ligue 1,D,90,2973,Michael Murillo,1213866,name_variants_review,medium
+api_football,2973,Amir Murillo,66438,Olympique de Marseille,1214027,21117,2025-05-04,Ligue 1,D,90,2973,Amir Murillo,1214027,name_variants_review,medium
+api_football,3080,Marshall Munetsi,67066,Stade de Reims,1213885,20967,2025-01-04,Ligue 1,M,90,3080,Marshall Munetsi,1213885,multiple_teams_review,high
+api_football,3080,Marshall Munetsi,14474,Wolverhampton Wanderers FC,1208268,13263,2025-02-16,Premier League,M,45,3080,Marshall Munetsi,1208268,multiple_teams_review,high
+api_football,3080,Marshall Munetsi,14474,Wolverhampton Wanderers FC,1208328,13316,2025-04-05,Premier League,F,90,3080,Marshall Munetsi,1208328,multiple_teams_review,high
+api_football,3080,Marshall Munetsi,14474,Wolverhampton Wanderers FC,1208350,13342,2025-04-20,Premier League,F,90,3080,Marshall Munetsi,1208350,multiple_teams_review,high
+api_football,3080,Marshall Munetsi,14474,Wolverhampton Wanderers FC,1208371,13355,2025-05-02,Premier League,F,90,3080,Marshall Munetsi,1208371,multiple_teams_review,high
+api_football,8586,Mërgim Vojvoda,1532,Torino FC,1223613,13780,2024-08-25,Serie A,M,78,8586,Mërgim Vojvoda,1223613,multiple_teams_review,high
+api_football,8586,Mërgim Vojvoda,1532,Torino FC,1223653,13819,2024-09-29,Serie A,D,78,8586,Mërgim Vojvoda,1223653,multiple_teams_review,high
+api_football,8586,Mërgim Vojvoda,1532,Torino FC,1223665,13842,2024-10-20,Serie A,M,90,8586,Mërgim Vojvoda,1223665,multiple_teams_review,high
+api_football,8586,Mërgim Vojvoda,27548,Como 1907,1223906,14082,2025-04-13,Serie A,D,90,8586,Mërgim Vojvoda,1223906,multiple_teams_review,high
+api_football,8586,Mërgim Vojvoda,27548,Como 1907,1223967,15897,2025-05-23,Serie A,D,90,8586,Mërgim Vojvoda,1223967,multiple_teams_review,high
+api_football,8683,Irvin Cardona,18120,RCD Espanyol de Barcelona,1212910,13403,2024-08-19,Liga,F,33,8683,Irvin Cardona,1212910,multiple_teams_review,high
+api_football,8683,Irvin Cardona,18120,RCD Espanyol de Barcelona,1212913,13426,2024-08-31,Liga,F,45,8683,Irvin Cardona,1212913,multiple_teams_review,high
+api_football,8683,Irvin Cardona,18120,RCD Espanyol de Barcelona,1212917,13472,2024-09-29,Liga,F,22,8683,Irvin Cardona,1212917,multiple_teams_review,high
+api_football,8683,Irvin Cardona,18120,RCD Espanyol de Barcelona,1212923,13526,2024-11-23,Liga,F,26,8683,Irvin Cardona,1212923,multiple_teams_review,high
+api_football,8683,Irvin Cardona,18120,RCD Espanyol de Barcelona,1212922,13565,2024-12-18,Liga,F,29,8683,Irvin Cardona,1212922,multiple_teams_review,high
+api_football,8683,Irvin Cardona,18120,RCD Espanyol de Barcelona,1212927,13574,2024-12-22,Liga,F,,8683,Irvin Cardona,1212927,multiple_teams_review,high
+api_football,8683,Irvin Cardona,67059,AS Saint-Étienne,1213950,21030,2025-02-22,Ligue 1,F,82,8683,Irvin Cardona,1213950,multiple_teams_review,high
+api_football,8683,Irvin Cardona,67059,AS Saint-Étienne,1214004,21086,2025-04-13,Ligue 1,F,90,8683,Irvin Cardona,1214004,multiple_teams_review,high
+api_football,9072,Mirko Marić,21771,AC Monza,1223642,13811,2024-09-22,Serie A,F,9,9072,Mirko Marić,1223642,multiple_teams_review,high
+api_football,9072,Mirko Marić,21771,AC Monza,1223700,13866,2024-11-02,Serie A,F,12,9072,Mirko Marić,1223700,multiple_teams_review,high
+api_football,9072,Mirko Marić,21771,AC Monza,1223741,13912,2024-12-09,Serie A,F,13,9072,Mirko Marić,1223741,multiple_teams_review,high
+api_football,9072,Mirko Marić,21771,AC Monza,1223807,13982,2025-01-27,Serie A,F,,9072,Mirko Marić,1223807,multiple_teams_review,high
+api_football,9072,Mirko Marić,18888,Venezia FC,1223838,14013,2025-02-17,Serie A,F,33,9072,Mirko Marić,1223838,multiple_teams_review,high
+api_football,9072,Mirko Marić,18888,Venezia FC,1223944,14105,2025-05-02,Serie A,F,,9072,Mirko Marić,1223944,multiple_teams_review,high
+api_football,9072,Mirko Marić,18888,Venezia FC,1223974,15906,2025-05-25,Serie A,F,10,9072,Mirko Marić,1223974,multiple_teams_review,high
+api_football,15286,Mousa Al-Taamari,67062,Montpellier HSC,1213748,20835,2024-08-18,Ligue 1,M,90,15286,Mousa Al-Taamari,1213748,multiple_teams_review,high
+api_football,15286,Mousa Al-Taamari,67062,Montpellier HSC,1213860,20942,2024-12-01,Ligue 1,M,90,15286,Mousa Al-Taamari,1213860,multiple_teams_review,high
+api_football,15286,Mousa Al-Taamari,67062,Montpellier HSC,1213896,20981,2025-01-12,Ligue 1,M,90,15286,Mousa Al-Taamari,1213896,multiple_teams_review,high
+api_football,15286,Mousa Al-Taamari,66437,Stade Rennais FC 1901,1213998,21080,2025-04-06,Ligue 1,F,10,15286,Mousa Al-Taamari,1213998,multiple_teams_review,high
+api_football,15286,Mousa Al-Taamari,66437,Stade Rennais FC 1901,1214032,21111,2025-05-03,Ligue 1,F,23,15286,Mousa Al-Taamari,1214032,multiple_teams_review,high
+api_football,15745,Mads Roerslev,17353,Brentford FC,1208042,13036,2024-08-31,Premier League,D,51,15745,Mads Roerslev,1208042,multiple_teams_review,high
+api_football,15745,Mads Roerslev,17353,Brentford FC,1208073,13067,2024-09-28,Premier League,D,,15745,Mads Roerslev,1208073,multiple_teams_review,high
+api_football,15745,Mads Roerslev,17353,Brentford FC,1208224,13215,2025-01-14,Premier League,D,87,15745,Mads Roerslev,1208224,multiple_teams_review,high
+api_football,15745,Mads Roerslev,2295,VfL Wolfsburg,1224160,14316,2025-02-08,Bundesliga,D,,15745,Mads Roerslev,1224160,multiple_teams_review,high
+api_football,15745,Mads Roerslev,2295,VfL Wolfsburg,1224224,14386,2025-04-06,Bundesliga,D,,15745,Mads Roerslev,1224224,multiple_teams_review,high
+api_football,15745,Mads Roerslev,2295,VfL Wolfsburg,1224268,14423,2025-05-09,Bundesliga,D,29,15745,Mads Roerslev,1224268,multiple_teams_review,high
+api_football,18967,Leo Østigård,66437,Stade Rennais FC 1901,1213828,20917,2024-11-03,Ligue 1,D,90,18967,Leo Østigård,1213828,multiple_teams_review,high
+api_football,18967,Leo Østigård,66437,Stade Rennais FC 1901,1213873,20961,2024-12-15,Ligue 1,D,90,18967,Leo Østigård,1213873,multiple_teams_review,high
+api_football,18967,Leo Østigård,66437,Stade Rennais FC 1901,1213908,20986,2025-01-18,Ligue 1,D,65,18967,Leo Østigård,1213908,multiple_teams_review,high
+api_football,18967,Leo Østigård,16744,TSG 1899 Hoffenheim,1224213,14373,2025-03-29,Bundesliga,D,90,18967,Leo Østigård,1224213,multiple_teams_review,high
+api_football,18967,Leo Østigård,16744,TSG 1899 Hoffenheim,1224268,14423,2025-05-09,Bundesliga,D,90,18967,Leo Østigård,1224268,multiple_teams_review,high
+api_football,18967,Leo Østigård,16744,TSG 1899 Hoffenheim,1224274,14434,2025-05-17,Bundesliga,D,90,18967,Leo Østigård,1224274,multiple_teams_review,high
+api_football,19070,Max Aarons,3,AFC Bournemouth,1208153,13154,2024-12-05,Premier League,D,,19070,Max Aarons,1208153,multiple_teams_review,high
+api_football,19070,Max Aarons,770,Valencia CF,1208753,13681,2025-03-30,Liga,D,,19070,Max Aarons,1208753,multiple_teams_review,high
+api_football,19070,Max Aarons,770,Valencia CF,1208792,13728,2025-05-03,Liga,D,,19070,Max Aarons,1208792,multiple_teams_review,high
+api_football,19071,Emiliano Buendía,14493,Aston Villa FC,1208061,13056,2024-09-21,Premier League,M,1,19071,Emiliano Buendía,1208061,multiple_teams_review,high
+api_football,19071,Emiliano Buendía,14493,Aston Villa FC,1208199,13187,2024-12-26,Premier League,M,10,19071,Emiliano Buendía,1208199,multiple_teams_review,high
+api_football,19071,Emiliano Buendía,14493,Aston Villa FC,1208203,13200,2024-12-30,Premier League,M,,19071,Emiliano Buendía,1208203,multiple_teams_review,high
+api_football,19071,Emiliano Buendía,16758,Bayer 04 Leverkusen,1224160,14316,2025-02-08,Bundesliga,M,15,19071,Emiliano Buendía,1224160,multiple_teams_review,high
+api_football,19071,Emiliano Buendía,16758,Bayer 04 Leverkusen,1224164,14329,2025-02-15,Bundesliga,M,,19071,Emiliano Buendía,1224164,multiple_teams_review,high
+api_football,19071,Emiliano Buendía,16758,Bayer 04 Leverkusen,1224184,14348,2025-03-01,Bundesliga,M,10,19071,Emiliano Buendía,1224184,multiple_teams_review,high
+api_football,19071,Emiliano Buendía,16758,Bayer 04 Leverkusen,1224244,14404,2025-04-20,Bundesliga,M,1,19071,Emiliano Buendía,1224244,multiple_teams_review,high
+api_football,19071,Emiliano Buendía,16758,Bayer 04 Leverkusen,1224263,14429,2025-05-11,Bundesliga,M,,19071,Emiliano Buendía,1224263,multiple_teams_review,high
+api_football,19073,Ben Godfrey,15996,Atalanta BC,1223602,13773,2024-08-19,Serie A,D,22,19073,Ben Godfrey,1223602,multiple_teams_review,high
+api_football,19073,Ben Godfrey,15996,Atalanta BC,1223613,13780,2024-08-25,Serie A,D,,19073,Ben Godfrey,1223613,multiple_teams_review,high
+api_football,19073,Ben Godfrey,15996,Atalanta BC,1223735,13904,2024-12-06,Serie A,D,,19073,Ben Godfrey,1223735,multiple_teams_review,high
+api_football,19073,Ben Godfrey,26031,Ipswich Town FC,1208237,13232,2025-01-19,Premier League,D,64,19073,Ben Godfrey,1208237,multiple_teams_review,high
+api_football,19073,Ben Godfrey,26031,Ipswich Town FC,1208359,13349,2025-04-26,Premier League,D,50,19073,Ben Godfrey,1208359,multiple_teams_review,high
+api_football,19073,Ben Godfrey,26031,Ipswich Town FC,1208390,13380,2025-05-18,Premier League,D,,19073,Ben Godfrey,1208390,multiple_teams_review,high
+api_football,19143,Sam Johnstone,14463,Crystal Palace FC,1208034,13026,2024-08-24,Premier League,G,,19143,Sam Johnstone,1208034,multiple_teams_review,high
+api_football,19143,Sam Johnstone,14474,Wolverhampton Wanderers FC,1208060,13054,2024-09-15,Premier League,G,90,19143,Sam Johnstone,1208060,multiple_teams_review,high
+api_football,19143,Sam Johnstone,14474,Wolverhampton Wanderers FC,1208061,13056,2024-09-21,Premier League,G,90,19143,Sam Johnstone,1208061,multiple_teams_review,high
+api_football,19143,Sam Johnstone,14474,Wolverhampton Wanderers FC,1208328,13316,2025-04-05,Premier League,G,,19143,Sam Johnstone,1208328,multiple_teams_review,high
+api_football,19263,Lloyd Kelly,14468,Newcastle United FC,1208060,13054,2024-09-15,Premier League,D,12,19263,Lloyd Kelly,1208060,multiple_teams_review,high
+api_football,19263,Lloyd Kelly,14468,Newcastle United FC,1208129,13122,2024-11-10,Premier League,D,,19263,Lloyd Kelly,1208129,multiple_teams_review,high
+api_football,19263,Lloyd Kelly,14468,Newcastle United FC,1208188,13176,2024-12-21,Premier League,D,,19263,Lloyd Kelly,1208188,multiple_teams_review,high
+api_football,19263,Lloyd Kelly,14468,Newcastle United FC,1208199,13187,2024-12-26,Premier League,D,,19263,Lloyd Kelly,1208199,multiple_teams_review,high
+api_football,19263,Lloyd Kelly,14468,Newcastle United FC,1208240,13224,2025-01-18,Premier League,D,,19263,Lloyd Kelly,1208240,multiple_teams_review,high
+api_football,19263,Lloyd Kelly,15991,Juventus FC,1223870,14043,2025-03-09,Serie A,D,90,19263,Lloyd Kelly,1223870,multiple_teams_review,high
+api_football,19263,Lloyd Kelly,15991,Juventus FC,1223974,15906,2025-05-25,Serie A,D,90,19263,Lloyd Kelly,1223974,multiple_teams_review,high
+api_football,21104,Randal Kolo Muani,66454,Paris Saint-Germain FC,1213754,20830,2024-08-16,Ligue 1,F,70,21104,Randal Kolo Muani,1213754,multiple_teams_review,high
+api_football,21104,Randal Kolo Muani,66454,Paris Saint-Germain FC,1213802,20892,2024-10-06,Ligue 1,F,45,21104,Randal Kolo Muani,1213802,multiple_teams_review,high
+api_football,21104,Randal Kolo Muani,66454,Paris Saint-Germain FC,1213846,20930,2024-11-22,Ligue 1,F,9,21104,Randal Kolo Muani,1213846,multiple_teams_review,high
+api_football,21104,Randal Kolo Muani,15991,Juventus FC,1223870,14043,2025-03-09,Serie A,F,75,21104,Randal Kolo Muani,1223870,multiple_teams_review,high
+api_football,21104,Randal Kolo Muani,15991,Juventus FC,1223935,14113,2025-05-04,Serie A,F,87,21104,Randal Kolo Muani,1223935,multiple_teams_review,high
+api_football,21104,Randal Kolo Muani,15991,Juventus FC,1223974,15906,2025-05-25,Serie A,F,76,21104,Randal Kolo Muani,1223974,multiple_teams_review,high
+api_football,21153,Baptiste Santamaria,66437,Stade Rennais FC 1901,1213775,20861,2024-09-15,Ligue 1,M,90,21153,Baptiste Santamaria,1213775,multiple_teams_review,high
+api_football,21153,Baptiste Santamaria,66437,Stade Rennais FC 1901,1213828,20917,2024-11-03,Ligue 1,M,45,21153,Baptiste Santamaria,1213828,multiple_teams_review,high
+api_football,21153,Baptiste Santamaria,66437,Stade Rennais FC 1901,1213873,20961,2024-12-15,Ligue 1,M,,21153,Baptiste Santamaria,1213873,multiple_teams_review,high
+api_football,21153,Baptiste Santamaria,66443,OGC Nice,1213924,21005,2025-02-02,Ligue 1,M,90,21153,Baptiste Santamaria,1213924,multiple_teams_review,high
+api_football,21153,Baptiste Santamaria,66443,OGC Nice,1213973,21055,2025-03-14,Ligue 1,M,68,21153,Baptiste Santamaria,1213973,multiple_teams_review,high
+api_football,21153,Baptiste Santamaria,66443,OGC Nice,1213989,21067,2025-03-29,Ligue 1,M,82,21153,Baptiste Santamaria,1213989,multiple_teams_review,high
+api_football,21628,Brice Samba,66439,Racing Club de Lens,1213820,20905,2024-10-26,Ligue 1,G,90,21628,Brice Samba,1213820,multiple_teams_review,high
+api_football,21628,Brice Samba,66437,Stade Rennais FC 1901,1213908,20986,2025-01-18,Ligue 1,G,90,21628,Brice Samba,1213908,multiple_teams_review,high
+api_football,21628,Brice Samba,66437,Stade Rennais FC 1901,1213998,21080,2025-04-06,Ligue 1,G,90,21628,Brice Samba,1213998,multiple_teams_review,high
+api_football,21628,Brice Samba,66437,Stade Rennais FC 1901,1214032,21111,2025-05-03,Ligue 1,G,90,21628,Brice Samba,1214032,multiple_teams_review,high
+api_football,21998,Axel Disasi,11,Chelsea FC,1208171,13162,2024-12-08,Premier League,D,,21998,Axel Disasi,1208171,multiple_teams_review,high
+api_football,21998,Axel Disasi,11,Chelsea FC,1208216,13206,2025-01-04,Premier League,D,,21998,Axel Disasi,1208216,multiple_teams_review,high
+api_football,21998,Axel Disasi,11,Chelsea FC,1208249,13239,2025-01-25,Premier League,D,,21998,Axel Disasi,1208249,multiple_teams_review,high
+api_football,21998,Axel Disasi,14493,Aston Villa FC,1208289,13277,2025-02-25,Premier League,D,90,21998,Axel Disasi,1208289,multiple_teams_review,high
+api_football,22097,Arnaud Nordin,67062,Montpellier HSC,1213748,20835,2024-08-18,Ligue 1,M,88,22097,Arnaud Nordin,1213748,multiple_teams_review,high
+api_football,22097,Arnaud Nordin,67062,Montpellier HSC,1213775,20861,2024-09-15,Ligue 1,M,90,22097,Arnaud Nordin,1213775,multiple_teams_review,high
+api_football,22097,Arnaud Nordin,67062,Montpellier HSC,1213860,20942,2024-12-01,Ligue 1,M,90,22097,Arnaud Nordin,1213860,multiple_teams_review,high
+api_football,22097,Arnaud Nordin,67062,Montpellier HSC,1213896,20981,2025-01-12,Ligue 1,F,45,22097,Arnaud Nordin,1213896,multiple_teams_review,high
+api_football,22097,Arnaud Nordin,2283,1. FSV Mainz 05,1224242,14398,2025-04-19,Bundesliga,F,1,22097,Arnaud Nordin,1224242,multiple_teams_review,high
+api_football,22229,Jonathan Ikoné,1529,ACF Fiorentina,1223715,13888,2024-11-24,Serie A,M,24,22229,Jonathan Ikoné,1223715,multiple_teams_review,high
+api_football,22229,Jonathan Ikoné,27548,Como 1907,1223906,14082,2025-04-13,Serie A,F,71,22229,Jonathan Ikoné,1223906,multiple_teams_review,high
+api_football,22229,Jonathan Ikoné,27548,Como 1907,1223967,15897,2025-05-23,Serie A,F,9,22229,Jonathan Ikoné,1223967,multiple_teams_review,high
+api_football,24807,Salih Özcan,2295,VfL Wolfsburg,1224016,14174,2024-09-28,Bundesliga,M,13,24807,Salih Özcan,1224016,multiple_teams_review,high
+api_football,24807,Salih Özcan,2295,VfL Wolfsburg,1224112,14271,2025-01-11,Bundesliga,M,,24807,Salih Özcan,1224112,multiple_teams_review,high
+api_football,24807,Salih Özcan,2293,Borussia Dortmund,1224150,14307,2025-02-01,Bundesliga,M,19,24807,Salih Özcan,1224150,multiple_teams_review,high
+api_football,24807,Salih Özcan,2293,Borussia Dortmund,1224193,14354,2025-03-08,Bundesliga,M,90,24807,Salih Özcan,1224193,multiple_teams_review,high
+api_football,24807,Salih Özcan,2293,Borussia Dortmund,1224221,14381,2025-04-05,Bundesliga,M,29,24807,Salih Özcan,1224221,multiple_teams_review,high
+api_football,24807,Salih Özcan,2293,Borussia Dortmund,1224263,14429,2025-05-11,Bundesliga,M,8,24807,Salih Özcan,1224263,multiple_teams_review,high
+api_football,24842,Lennard Maloney,25422,1. FC Heidenheim 1846,1224036,14194,2024-10-19,Bundesliga,M,90,24842,Lennard Maloney,1224036,multiple_teams_review,high
+api_football,24842,Lennard Maloney,25422,1. FC Heidenheim 1846,1224065,14226,2024-11-23,Bundesliga,M,84,24842,Lennard Maloney,1224065,multiple_teams_review,high
+api_football,24842,Lennard Maloney,25422,1. FC Heidenheim 1846,1224076,14242,2024-12-01,Bundesliga,D,55,24842,Lennard Maloney,1224076,multiple_teams_review,high
+api_football,24842,Lennard Maloney,2283,1. FSV Mainz 05,1224242,14398,2025-04-19,Bundesliga,M,,24842,Lennard Maloney,1224242,multiple_teams_review,high
+api_football,25917,Ridle Baku,2295,VfL Wolfsburg,1224016,14174,2024-09-28,Bundesliga,M,25,25917,Ridle Baku,1224016,multiple_teams_review,high
+api_football,25917,Ridle Baku,5190,RB Leipzig,1224156,14323,2025-02-09,Bundesliga,M,90,25917,Ridle Baku,1224156,multiple_teams_review,high
+api_football,25917,Ridle Baku,5190,RB Leipzig,1224248,14411,2025-04-26,Bundesliga,M,90,25917,Ridle Baku,1224248,multiple_teams_review,high
+api_football,26845,Anastasios Douvikas,15222,RC Celta de Vigo,1208643,13557,2024-12-14,Liga,F,,26845,Anastasios Douvikas,1208643,multiple_teams_review,high
+api_football,26845,Anastasios Douvikas,15222,RC Celta de Vigo,1208678,13604,2025-01-27,Liga,F,27,26845,Anastasios Douvikas,1208678,multiple_teams_review,high
+api_football,26845,Anastasios Douvikas,27548,Como 1907,1223906,14082,2025-04-13,Serie A,F,90,26845,Anastasios Douvikas,1223906,multiple_teams_review,high
+api_football,26845,Anastasios Douvikas,27548,Como 1907,1223967,15897,2025-05-23,Serie A,F,53,26845,Anastasios Douvikas,1223967,multiple_teams_review,high
+api_football,30396,Cristiano Biraghi,1529,ACF Fiorentina,1223707,13880,2024-11-10,Serie A,D,,30396,Cristiano Biraghi,1223707,multiple_teams_review,high
+api_football,30396,Cristiano Biraghi,1532,Torino FC,1223833,13997,2025-02-08,Serie A,D,19,30396,Cristiano Biraghi,1223833,multiple_teams_review,high
+api_football,30396,Cristiano Biraghi,1532,Torino FC,1223874,14037,2025-03-08,Serie A,D,90,30396,Cristiano Biraghi,1223874,multiple_teams_review,high
+api_football,30396,Cristiano Biraghi,1532,Torino FC,1223906,14082,2025-04-13,Serie A,D,90,30396,Cristiano Biraghi,1223906,multiple_teams_review,high
+api_football,30396,Cristiano Biraghi,1532,Torino FC,1223944,14105,2025-05-02,Serie A,D,89,30396,Cristiano Biraghi,1223944,multiple_teams_review,high
+api_football,30396,Cristiano Biraghi,1532,Torino FC,1223952,14121,2025-05-11,Serie A,D,90,30396,Cristiano Biraghi,1223952,multiple_teams_review,high
+api_football,30418,Pierluigi Gollini,1536,Genoa CFC,1223598,13765,2024-08-17,Serie A,G,90,30418,Pierluigi Gollini,1223598,multiple_teams_review,high
+api_football,30418,Pierluigi Gollini,1522,AS Roma,1223929,14098,2025-04-27,Serie A,G,,30418,Pierluigi Gollini,1223929,multiple_teams_review,high
+api_football,31219,Alessio Zerbin,1540,SSC Napoli,1223791,13958,2025-01-12,Serie A,F,1,31219,Alessio Zerbin,1223791,multiple_teams_review,high
+api_football,31219,Alessio Zerbin,18888,Venezia FC,1223838,14013,2025-02-17,Serie A,M,90,31219,Alessio Zerbin,1223838,multiple_teams_review,high
+api_football,31219,Alessio Zerbin,18888,Venezia FC,1223944,14105,2025-05-02,Serie A,M,90,31219,Alessio Zerbin,1223944,multiple_teams_review,high
+api_football,31219,Alessio Zerbin,18888,Venezia FC,1223974,15906,2025-05-25,Serie A,M,90,31219,Alessio Zerbin,1223974,multiple_teams_review,high
+api_football,31406,Umar Sadiq,15230,Real Sociedad de Fútbol,1208578,13488,2024-10-19,Liga,F,,31406,Umar Sadiq,1208578,multiple_teams_review,high
+api_football,31406,Umar Sadiq,15230,Real Sociedad de Fútbol,1208590,13503,2024-10-27,Liga,F,20,31406,Umar Sadiq,1208590,multiple_teams_review,high
+api_football,31406,Umar Sadiq,770,Valencia CF,1208659,13581,2025-01-11,Liga,F,21,31406,Umar Sadiq,1208659,multiple_teams_review,high
+api_football,31406,Umar Sadiq,770,Valencia CF,1208753,13681,2025-03-30,Liga,F,75,31406,Umar Sadiq,1208753,multiple_teams_review,high
+api_football,31406,Umar Sadiq,770,Valencia CF,1208792,13728,2025-05-03,Liga,F,17,31406,Umar Sadiq,1208792,multiple_teams_review,high
+api_football,31507,Riccardo Sottil,1529,ACF Fiorentina,1223707,13880,2024-11-10,Serie A,M,83,31507,Riccardo Sottil,1223707,multiple_teams_review,high
+api_football,31507,Riccardo Sottil,1529,ACF Fiorentina,1223715,13888,2024-11-24,Serie A,F,34,31507,Riccardo Sottil,1223715,multiple_teams_review,high
+api_football,31507,Riccardo Sottil,1529,ACF Fiorentina,1223818,13989,2025-02-02,Serie A,F,,31507,Riccardo Sottil,1223818,multiple_teams_review,high
+api_football,31507,Riccardo Sottil,1530,AC Milan,1223920,14090,2025-04-20,Serie A,F,15,31507,Riccardo Sottil,1223920,multiple_teams_review,high
+api_football,31521,Alessandro Vogliacco,1536,Genoa CFC,1223598,13765,2024-08-17,Serie A,D,60,31521,Alessandro Vogliacco,1223598,multiple_teams_review,high
+api_football,31521,Alessandro Vogliacco,1536,Genoa CFC,1223668,13836,2024-10-19,Serie A,D,,31521,Alessandro Vogliacco,1223668,multiple_teams_review,high
+api_football,31521,Alessandro Vogliacco,1536,Genoa CFC,1223679,13850,2024-10-27,Serie A,D,90,31521,Alessandro Vogliacco,1223679,multiple_teams_review,high
+api_football,31521,Alessandro Vogliacco,10207,Parma Calcio 1913,1223864,14028,2025-03-01,Serie A,D,,31521,Alessandro Vogliacco,1223864,multiple_teams_review,high
+api_football,31521,Alessandro Vogliacco,10207,Parma Calcio 1913,1223874,14037,2025-03-08,Serie A,D,90,31521,Alessandro Vogliacco,1223874,multiple_teams_review,high
+api_football,31521,Alessandro Vogliacco,10207,Parma Calcio 1913,1223902,14067,2025-04-05,Serie A,D,90,31521,Alessandro Vogliacco,1223902,multiple_teams_review,high
+api_football,31615,Gaetano Castrovilli,16000,SS Lazio,1223630,13804,2024-09-16,Serie A,M,24,31615,Gaetano Castrovilli,1223630,multiple_teams_review,high
+api_football,31615,Gaetano Castrovilli,16000,SS Lazio,1223653,13819,2024-09-29,Serie A,M,,31615,Gaetano Castrovilli,1223653,multiple_teams_review,high
+api_football,31615,Gaetano Castrovilli,16000,SS Lazio,1223679,13850,2024-10-27,Serie A,M,11,31615,Gaetano Castrovilli,1223679,multiple_teams_review,high
+api_football,31615,Gaetano Castrovilli,16000,SS Lazio,1223699,13873,2024-11-04,Serie A,M,,31615,Gaetano Castrovilli,1223699,multiple_teams_review,high
+api_football,31615,Gaetano Castrovilli,21771,AC Monza,1223885,14059,2025-03-30,Serie A,M,60,31615,Gaetano Castrovilli,1223885,multiple_teams_review,high
+api_football,31692,Milan Đurić,21771,AC Monza,1223642,13811,2024-09-22,Serie A,F,81,31692,Milan Đurić,1223642,multiple_teams_review,high
+api_football,31692,Milan Đurić,21771,AC Monza,1223700,13866,2024-11-02,Serie A,F,78,31692,Milan Đurić,1223700,multiple_teams_review,high
+api_football,31692,Milan Đurić,21771,AC Monza,1223741,13912,2024-12-09,Serie A,F,90,31692,Milan Đurić,1223741,multiple_teams_review,high
+api_football,31692,Milan Đurić,10207,Parma Calcio 1913,1223902,14067,2025-04-05,Serie A,F,,31692,Milan Đurić,1223902,multiple_teams_review,high
+api_football,32893,Hiroki Ito,16741,FC Bayern München,1224164,14329,2025-02-15,Bundesliga,D,68,32893,Hiroki Ito,1224164,formatting_variants,low
+api_football,32893,Hiroki Itō,16741,FC Bayern München,1224182,14342,2025-02-28,Bundesliga,D,11,32893,Hiroki Itō,1224182,formatting_variants,low
+api_football,37639,Siebe Van Der Heyden,12335,RCD Mallorca,1208661,13542,2024-12-03,Liga,D,,37639,Siebe Van Der Heyden,1208661,multiple_teams_review,high
+api_football,37639,Siebe Van Der Heyden,12335,RCD Mallorca,1208679,13596,2025-01-25,Liga,D,,37639,Siebe Van Der Heyden,1208679,multiple_teams_review,high
+api_football,37639,Siebe Van Der Heyden,28285,FC St. Pauli 1910,1224156,14323,2025-02-09,Bundesliga,M,57,37639,Siebe Van Der Heyden,1224156,multiple_teams_review,high
+api_football,37639,Siebe Van Der Heyden,28285,FC St. Pauli 1910,1224235,14392,2025-04-12,Bundesliga,D,26,37639,Siebe Van Der Heyden,1224235,multiple_teams_review,high
+api_football,37639,Siebe Van Der Heyden,28285,FC St. Pauli 1910,1224244,14404,2025-04-20,Bundesliga,D,90,37639,Siebe Van Der Heyden,1224244,multiple_teams_review,high
+api_football,42006,Mutassim Al Musrati,66441,AS Monaco FC,1213932,21011,2025-02-07,Ligue 1,M,28,42006,Mutassim Al Musrati,1213932,formatting_variants,low
+api_football,42006,Mutassim Al-Musrati,66441,AS Monaco FC,1213989,21067,2025-03-29,Ligue 1,M,9,42006,Mutassim Al-Musrati,1213989,formatting_variants,low
+api_football,46792,Pablo Marí,21771,AC Monza,1223642,13811,2024-09-22,Serie A,D,90,46792,Pablo Marí,1223642,multiple_teams_review,high
+api_football,46792,Pablo Marí,21771,AC Monza,1223700,13866,2024-11-02,Serie A,D,90,46792,Pablo Marí,1223700,multiple_teams_review,high
+api_football,46792,Pablo Marí,21771,AC Monza,1223741,13912,2024-12-09,Serie A,D,90,46792,Pablo Marí,1223741,multiple_teams_review,high
+api_football,46792,Pablo Marí,1529,ACF Fiorentina,1223848,14020,2025-02-23,Serie A,D,18,46792,Pablo Marí,1223848,multiple_teams_review,high
+api_football,46792,Pablo Marí,1529,ACF Fiorentina,1223956,14127,2025-05-18,Serie A,D,90,46792,Pablo Marí,1223956,multiple_teams_review,high
+api_football,47320,Juanmi,15228,Real Betis Balompié,1212917,13472,2024-09-29,Liga,F,,47320,Juanmi,1212917,multiple_teams_review,high
+api_football,47320,Juanmi,15228,Real Betis Balompié,1208593,13511,2024-11-03,Liga,F,,47320,Juanmi,1208593,multiple_teams_review,high
+api_football,47320,Juanmi,15228,Real Betis Balompié,1208673,13588,2025-01-18,Liga,F,,47320,Juanmi,1208673,multiple_teams_review,high
+api_football,47320,Juanmi,15228,Real Betis Balompié,1208679,13596,2025-01-25,Liga,F,25,47320,Juanmi,1208679,multiple_teams_review,high
+api_football,47320,Juanmi,764,Getafe CF,1208725,13650,2025-03-02,Liga,F,34,47320,Juanmi,1208725,multiple_teams_review,high
+api_football,47320,Juanmi,764,Getafe CF,1212941,13704,2025-04-18,Liga,F,18,47320,Juanmi,1212941,multiple_teams_review,high
+api_football,48119,Odilon Kossounou,16758,Bayer 04 Leverkusen,1223975,14135,2024-08-23,Bundesliga,D,,48119,Odilon Kossounou,1223975,multiple_teams_review,high
+api_football,48119,Odilon Kossounou,15996,Atalanta BC,1223735,13904,2024-12-06,Serie A,D,14,48119,Odilon Kossounou,1223735,multiple_teams_review,high
+api_football,48119,Odilon Kossounou,15996,Atalanta BC,1223793,13952,2025-01-11,Serie A,D,45,48119,Odilon Kossounou,1223793,multiple_teams_review,high
+api_football,48119,Odilon Kossounou,15996,Atalanta BC,1223920,14090,2025-04-20,Serie A,D,31,48119,Odilon Kossounou,1223920,multiple_teams_review,high
+api_football,48389,Noah Okafor,1530,AC Milan,1223700,13866,2024-11-02,Serie A,M,63,48389,Noah Okafor,1223700,multiple_teams_review,high
+api_football,48389,Noah Okafor,1530,AC Milan,1223735,13904,2024-12-06,Serie A,F,,48389,Noah Okafor,1223735,multiple_teams_review,high
+api_football,48389,Noah Okafor,1540,SSC Napoli,1223896,14074,2025-04-07,Serie A,F,,48389,Noah Okafor,1223896,multiple_teams_review,high
+api_football,48471,Ruben Vargas,2289,FC Augsburg,1223997,14160,2024-09-15,Bundesliga,F,62,48471,Ruben Vargas,1223997,multiple_teams_review,high
+api_football,48471,Ruben Vargas,762,Sevilla FC,1208659,13581,2025-01-11,Liga,M,21,48471,Ruben Vargas,1208659,multiple_teams_review,high
+api_football,48574,Cedric Zesiger,2295,VfL Wolfsburg,1224016,14174,2024-09-28,Bundesliga,D,90,48574,Cedric Zesiger,1224016,multiple_teams_review,high
+api_football,48574,Cedric Zesiger,2295,VfL Wolfsburg,1224112,14271,2025-01-11,Bundesliga,D,,48574,Cedric Zesiger,1224112,multiple_teams_review,high
+api_football,48574,Cedric Zesiger,2289,FC Augsburg,1224180,14335,2025-02-22,Bundesliga,D,58,48574,Cedric Zesiger,1224180,multiple_teams_review,high
+api_football,48574,Cedric Zesiger,2289,FC Augsburg,1224193,14354,2025-03-08,Bundesliga,D,90,48574,Cedric Zesiger,1224193,multiple_teams_review,high
+api_football,48574,Cedric Zesiger,2289,FC Augsburg,1224213,14373,2025-03-29,Bundesliga,D,90,48574,Cedric Zesiger,1224213,multiple_teams_review,high
+api_football,50054,Simone Scuffet,4428,Cagliari Calcio,1223621,13788,2024-08-31,Serie A,G,90,50054,Simone Scuffet,1223621,multiple_teams_review,high
+api_football,50054,Simone Scuffet,4428,Cagliari Calcio,1223665,13842,2024-10-20,Serie A,G,90,50054,Simone Scuffet,1223665,multiple_teams_review,high
+api_football,50054,Simone Scuffet,4428,Cagliari Calcio,1223699,13873,2024-11-04,Serie A,G,90,50054,Simone Scuffet,1223699,multiple_teams_review,high
+api_football,50054,Simone Scuffet,4428,Cagliari Calcio,1223766,13935,2024-12-28,Serie A,G,90,50054,Simone Scuffet,1223766,multiple_teams_review,high
+api_football,50054,Simone Scuffet,1540,SSC Napoli,1223791,13958,2025-01-12,Serie A,G,,50054,Simone Scuffet,1223791,multiple_teams_review,high
+api_football,50054,Simone Scuffet,1540,SSC Napoli,1223795,13966,2025-01-18,Serie A,G,,50054,Simone Scuffet,1223795,multiple_teams_review,high
+api_football,50054,Simone Scuffet,1540,SSC Napoli,1223896,14074,2025-04-07,Serie A,G,90,50054,Simone Scuffet,1223896,multiple_teams_review,high
+api_football,51016,Tajon Buchanan,16001,FC Internazionale Milano,1223766,13935,2024-12-28,Serie A,M,,51016,Tajon Buchanan,1223766,multiple_teams_review,high
+api_football,51016,Tajon Buchanan,778,Villarreal CF,1208744,13666,2025-03-15,Liga,M,64,51016,Tajon Buchanan,1208744,multiple_teams_review,high
+api_football,64256,Andy Pelmard,13108,US Lecce,1223602,13773,2024-08-19,Serie A,D,,64256,Andy Pelmard,1223602,multiple_teams_review,high
+api_football,64256,Andy Pelmard,13108,US Lecce,1223621,13788,2024-08-31,Serie A,D,,64256,Andy Pelmard,1223621,multiple_teams_review,high
+api_football,64256,Andy Pelmard,13108,US Lecce,1223664,13827,2024-10-05,Serie A,D,,64256,Andy Pelmard,1223664,multiple_teams_review,high
+api_football,64256,Andy Pelmard,768,UD Las Palmas,1208792,13728,2025-05-03,Liga,D,,64256,Andy Pelmard,1208792,multiple_teams_review,high
+api_football,64256,Andy Pelmard,768,UD Las Palmas,1208806,13735,2025-05-09,Liga,D,,64256,Andy Pelmard,1208806,multiple_teams_review,high
+api_football,70747,Julio Enciso,14475,Brighton & Hove Albion FC,1208203,13200,2024-12-30,Premier League,M,58,70747,Julio Enciso,1208203,multiple_teams_review,high
+api_football,70747,Julio Enciso,26031,Ipswich Town FC,1208328,13316,2025-04-05,Premier League,M,90,70747,Julio Enciso,1208328,multiple_teams_review,high
+api_football,70747,Julio Enciso,26031,Ipswich Town FC,1208359,13349,2025-04-26,Premier League,F,71,70747,Julio Enciso,1208359,multiple_teams_review,high
+api_football,70747,Julio Enciso,26031,Ipswich Town FC,1208390,13380,2025-05-18,Premier League,M,71,70747,Julio Enciso,1208390,multiple_teams_review,high
+api_football,81573,Omar Marmoush,2296,Eintracht Frankfurt,1223977,14141,2024-08-24,Bundesliga,M,69,81573,Omar Marmoush,1223977,multiple_teams_review,high
+api_football,81573,Omar Marmoush,2296,Eintracht Frankfurt,1224056,14223,2024-11-10,Bundesliga,F,90,81573,Omar Marmoush,1224056,multiple_teams_review,high
+api_football,81573,Omar Marmoush,2296,Eintracht Frankfurt,1224076,14242,2024-12-01,Bundesliga,F,90,81573,Omar Marmoush,1224076,multiple_teams_review,high
+api_football,81573,Omar Marmoush,2296,Eintracht Frankfurt,1224092,14260,2024-12-15,Bundesliga,F,90,81573,Omar Marmoush,1224092,multiple_teams_review,high
+api_football,81573,Omar Marmoush,14496,Manchester City FC,1208249,13239,2025-01-25,Premier League,F,74,81573,Omar Marmoush,1208249,multiple_teams_review,high
+api_football,81573,Omar Marmoush,14496,Manchester City FC,1208299,13286,2025-03-08,Premier League,F,21,81573,Omar Marmoush,1208299,multiple_teams_review,high
+api_football,81573,Omar Marmoush,14496,Manchester City FC,1208338,13324,2025-04-12,Premier League,M,82,81573,Omar Marmoush,1208338,multiple_teams_review,high
+api_football,81573,Omar Marmoush,14496,Manchester City FC,1208371,13355,2025-05-02,Premier League,M,83,81573,Omar Marmoush,1208371,multiple_teams_review,high
+api_football,85041,Amine Gouiri,66437,Stade Rennais FC 1901,1213775,20861,2024-09-15,Ligue 1,F,22,85041,Amine Gouiri,1213775,multiple_teams_review,high
+api_football,85041,Amine Gouiri,66437,Stade Rennais FC 1901,1213828,20917,2024-11-03,Ligue 1,F,45,85041,Amine Gouiri,1213828,multiple_teams_review,high
+api_football,85041,Amine Gouiri,66437,Stade Rennais FC 1901,1213873,20961,2024-12-15,Ligue 1,F,15,85041,Amine Gouiri,1213873,multiple_teams_review,high
+api_football,85041,Amine Gouiri,66437,Stade Rennais FC 1901,1213908,20986,2025-01-18,Ligue 1,F,32,85041,Amine Gouiri,1213908,multiple_teams_review,high
+api_football,85041,Amine Gouiri,66438,Olympique de Marseille,1213971,21049,2025-03-08,Ligue 1,F,90,85041,Amine Gouiri,1213971,multiple_teams_review,high
+api_football,85041,Amine Gouiri,66438,Olympique de Marseille,1214027,21117,2025-05-04,Ligue 1,F,90,85041,Amine Gouiri,1214027,multiple_teams_review,high
+api_football,107153,Kike Pérez,15229,Real Valladolid CF,1212910,13403,2024-08-19,Liga,M,82,107153,Kike Pérez,1212910,multiple_teams_review,high
+api_football,107153,Kike Pérez,15229,Real Valladolid CF,1208562,13465,2024-09-27,Liga,M,65,107153,Kike Pérez,1208562,multiple_teams_review,high
+api_football,107153,Kike Pérez,15229,Real Valladolid CF,1208591,13496,2024-10-26,Liga,M,11,107153,Kike Pérez,1208591,multiple_teams_review,high
+api_football,107153,Kike Pérez,18888,Venezia FC,1223838,14013,2025-02-17,Serie A,M,83,107153,Kike Pérez,1223838,multiple_teams_review,high
+api_football,107153,Kike Pérez,18888,Venezia FC,1223944,14105,2025-05-02,Serie A,M,57,107153,Kike Pérez,1223944,multiple_teams_review,high
+api_football,107153,Kike Pérez,18888,Venezia FC,1223974,15906,2025-05-25,Serie A,M,22,107153,Kike Pérez,1223974,multiple_teams_review,high
+api_football,122468,Saul Coco,1532,Torino FC,1223613,13780,2024-08-25,Serie A,D,90,122468,Saul Coco,1223613,formatting_variants,low
+api_football,122468,Saul Coco,1532,Torino FC,1223653,13819,2024-09-29,Serie A,D,90,122468,Saul Coco,1223653,formatting_variants,low
+api_football,122468,Saul Coco,1532,Torino FC,1223665,13842,2024-10-20,Serie A,D,90,122468,Saul Coco,1223665,formatting_variants,low
+api_football,122468,Saul Coco,1532,Torino FC,1223833,13997,2025-02-08,Serie A,D,90,122468,Saul Coco,1223833,formatting_variants,low
+api_football,122468,Saul Coco,1532,Torino FC,1223874,14037,2025-03-08,Serie A,D,90,122468,Saul Coco,1223874,formatting_variants,low
+api_football,122468,Saúl Coco,1532,Torino FC,1223906,14082,2025-04-13,Serie A,D,80,122468,Saúl Coco,1223906,formatting_variants,low
+api_football,122468,Saúl Coco,1532,Torino FC,1223944,14105,2025-05-02,Serie A,D,89,122468,Saúl Coco,1223944,formatting_variants,low
+api_football,122468,Saúl Coco,1532,Torino FC,1223952,14121,2025-05-11,Serie A,D,,122468,Saúl Coco,1223952,formatting_variants,low
+api_football,125173,Chukwubuike Adamu,5188,SC Freiburg,1223996,14156,2024-09-14,Bundesliga,F,87,125173,Chukwubuike Adamu,1223996,name_variants_review,medium
+api_football,125173,Chukwubuike Adamu,5188,SC Freiburg,1224062,14216,2024-11-08,Bundesliga,F,76,125173,Chukwubuike Adamu,1224062,name_variants_review,medium
+api_football,125173,Chukwubuike Adamu,5188,SC Freiburg,1224101,14267,2024-12-21,Bundesliga,F,15,125173,Chukwubuike Adamu,1224101,name_variants_review,medium
+api_football,125173,Chukwubuike Adamu,5188,SC Freiburg,1224140,14300,2025-01-25,Bundesliga,F,15,125173,Chukwubuike Adamu,1224140,name_variants_review,medium
+api_football,125173,Junior Adamu,5188,SC Freiburg,1224221,14381,2025-04-05,Bundesliga,F,79,125173,Junior Adamu,1224221,name_variants_review,medium
+api_football,126757,Lilian Brassier,66438,Olympique de Marseille,1213783,20874,2024-09-22,Ligue 1,D,90,126757,Lilian Brassier,1213783,multiple_teams_review,high
+api_football,126757,Lilian Brassier,66438,Olympique de Marseille,1213866,20955,2024-12-08,Ligue 1,D,10,126757,Lilian Brassier,1213866,multiple_teams_review,high
+api_football,126757,Lilian Brassier,66437,Stade Rennais FC 1901,1213998,21080,2025-04-06,Ligue 1,D,90,126757,Lilian Brassier,1213998,multiple_teams_review,high
+api_football,126757,Lilian Brassier,66437,Stade Rennais FC 1901,1214032,21111,2025-05-03,Ligue 1,D,90,126757,Lilian Brassier,1214032,multiple_teams_review,high
+api_football,127631,Valentin Gendrey,13108,US Lecce,1223602,13773,2024-08-19,Serie A,D,90,127631,Valentin Gendrey,1223602,multiple_teams_review,high
+api_football,127631,Valentin Gendrey,16744,TSG 1899 Hoffenheim,1224008,14165,2024-09-21,Bundesliga,D,45,127631,Valentin Gendrey,1224008,multiple_teams_review,high
+api_football,127631,Valentin Gendrey,16744,TSG 1899 Hoffenheim,1224014,14179,2024-09-29,Bundesliga,D,45,127631,Valentin Gendrey,1224014,multiple_teams_review,high
+api_football,127631,Valentin Gendrey,16744,TSG 1899 Hoffenheim,1224051,14210,2024-11-02,Bundesliga,M,85,127631,Valentin Gendrey,1224051,multiple_teams_review,high
+api_football,127631,Valentin Gendrey,16744,TSG 1899 Hoffenheim,1224112,14271,2025-01-11,Bundesliga,D,45,127631,Valentin Gendrey,1224112,multiple_teams_review,high
+api_football,127631,Valentin Gendrey,16744,TSG 1899 Hoffenheim,1224139,14304,2025-01-26,Bundesliga,D,76,127631,Valentin Gendrey,1224139,multiple_teams_review,high
+api_football,127631,Valentin Gendrey,16744,TSG 1899 Hoffenheim,1224213,14373,2025-03-29,Bundesliga,D,29,127631,Valentin Gendrey,1224213,multiple_teams_review,high
+api_football,128338,Woyo Coulibaly,10207,Parma Calcio 1913,1223762,13927,2024-12-22,Serie A,D,90,128338,Woyo Coulibaly,1223762,multiple_teams_review,high
+api_football,128338,Woyo Coulibaly,14470,Leicester City FC,1208257,13246,2025-02-01,Premier League,D,14,128338,Woyo Coulibaly,1208257,multiple_teams_review,high
+api_football,128338,Woyo Coulibaly,14470,Leicester City FC,1208295,13293,2025-03-09,Premier League,D,,128338,Woyo Coulibaly,1208295,multiple_teams_review,high
+api_football,128985,Iker Losada,15228,Real Betis Balompié,1208531,13434,2024-09-13,Liga,M,,128985,Iker Losada,1208531,multiple_teams_review,high
+api_football,128985,Iker Losada,15228,Real Betis Balompié,1212917,13472,2024-09-29,Liga,M,61,128985,Iker Losada,1212917,multiple_teams_review,high
+api_football,128985,Iker Losada,15228,Real Betis Balompié,1208593,13511,2024-11-03,Liga,M,45,128985,Iker Losada,1208593,multiple_teams_review,high
+api_football,128985,Iker Losada,15228,Real Betis Balompié,1208673,13588,2025-01-18,Liga,M,,128985,Iker Losada,1208673,multiple_teams_review,high
+api_football,128985,Iker Losada,15228,Real Betis Balompié,1208679,13596,2025-01-25,Liga,M,,128985,Iker Losada,1208679,multiple_teams_review,high
+api_football,128985,Iker Losada,15222,RC Celta de Vigo,1208711,13635,2025-02-21,Liga,M,10,128985,Iker Losada,1208711,multiple_teams_review,high
+api_football,128985,Iker Losada,15222,RC Celta de Vigo,1212940,13697,2025-04-12,Liga,M,,128985,Iker Losada,1212940,multiple_teams_review,high
+api_football,129681,Anthony Rouault,2297,VfB Stuttgart,1224016,14174,2024-09-28,Bundesliga,D,90,129681,Anthony Rouault,1224016,multiple_teams_review,high
+api_football,129681,Anthony Rouault,2297,VfB Stuttgart,1224056,14223,2024-11-10,Bundesliga,D,75,129681,Anthony Rouault,1224056,multiple_teams_review,high
+api_football,129681,Anthony Rouault,66437,Stade Rennais FC 1901,1213998,21080,2025-04-06,Ligue 1,D,90,129681,Anthony Rouault,1213998,multiple_teams_review,high
+api_football,129681,Anthony Rouault,66437,Stade Rennais FC 1901,1214032,21111,2025-05-03,Ligue 1,D,90,129681,Anthony Rouault,1214032,multiple_teams_review,high
+api_football,134926,Daniel Maldini,21771,AC Monza,1223642,13811,2024-09-22,Serie A,F,71,134926,Daniel Maldini,1223642,multiple_teams_review,high
+api_football,134926,Daniel Maldini,21771,AC Monza,1223700,13866,2024-11-02,Serie A,F,90,134926,Daniel Maldini,1223700,multiple_teams_review,high
+api_football,134926,Daniel Maldini,21771,AC Monza,1223741,13912,2024-12-09,Serie A,F,84,134926,Daniel Maldini,1223741,multiple_teams_review,high
+api_football,134926,Daniel Maldini,21771,AC Monza,1223807,13982,2025-01-27,Serie A,F,68,134926,Daniel Maldini,1223807,multiple_teams_review,high
+api_football,134926,Daniel Maldini,15996,Atalanta BC,1223870,14043,2025-03-09,Serie A,F,,134926,Daniel Maldini,1223870,multiple_teams_review,high
+api_football,134926,Daniel Maldini,15996,Atalanta BC,1223920,14090,2025-04-20,Serie A,F,,134926,Daniel Maldini,1223920,multiple_teams_review,high
+api_football,138804,Matej Kovar,16758,Bayer 04 Leverkusen,1223975,14135,2024-08-23,Bundesliga,G,,138804,Matej Kovar,1223975,formatting_variants,low
+api_football,138804,Matěj Kovář,16758,Bayer 04 Leverkusen,1224065,14226,2024-11-23,Bundesliga,G,,138804,Matěj Kovář,1224065,formatting_variants,low
+api_football,138804,Matěj Kovář,16758,Bayer 04 Leverkusen,1224101,14267,2024-12-21,Bundesliga,G,,138804,Matěj Kovář,1224101,formatting_variants,low
+api_football,138804,Matěj Kovář,16758,Bayer 04 Leverkusen,1224160,14316,2025-02-08,Bundesliga,G,,138804,Matěj Kovář,1224160,formatting_variants,low
+api_football,138804,Matěj Kovář,16758,Bayer 04 Leverkusen,1224164,14329,2025-02-15,Bundesliga,G,,138804,Matěj Kovář,1224164,formatting_variants,low
+api_football,138804,Matěj Kovář,16758,Bayer 04 Leverkusen,1224184,14348,2025-03-01,Bundesliga,G,,138804,Matěj Kovář,1224184,formatting_variants,low
+api_football,138804,Matěj Kovář,16758,Bayer 04 Leverkusen,1224244,14404,2025-04-20,Bundesliga,G,,138804,Matěj Kovář,1224244,formatting_variants,low
+api_football,138804,Matěj Kovář,16758,Bayer 04 Leverkusen,1224263,14429,2025-05-11,Bundesliga,G,,138804,Matěj Kovář,1224263,formatting_variants,low
+api_football,138931,Jaden Philogene-Bidace,14493,Aston Villa FC,1208199,13187,2024-12-26,Premier League,F,,138931,Jaden Philogene-Bidace,1208199,multiple_teams_review,high
+api_football,138931,Jaden Philogene-Bidace,14493,Aston Villa FC,1208203,13200,2024-12-30,Premier League,F,,138931,Jaden Philogene-Bidace,1208203,multiple_teams_review,high
+api_football,138931,Jaden Philogene-Bidace,26031,Ipswich Town FC,1208237,13232,2025-01-19,Premier League,F,26,138931,Jaden Philogene-Bidace,1208237,multiple_teams_review,high
+api_football,138931,Jaden Philogene-Bidace,26031,Ipswich Town FC,1208328,13316,2025-04-05,Premier League,F,9,138931,Jaden Philogene-Bidace,1208328,multiple_teams_review,high
+api_football,139001,Pablo Ibáñez Lumbreras,3654,CA Osasuna,1208547,13449,2024-09-21,Liga,M,1,139001,Pablo Ibáñez Lumbreras,1208547,name_variants_review,medium
+api_football,139001,Pablo Ibáñez Lumbreras,3654,CA Osasuna,1208555,13458,2024-09-24,Liga,M,45,139001,Pablo Ibáñez Lumbreras,1208555,name_variants_review,medium
+api_football,139001,Pablo Ibáñez Lumbreras,3654,CA Osasuna,1208590,13503,2024-10-27,Liga,M,27,139001,Pablo Ibáñez Lumbreras,1208590,name_variants_review,medium
+api_football,139001,Pablo Ibáñez,3654,CA Osasuna,1208686,13612,2025-02-02,Liga,M,,139001,Pablo Ibáñez,1208686,name_variants_review,medium
+api_football,139001,Pablo Ibáñez,3654,CA Osasuna,1208704,13627,2025-02-15,Liga,M,,139001,Pablo Ibáñez,1208704,name_variants_review,medium
+api_football,139001,Pablo Ibáñez,3654,CA Osasuna,1208711,13635,2025-02-21,Liga,M,,139001,Pablo Ibáñez,1208711,name_variants_review,medium
+api_football,139001,Pablo Ibáñez,3654,CA Osasuna,1208729,13673,2025-03-27,Liga,M,90,139001,Pablo Ibáñez,1208729,name_variants_review,medium
+api_football,139001,Pablo Ibáñez,3654,CA Osasuna,1208811,13751,2025-05-15,Liga,M,71,139001,Pablo Ibáñez,1208811,name_variants_review,medium
+api_football,152418,Naouirou Ahamada,14463,Crystal Palace FC,1208034,13026,2024-08-24,Premier League,M,,152418,Naouirou Ahamada,1208034,multiple_teams_review,high
+api_football,152418,Naouirou Ahamada,66437,Stade Rennais FC 1901,1213775,20861,2024-09-15,Ligue 1,M,,152418,Naouirou Ahamada,1213775,multiple_teams_review,high
+api_football,152418,Naouirou Ahamada,66437,Stade Rennais FC 1901,1213873,20961,2024-12-15,Ligue 1,M,,152418,Naouirou Ahamada,1213873,multiple_teams_review,high
+api_football,152418,Naouirou Ahamada,66437,Stade Rennais FC 1901,1213908,20986,2025-01-18,Ligue 1,M,,152418,Naouirou Ahamada,1213908,multiple_teams_review,high
+api_football,162707,Elye Wahi,66438,Olympique de Marseille,1213783,20874,2024-09-22,Ligue 1,F,45,162707,Elye Wahi,1213783,multiple_teams_review,high
+api_football,162707,Elye Wahi,66438,Olympique de Marseille,1213866,20955,2024-12-08,Ligue 1,F,21,162707,Elye Wahi,1213866,multiple_teams_review,high
+api_football,162707,Elye Wahi,2296,Eintracht Frankfurt,1224184,14348,2025-03-01,Bundesliga,F,72,162707,Elye Wahi,1224184,multiple_teams_review,high
+api_football,162707,Elye Wahi,2296,Eintracht Frankfurt,1224248,14411,2025-04-26,Bundesliga,F,15,162707,Elye Wahi,1224248,multiple_teams_review,high
+api_football,180553,Lasse Finn Rieß,2283,1. FSV Mainz 05,1224028,14185,2024-10-05,Bundesliga,G,,180553,Lasse Finn Rieß,1224028,name_variants_review,medium
+api_football,180553,Lasse Finn Rieß,2283,1. FSV Mainz 05,1224043,14198,2024-10-25,Bundesliga,G,,180553,Lasse Finn Rieß,1224043,name_variants_review,medium
+api_football,180553,Lasse Riess,2283,1. FSV Mainz 05,1224097,14253,2024-12-14,Bundesliga,G,,180553,Lasse Riess,1224097,name_variants_review,medium
+api_football,180553,Lasse Riess,2283,1. FSV Mainz 05,1224242,14398,2025-04-19,Bundesliga,G,,180553,Lasse Riess,1224242,name_variants_review,medium
+api_football,182280,Kacper Urbański,15994,Bologna FC 1909,1223642,13811,2024-09-22,Serie A,M,78,182280,Kacper Urbański,1223642,multiple_teams_review,high
+api_football,182280,Kacper Urbański,15994,Bologna FC 1909,1223668,13836,2024-10-19,Serie A,M,,182280,Kacper Urbański,1223668,multiple_teams_review,high
+api_football,182280,Kacper Urbański,21771,AC Monza,1223807,13982,2025-01-27,Serie A,M,90,182280,Kacper Urbański,1223807,multiple_teams_review,high
+api_football,182280,Kacper Urbański,21771,AC Monza,1223885,14059,2025-03-30,Serie A,M,,182280,Kacper Urbański,1223885,multiple_teams_review,high
+api_football,187987,Ramón Terrats,778,Villarreal CF,1208567,13480,2024-10-05,Liga,M,11,187987,Ramón Terrats,1208567,multiple_teams_review,high
+api_football,187987,Ramón Terrats,778,Villarreal CF,1208591,13496,2024-10-26,Liga,M,1,187987,Ramón Terrats,1208591,multiple_teams_review,high
+api_football,187987,Ramón Terrats,764,Getafe CF,1208725,13650,2025-03-02,Liga,M,88,187987,Ramón Terrats,1208725,multiple_teams_review,high
+api_football,187987,Ramón Terrats,764,Getafe CF,1212941,13704,2025-04-18,Liga,M,81,187987,Ramón Terrats,1212941,multiple_teams_review,high
+api_football,190485,Samuel Costa,12335,RCD Mallorca,1208562,13465,2024-09-27,Liga,M,90,190485,Samuel Costa,1208562,name_variants_review,medium
+api_football,190485,Samú Costa,12335,RCD Mallorca,1208661,13542,2024-12-03,Liga,M,90,190485,Samú Costa,1208661,name_variants_review,medium
+api_football,190485,Samú Costa,12335,RCD Mallorca,1208679,13596,2025-01-25,Liga,M,90,190485,Samú Costa,1208679,name_variants_review,medium
+api_football,190485,Samú Costa,12335,RCD Mallorca,1208753,13681,2025-03-30,Liga,M,80,190485,Samú Costa,1208753,name_variants_review,medium
+api_football,193501,Bamo Meïté,66438,Olympique de Marseille,1213783,20874,2024-09-22,Ligue 1,M,,193501,Bamo Meïté,1213783,multiple_teams_review,high
+api_football,193501,Bamo Meïté,66438,Olympique de Marseille,1213866,20955,2024-12-08,Ligue 1,M,,193501,Bamo Meïté,1213866,multiple_teams_review,high
+api_football,193501,Bamo Meïté,67062,Montpellier HSC,1214020,21106,2025-04-27,Ligue 1,D,,193501,Bamo Meïté,1214020,multiple_teams_review,high
+api_football,193501,Bamo Meïté,67062,Montpellier HSC,1214050,21133,2025-05-17,Ligue 1,D,,193501,Bamo Meïté,1214050,multiple_teams_review,high
+api_football,199309,Cheick Oumar Conde,18888,Venezia FC,1223838,14013,2025-02-17,Serie A,M,,199309,Cheick Oumar Conde,1223838,formatting_variants,low
+api_football,199309,Cheick Oumar Condé,18888,Venezia FC,1223944,14105,2025-05-02,Serie A,M,33,199309,Cheick Oumar Condé,1223944,formatting_variants,low
+api_football,202844,Noah Weißhaupt,5188,SC Freiburg,1223996,14156,2024-09-14,Bundesliga,M,,202844,Noah Weißhaupt,1223996,multiple_teams_review,high
+api_football,202844,Noah Weißhaupt,5188,SC Freiburg,1224062,14216,2024-11-08,Bundesliga,M,,202844,Noah Weißhaupt,1224062,multiple_teams_review,high
+api_football,202844,Noah Weißhaupt,5188,SC Freiburg,1224078,14237,2024-11-30,Bundesliga,M,,202844,Noah Weißhaupt,1224078,multiple_teams_review,high
+api_football,202844,Noah Weißhaupt,28285,FC St. Pauli 1910,1224132,14291,2025-01-18,Bundesliga,F,80,202844,Noah Weißhaupt,1224132,multiple_teams_review,high
+api_football,202844,Noah Weißhaupt,28285,FC St. Pauli 1910,1224156,14323,2025-02-09,Bundesliga,F,80,202844,Noah Weißhaupt,1224156,multiple_teams_review,high
+api_football,202844,Noah Weißhaupt,28285,FC St. Pauli 1910,1224235,14392,2025-04-12,Bundesliga,F,30,202844,Noah Weißhaupt,1224235,multiple_teams_review,high
+api_football,202844,Noah Weißhaupt,28285,FC St. Pauli 1910,1224244,14404,2025-04-20,Bundesliga,F,31,202844,Noah Weißhaupt,1224244,multiple_teams_review,high
+api_football,202919,Maximilian Rosenfelder,5188,SC Freiburg,1223996,14156,2024-09-14,Bundesliga,D,90,202919,Maximilian Rosenfelder,1223996,name_variants_review,medium
+api_football,202919,Maximilian Rosenfelder,5188,SC Freiburg,1224062,14216,2024-11-08,Bundesliga,D,13,202919,Maximilian Rosenfelder,1224062,name_variants_review,medium
+api_football,202919,Maximilian Rosenfelder,5188,SC Freiburg,1224078,14237,2024-11-30,Bundesliga,D,8,202919,Maximilian Rosenfelder,1224078,name_variants_review,medium
+api_football,202919,Maximilian Rosenfelder,5188,SC Freiburg,1224101,14267,2024-12-21,Bundesliga,D,15,202919,Maximilian Rosenfelder,1224101,name_variants_review,medium
+api_football,202919,Maximilian Rosenfelder,5188,SC Freiburg,1224140,14300,2025-01-25,Bundesliga,D,45,202919,Maximilian Rosenfelder,1224140,name_variants_review,medium
+api_football,202919,Max Rosenfelder,5188,SC Freiburg,1224221,14381,2025-04-05,Bundesliga,D,20,202919,Max Rosenfelder,1224221,name_variants_review,medium
+api_football,203474,Nicola Zalewski,1522,AS Roma,1223747,13920,2024-12-15,Serie A,M,,203474,Nicola Zalewski,1223747,multiple_teams_review,high
+api_football,203474,Nicola Zalewski,1522,AS Roma,1223762,13927,2024-12-22,Serie A,M,,203474,Nicola Zalewski,1223762,multiple_teams_review,high
+api_football,203474,Nicola Zalewski,16001,FC Internazionale Milano,1223902,14067,2025-04-05,Serie A,M,31,203474,Nicola Zalewski,1223902,multiple_teams_review,high
+api_football,203474,Nicola Zalewski,16001,FC Internazionale Milano,1223929,14098,2025-04-27,Serie A,M,27,203474,Nicola Zalewski,1223929,multiple_teams_review,high
+api_football,203474,Nicola Zalewski,16001,FC Internazionale Milano,1223952,14121,2025-05-11,Serie A,F,62,203474,Nicola Zalewski,1223952,multiple_teams_review,high
+api_football,203474,Nicola Zalewski,16001,FC Internazionale Milano,1223967,15897,2025-05-23,Serie A,F,80,203474,Nicola Zalewski,1223967,multiple_teams_review,high
+api_football,263177,Albert Grønbæk,66437,Stade Rennais FC 1901,1213775,20861,2024-09-15,Ligue 1,F,68,263177,Albert Grønbæk,1213775,multiple_teams_review,high
+api_football,263177,Albert Grønbæk,66437,Stade Rennais FC 1901,1213828,20917,2024-11-03,Ligue 1,M,17,263177,Albert Grønbæk,1213828,multiple_teams_review,high
+api_football,263177,Albert Grønbæk,66437,Stade Rennais FC 1901,1213873,20961,2024-12-15,Ligue 1,M,75,263177,Albert Grønbæk,1213873,multiple_teams_review,high
+api_football,263177,Albert Grønbæk,14,Southampton FC,1208282,13272,2025-02-22,Premier League,M,2,263177,Albert Grønbæk,1208282,multiple_teams_review,high
+api_football,266813,Warren Bondo,21771,AC Monza,1223642,13811,2024-09-22,Serie A,M,9,266813,Warren Bondo,1223642,multiple_teams_review,high
+api_football,266813,Warren Bondo,21771,AC Monza,1223700,13866,2024-11-02,Serie A,M,87,266813,Warren Bondo,1223700,multiple_teams_review,high
+api_football,266813,Warren Bondo,21771,AC Monza,1223741,13912,2024-12-09,Serie A,M,90,266813,Warren Bondo,1223741,multiple_teams_review,high
+api_football,266813,Warren Bondo,1530,AC Milan,1223920,14090,2025-04-20,Serie A,M,,266813,Warren Bondo,1223920,multiple_teams_review,high
+api_football,268728,Saba Sazonov,1532,Torino FC,1223613,13780,2024-08-25,Serie A,D,,268728,Saba Sazonov,1223613,multiple_teams_review,high
+api_football,268728,Saba Sazonov,1527,Empoli FC,1223628,13796,2024-09-14,Serie A,D,,268728,Saba Sazonov,1223628,multiple_teams_review,high
+api_football,270510,Mathys Tel,16741,FC Bayern München,1224045,14204,2024-10-27,Bundesliga,F,21,270510,Mathys Tel,1224045,multiple_teams_review,high
+api_football,270510,Mathys Tel,16741,FC Bayern München,1224097,14253,2024-12-14,Bundesliga,F,26,270510,Mathys Tel,1224097,multiple_teams_review,high
+api_football,270510,Mathys Tel,16741,FC Bayern München,1224140,14300,2025-01-25,Bundesliga,F,,270510,Mathys Tel,1224140,multiple_teams_review,high
+api_football,270510,Mathys Tel,14471,Tottenham Hotspur FC,1208307,13302,2025-03-16,Premier League,F,77,270510,Mathys Tel,1208307,multiple_teams_review,high
+api_football,271542,Ismael Doukoure,66450,RC Strasbourg Alsace,1213748,20835,2024-08-18,Ligue 1,M,86,271542,Ismael Doukoure,1213748,formatting_variants,low
+api_football,271542,Ismael Doukoure,66450,RC Strasbourg Alsace,1213789,20867,2024-09-21,Ligue 1,M,90,271542,Ismael Doukoure,1213789,formatting_variants,low
+api_football,271542,Ismael Doukoure,66450,RC Strasbourg Alsace,1213978,21062,2025-03-16,Ligue 1,D,99,271542,Ismael Doukoure,1213978,formatting_variants,low
+api_football,271542,Ismael Doukouré,66450,RC Strasbourg Alsace,1214015,21092,2025-04-19,Ligue 1,D,90,271542,Ismael Doukouré,1214015,formatting_variants,low
+api_football,274328,Saïdou Sow,66450,RC Strasbourg Alsace,1213748,20835,2024-08-18,Ligue 1,D,90,274328,Saïdou Sow,1213748,multiple_teams_review,high
+api_football,274328,Saïdou Sow,66450,RC Strasbourg Alsace,1213789,20867,2024-09-21,Ligue 1,D,90,274328,Saïdou Sow,1213789,multiple_teams_review,high
+api_football,274328,Saïdou Sow,66453,FC Nantes,1214002,21099,2025-04-22,Ligue 1,D,,274328,Saïdou Sow,1214002,multiple_teams_review,high
+api_football,279822,Flavien Boyomo,15229,Real Valladolid CF,1212910,13403,2024-08-19,Liga,D,90,279822,Flavien Boyomo,1212910,multiple_teams_review,high
+api_football,279822,Flavien Boyomo,3654,CA Osasuna,1208547,13449,2024-09-21,Liga,D,90,279822,Flavien Boyomo,1208547,multiple_teams_review,high
+api_football,279822,Flavien Boyomo,3654,CA Osasuna,1208555,13458,2024-09-24,Liga,D,90,279822,Flavien Boyomo,1208555,multiple_teams_review,high
+api_football,279822,Flavien Boyomo,3654,CA Osasuna,1208590,13503,2024-10-27,Liga,D,90,279822,Flavien Boyomo,1208590,multiple_teams_review,high
+api_football,279822,Flavien Boyomo,3654,CA Osasuna,1208686,13612,2025-02-02,Liga,D,90,279822,Flavien Boyomo,1208686,multiple_teams_review,high
+api_football,279822,Flavien Boyomo,3654,CA Osasuna,1208711,13635,2025-02-21,Liga,D,90,279822,Flavien Boyomo,1208711,multiple_teams_review,high
+api_football,279822,Flavien Boyomo,3654,CA Osasuna,1208729,13673,2025-03-27,Liga,D,45,279822,Flavien Boyomo,1208729,multiple_teams_review,high
+api_football,279822,Flavien Boyomo,3654,CA Osasuna,1208811,13751,2025-05-15,Liga,D,90,279822,Flavien Boyomo,1208811,multiple_teams_review,high
+api_football,280334,Gabriel Vidović,2283,1. FSV Mainz 05,1224028,14185,2024-10-05,Bundesliga,M,,280334,Gabriel Vidović,1224028,multiple_teams_review,high
+api_football,280334,Gabriel Vidović,16741,FC Bayern München,1224182,14342,2025-02-28,Bundesliga,M,,280334,Gabriel Vidović,1224182,multiple_teams_review,high
+api_football,280334,Gabriel Vidović,16741,FC Bayern München,1224274,14434,2025-05-17,Bundesliga,M,4,280334,Gabriel Vidović,1224274,multiple_teams_review,high
+api_football,281826,Alessandro Marcandalli,1536,Genoa CFC,1223668,13836,2024-10-19,Serie A,D,45,281826,Alessandro Marcandalli,1223668,multiple_teams_review,high
+api_football,281826,Alessandro Marcandalli,1536,Genoa CFC,1223679,13850,2024-10-27,Serie A,D,,281826,Alessandro Marcandalli,1223679,multiple_teams_review,high
+api_football,281826,Alessandro Marcandalli,18888,Venezia FC,1223838,14013,2025-02-17,Serie A,D,,281826,Alessandro Marcandalli,1223838,multiple_teams_review,high
+api_football,281826,Alessandro Marcandalli,18888,Venezia FC,1223944,14105,2025-05-02,Serie A,D,,281826,Alessandro Marcandalli,1223944,multiple_teams_review,high
+api_football,281826,Alessandro Marcandalli,18888,Venezia FC,1223974,15906,2025-05-25,Serie A,D,13,281826,Alessandro Marcandalli,1223974,multiple_teams_review,high
+api_football,282126,Carlos Borges,14474,Wolverhampton Wanderers FC,1208060,13054,2024-09-15,Premier League,F,13,282126,Carlos Borges,1208060,name_variants_review,medium
+api_football,282126,Carlos Borges,14474,Wolverhampton Wanderers FC,1208061,13056,2024-09-21,Premier League,F,,282126,Carlos Borges,1208061,name_variants_review,medium
+api_football,282126,Carlos Borges,14474,Wolverhampton Wanderers FC,1208100,13092,2024-10-20,Premier League,F,23,282126,Carlos Borges,1208100,name_variants_review,medium
+api_football,282126,Carlos Forbs,14474,Wolverhampton Wanderers FC,1208268,13263,2025-02-16,Premier League,F,,282126,Carlos Forbs,1208268,name_variants_review,medium
+api_football,282126,Carlos Forbs,14474,Wolverhampton Wanderers FC,1208328,13316,2025-04-05,Premier League,F,,282126,Carlos Forbs,1208328,name_variants_review,medium
+api_football,282126,Carlos Forbs,14474,Wolverhampton Wanderers FC,1208350,13342,2025-04-20,Premier League,F,,282126,Carlos Forbs,1208350,name_variants_review,medium
+api_football,293297,John Finn,764,Getafe CF,1208603,13519,2024-11-10,Liga,M,,293297,John Finn,1208603,multiple_teams_and_names,high
+api_football,293297,John Patrick,67066,Stade de Reims,1213942,21025,2025-02-16,Ligue 1,M,,293297,John Patrick,1213942,multiple_teams_and_names,high
+api_football,293297,John Patrick,67066,Stade de Reims,1214020,21106,2025-04-27,Ligue 1,M,,293297,John Patrick,1214020,multiple_teams_and_names,high
+api_football,307123,Nico O’Reilly,14496,Manchester City FC,1208029,13023,2024-08-18,Premier League,M,,307123,Nico O’Reilly,1208029,formatting_variants,low
+api_football,307123,Nico O'Reilly,14496,Manchester City FC,1208100,13092,2024-10-20,Premier League,M,,307123,Nico O'Reilly,1208100,formatting_variants,low
+api_football,307123,Nico O'Reilly,14496,Manchester City FC,1208140,13131,2024-11-23,Premier League,M,,307123,Nico O'Reilly,1208140,formatting_variants,low
+api_football,307123,Nico O'Reilly,14496,Manchester City FC,1208178,13170,2024-12-15,Premier League,M,,307123,Nico O'Reilly,1208178,formatting_variants,low
+api_football,307123,Nico O'Reilly,14496,Manchester City FC,1208224,13215,2025-01-14,Premier League,M,,307123,Nico O'Reilly,1208224,formatting_variants,low
+api_football,307123,Nico O'Reilly,14496,Manchester City FC,1208237,13232,2025-01-19,Premier League,M,18,307123,Nico O'Reilly,1208237,formatting_variants,low
+api_football,307123,Nico O'Reilly,14496,Manchester City FC,1208249,13239,2025-01-25,Premier League,M,,307123,Nico O'Reilly,1208249,formatting_variants,low
+api_football,307123,Nico O'Reilly,14496,Manchester City FC,1208299,13286,2025-03-08,Premier League,M,,307123,Nico O'Reilly,1208299,formatting_variants,low
+api_football,307123,Nico O'Reilly,14496,Manchester City FC,1208338,13324,2025-04-12,Premier League,D,90,307123,Nico O'Reilly,1208338,formatting_variants,low
+api_football,307123,Nico O'Reilly,14496,Manchester City FC,1208371,13355,2025-05-02,Premier League,D,58,307123,Nico O'Reilly,1208371,formatting_variants,low
+api_football,311071,Nicolás Valentini,1529,ACF Fiorentina,1223818,13989,2025-02-02,Serie A,D,,311071,Nicolás Valentini,1223818,multiple_teams_review,high
+api_football,311071,Nicolás Valentini,15983,Hellas Verona FC,1223848,14020,2025-02-23,Serie A,D,90,311071,Nicolás Valentini,1223848,multiple_teams_review,high
+api_football,311360,Tomás Palacios,16001,FC Internazionale Milano,1223766,13935,2024-12-28,Serie A,D,,311360,Tomás Palacios,1223766,multiple_teams_review,high
+api_football,311360,Tomás Palacios,21771,AC Monza,1223885,14059,2025-03-30,Serie A,D,,311360,Tomás Palacios,1223885,multiple_teams_review,high
+api_football,319572,Valentín Barco,762,Sevilla FC,1208643,13557,2024-12-14,Liga,D,,319572,Valentín Barco,1208643,multiple_teams_review,high
+api_football,319572,Valentín Barco,66450,RC Strasbourg Alsace,1213978,21062,2025-03-16,Ligue 1,M,99,319572,Valentín Barco,1213978,multiple_teams_review,high
+api_football,319572,Valentín Barco,66450,RC Strasbourg Alsace,1214015,21092,2025-04-19,Ligue 1,M,89,319572,Valentín Barco,1214015,multiple_teams_review,high
+api_football,327495,Alvin,3670,CD Leganés,1208622,13534,2024-11-30,Liga,G,,327495,Alvin,1208622,name_variants_review,medium
+api_football,327495,Alvin,3670,CD Leganés,1208718,13643,2025-02-23,Liga,G,,327495,Alvin,1208718,name_variants_review,medium
+api_football,327495,Alvin Abajas,3670,CD Leganés,1208725,13650,2025-03-02,Liga,G,,327495,Alvin Abajas,1208725,name_variants_review,medium
+api_football,327495,Alvin Abajas,3670,CD Leganés,1208790,13721,2025-04-24,Liga,G,,327495,Alvin Abajas,1208790,name_variants_review,medium
+api_football,327897,Arijon Ibrahimović,16741,FC Bayern München,1224097,14253,2024-12-14,Bundesliga,F,,327897,Arijon Ibrahimović,1224097,multiple_teams_review,high
+api_football,327897,Arijon Ibrahimović,16000,SS Lazio,1223876,14051,2025-03-16,Serie A,M,11,327897,Arijon Ibrahimović,1223876,multiple_teams_review,high
+api_football,328046,Ismael Koné,66438,Olympique de Marseille,1213783,20874,2024-09-22,Ligue 1,M,67,328046,Ismael Koné,1213783,multiple_teams_review,high
+api_football,328046,Ismael Koné,66438,Olympique de Marseille,1213866,20955,2024-12-08,Ligue 1,M,,328046,Ismael Koné,1213866,multiple_teams_review,high
+api_football,328046,Ismael Koné,66437,Stade Rennais FC 1901,1213998,21080,2025-04-06,Ligue 1,M,19,328046,Ismael Koné,1213998,multiple_teams_review,high
+api_football,328046,Ismael Koné,66437,Stade Rennais FC 1901,1214032,21111,2025-05-03,Ligue 1,M,32,328046,Ismael Koné,1214032,multiple_teams_review,high
+api_football,333116,Reda Belahyane,15983,Hellas Verona FC,1223630,13804,2024-09-16,Serie A,M,90,333116,Reda Belahyane,1223630,multiple_teams_review,high
+api_football,333116,Reda Belahyane,15983,Hellas Verona FC,1223707,13880,2024-11-10,Serie A,M,24,333116,Reda Belahyane,1223707,multiple_teams_review,high
+api_football,333116,Reda Belahyane,15983,Hellas Verona FC,1223791,13958,2025-01-12,Serie A,M,84,333116,Reda Belahyane,1223791,multiple_teams_review,high
+api_football,333116,Reda Belahyane,16000,SS Lazio,1223876,14051,2025-03-16,Serie A,M,12,333116,Reda Belahyane,1223876,multiple_teams_review,high
+api_football,334035,Samuel Amo-Ameyaw,14,Southampton FC,1208042,13036,2024-08-31,Premier League,F,,334035,Samuel Amo-Ameyaw,1208042,multiple_teams_review,high
+api_football,334035,Samuel Amo-Ameyaw,14,Southampton FC,1208120,13110,2024-11-02,Premier League,F,,334035,Samuel Amo-Ameyaw,1208120,multiple_teams_review,high
+api_football,334035,Samuel Amo-Ameyaw,66450,RC Strasbourg Alsace,1213978,21062,2025-03-16,Ligue 1,M,79,334035,Samuel Amo-Ameyaw,1213978,multiple_teams_review,high
+api_football,334035,Samuel Amo-Ameyaw,66450,RC Strasbourg Alsace,1214015,21092,2025-04-19,Ligue 1,F,12,334035,Samuel Amo-Ameyaw,1214015,multiple_teams_review,high
+api_football,335102,Luis Hasa,13108,US Lecce,1223664,13827,2024-10-05,Serie A,M,,335102,Luis Hasa,1223664,multiple_teams_review,high
+api_football,335102,Luis Hasa,1540,SSC Napoli,1223791,13958,2025-01-12,Serie A,M,,335102,Luis Hasa,1223791,multiple_teams_review,high
+api_football,335102,Luis Hasa,1540,SSC Napoli,1223795,13966,2025-01-18,Serie A,M,,335102,Luis Hasa,1223795,multiple_teams_review,high
+api_football,335102,Luis Hasa,1540,SSC Napoli,1223896,14074,2025-04-07,Serie A,M,,335102,Luis Hasa,1223896,multiple_teams_review,high
+api_football,336671,Renato Veiga,11,Chelsea FC,1208029,13023,2024-08-18,Premier League,M,10,336671,Renato Veiga,1208029,multiple_teams_review,high
+api_football,336671,Renato Veiga,11,Chelsea FC,1208171,13162,2024-12-08,Premier League,M,8,336671,Renato Veiga,1208171,multiple_teams_review,high
+api_football,336671,Renato Veiga,11,Chelsea FC,1208216,13206,2025-01-04,Premier League,M,,336671,Renato Veiga,1208216,multiple_teams_review,high
+api_football,336671,Renato Veiga,15991,Juventus FC,1223870,14043,2025-03-09,Serie A,M,,336671,Renato Veiga,1223870,multiple_teams_review,high
+api_football,336671,Renato Veiga,15991,Juventus FC,1223935,14113,2025-05-04,Serie A,D,90,336671,Renato Veiga,1223935,multiple_teams_review,high
+api_football,336671,Renato Veiga,15991,Juventus FC,1223974,15906,2025-05-25,Serie A,M,45,336671,Renato Veiga,1223974,multiple_teams_review,high
+api_football,342320,Kosta Nedeljković,14493,Aston Villa FC,1208061,13056,2024-09-21,Premier League,D,,342320,Kosta Nedeljković,1208061,multiple_teams_review,high
+api_football,342320,Kosta Nedeljković,14493,Aston Villa FC,1208199,13187,2024-12-26,Premier League,D,21,342320,Kosta Nedeljković,1208199,multiple_teams_review,high
+api_football,342320,Kosta Nedeljković,14493,Aston Villa FC,1208203,13200,2024-12-30,Premier League,D,,342320,Kosta Nedeljković,1208203,multiple_teams_review,high
+api_football,342320,Kosta Nedeljković,5190,RB Leipzig,1224156,14323,2025-02-09,Bundesliga,D,,342320,Kosta Nedeljković,1224156,multiple_teams_review,high
+api_football,342320,Kosta Nedeljković,5190,RB Leipzig,1224248,14411,2025-04-26,Bundesliga,M,45,342320,Kosta Nedeljković,1224248,multiple_teams_review,high
+api_football,343202,Álvaro Rodríguez,764,Getafe CF,1208603,13519,2024-11-10,Liga,F,26,343202,Álvaro Rodríguez,1208603,formatting_variants,low
+api_football,343202,Álvaro Rodriguez,764,Getafe CF,1208725,13650,2025-03-02,Liga,F,,343202,Álvaro Rodriguez,1208725,formatting_variants,low
+api_football,343202,Álvaro Rodriguez,764,Getafe CF,1212941,13704,2025-04-18,Liga,F,36,343202,Álvaro Rodriguez,1212941,formatting_variants,low
+api_football,352990,Amine Salama,67066,Stade de Reims,1213885,20967,2025-01-04,Ligue 1,F,29,352990,Amine Salama,1213885,multiple_teams_review,high
+api_football,352990,Amine Salama,1532,Torino FC,1223833,13997,2025-02-08,Serie A,F,,352990,Amine Salama,1223833,multiple_teams_review,high
+api_football,360114,Abdukodir Khusanov,66439,Racing Club de Lens,1213820,20905,2024-10-26,Ligue 1,D,90,360114,Abdukodir Khusanov,1213820,multiple_teams_review,high
+api_football,360114,Abdukodir Khusanov,14496,Manchester City FC,1208249,13239,2025-01-25,Premier League,D,54,360114,Abdukodir Khusanov,1208249,multiple_teams_review,high
+api_football,360114,Abdukodir Khusanov,14496,Manchester City FC,1208299,13286,2025-03-08,Premier League,D,90,360114,Abdukodir Khusanov,1208299,multiple_teams_review,high
+api_football,360114,Abdukodir Khusanov,14496,Manchester City FC,1208338,13324,2025-04-12,Premier League,D,,360114,Abdukodir Khusanov,1208338,multiple_teams_review,high
+api_football,362884,Kauã dos Santos,2296,Eintracht Frankfurt,1223977,14141,2024-08-24,Bundesliga,G,,362884,Kauã dos Santos,1223977,name_variants_review,medium
+api_football,362884,Kauã Santos,2296,Eintracht Frankfurt,1224056,14223,2024-11-10,Bundesliga,G,,362884,Kauã Santos,1224056,name_variants_review,medium
+api_football,362884,Kauã Santos,2296,Eintracht Frankfurt,1224076,14242,2024-12-01,Bundesliga,G,,362884,Kauã Santos,1224076,name_variants_review,medium
+api_football,362884,Kauã Santos,2296,Eintracht Frankfurt,1224092,14260,2024-12-15,Bundesliga,G,,362884,Kauã Santos,1224092,name_variants_review,medium
+api_football,362884,Kauã Santos,2296,Eintracht Frankfurt,1224139,14304,2025-01-26,Bundesliga,G,,362884,Kauã Santos,1224139,name_variants_review,medium
+api_football,362884,Kauã Santos,2296,Eintracht Frankfurt,1224184,14348,2025-03-01,Bundesliga,G,,362884,Kauã Santos,1224184,name_variants_review,medium
+api_football,368260,Gift Orban,66440,Olympique Lyonnais,1213783,20874,2024-09-22,Ligue 1,F,90,368260,Gift Orban,1213783,multiple_teams_review,high
+api_football,368260,Gift Orban,16744,TSG 1899 Hoffenheim,1224112,14271,2025-01-11,Bundesliga,F,60,368260,Gift Orban,1224112,multiple_teams_review,high
+api_football,368260,Gift Orban,16744,TSG 1899 Hoffenheim,1224139,14304,2025-01-26,Bundesliga,F,27,368260,Gift Orban,1224139,multiple_teams_review,high
+api_football,368260,Gift Orban,16744,TSG 1899 Hoffenheim,1224213,14373,2025-03-29,Bundesliga,F,61,368260,Gift Orban,1224213,multiple_teams_review,high
+api_football,382452,Patrick Dorgu,13108,US Lecce,1223602,13773,2024-08-19,Serie A,M,90,382452,Patrick Dorgu,1223602,multiple_teams_review,high
+api_football,382452,Patrick Dorgu,13108,US Lecce,1223621,13788,2024-08-31,Serie A,M,46,382452,Patrick Dorgu,1223621,multiple_teams_review,high
+api_football,382452,Patrick Dorgu,13108,US Lecce,1223664,13827,2024-10-05,Serie A,M,90,382452,Patrick Dorgu,1223664,multiple_teams_review,high
+api_football,382452,Patrick Dorgu,14481,Manchester United FC,1208339,13332,2025-04-13,Premier League,D,35,382452,Patrick Dorgu,1208339,multiple_teams_review,high
+api_football,382452,Patrick Dorgu,14481,Manchester United FC,1208350,13342,2025-04-20,Premier League,M,59,382452,Patrick Dorgu,1208350,multiple_teams_review,high
+api_football,382452,Patrick Dorgu,14481,Manchester United FC,1208377,13371,2025-05-11,Premier League,D,31,382452,Patrick Dorgu,1208377,multiple_teams_review,high
+api_football,386305,Jacobo Naveros,15248,Real Madrid CF,1208567,13480,2024-10-05,Liga,D,,386305,Jacobo Naveros,1208567,name_variants_review,medium
+api_football,386305,Jacobo Ramón,15248,Real Madrid CF,1208697,13619,2025-02-08,Liga,D,,386305,Jacobo Ramón,1208697,name_variants_review,medium
+api_football,386305,Jacobo Ramón,15248,Real Madrid CF,1208704,13627,2025-02-15,Liga,D,,386305,Jacobo Ramón,1208704,name_variants_review,medium
+api_football,386305,Jacobo Ramón,15248,Real Madrid CF,1208824,13758,2025-05-18,Liga,D,90,386305,Jacobo Ramón,1208824,name_variants_review,medium
+api_football,386305,Jacobo Ramón,15248,Real Madrid CF,1208829,15888,2025-05-24,Liga,D,,386305,Jacobo Ramón,1208829,name_variants_review,medium
+api_football,387120,Rabby Nzingoula,66450,RC Strasbourg Alsace,1213748,20835,2024-08-18,Ligue 1,M,,387120,Rabby Nzingoula,1213748,multiple_teams_review,high
+api_football,387120,Rabby Nzingoula,67062,Montpellier HSC,1213775,20861,2024-09-15,Ligue 1,M,86,387120,Rabby Nzingoula,1213775,multiple_teams_review,high
+api_football,387120,Rabby Nzingoula,67062,Montpellier HSC,1213860,20942,2024-12-01,Ligue 1,M,27,387120,Rabby Nzingoula,1213860,multiple_teams_review,high
+api_football,387120,Rabby Nzingoula,67062,Montpellier HSC,1213896,20981,2025-01-12,Ligue 1,M,45,387120,Rabby Nzingoula,1213896,multiple_teams_review,high
+api_football,387120,Rabby Nzingoula,67062,Montpellier HSC,1214020,21106,2025-04-27,Ligue 1,M,90,387120,Rabby Nzingoula,1214020,multiple_teams_review,high
+api_football,395762,Mathis Amougou,67059,AS Saint-Étienne,1213759,20842,2024-08-24,Ligue 1,M,90,395762,Mathis Amougou,1213759,multiple_teams_review,high
+api_football,395762,Mathis Amougou,67059,AS Saint-Étienne,1213767,20849,2024-08-31,Ligue 1,M,85,395762,Mathis Amougou,1213767,multiple_teams_review,high
+api_football,395762,Mathis Amougou,67059,AS Saint-Étienne,1213866,20955,2024-12-08,Ligue 1,M,15,395762,Mathis Amougou,1213866,multiple_teams_review,high
+api_football,395762,Mathis Amougou,67059,AS Saint-Étienne,1213914,20992,2025-01-24,Ligue 1,M,90,395762,Mathis Amougou,1213914,multiple_teams_review,high
+api_football,395762,Mathis Amougou,11,Chelsea FC,1208264,13255,2025-02-14,Premier League,M,,395762,Mathis Amougou,1208264,multiple_teams_review,high
+api_football,395762,Mathis Amougou,11,Chelsea FC,1208295,13293,2025-03-09,Premier League,M,,395762,Mathis Amougou,1208295,multiple_teams_review,high
+api_football,400948,Assane Diao,15228,Real Betis Balompié,1208531,13434,2024-09-13,Liga,F,62,400948,Assane Diao,1208531,multiple_teams_review,high
+api_football,400948,Assane Diao,15228,Real Betis Balompié,1212917,13472,2024-09-29,Liga,F,11,400948,Assane Diao,1212917,multiple_teams_review,high
+api_football,400948,Assane Diao,15228,Real Betis Balompié,1208593,13511,2024-11-03,Liga,F,45,400948,Assane Diao,1208593,multiple_teams_review,high
+api_football,400948,Assane Diao,27548,Como 1907,1223805,13974,2025-01-25,Serie A,M,90,400948,Assane Diao,1223805,multiple_teams_review,high
+api_football,400948,Assane Diao,27548,Como 1907,1223906,14082,2025-04-13,Serie A,F,83,400948,Assane Diao,1223906,multiple_teams_review,high
+api_football,411702,Pau Cabanes De La Torre,778,Villarreal CF,1208567,13480,2024-10-05,Liga,F,,411702,Pau Cabanes De La Torre,1208567,multiple_teams_review,high
+api_football,411702,Pau Cabanes De La Torre,778,Villarreal CF,1208591,13496,2024-10-26,Liga,F,,411702,Pau Cabanes De La Torre,1208591,multiple_teams_review,high
+api_football,411702,Pau Cabanes De La Torre,778,Villarreal CF,1208629,13550,2024-12-08,Liga,F,1,411702,Pau Cabanes De La Torre,1208629,multiple_teams_review,high
+api_football,411702,Pau Cabanes De La Torre,15227,Deportivo Alavés,1208808,13743,2025-05-11,Liga,F,12,411702,Pau Cabanes De La Torre,1208808,multiple_teams_review,high
+api_football,422595,Luc Zogbe,66445,Stade Brestois 29,1213767,20849,2024-08-31,Ligue 1,D,16,422595,Luc Zogbe,1213767,formatting_variants,low
+api_football,422595,Luc Zogbe,66445,Stade Brestois 29,1213908,20986,2025-01-18,Ligue 1,D,90,422595,Luc Zogbe,1213908,formatting_variants,low
+api_football,422595,Luc Zogbé,66445,Stade Brestois 29,1214004,21086,2025-04-13,Ligue 1,D,,422595,Luc Zogbé,1214004,formatting_variants,low
+api_football,422595,Luc Zogbé,66445,Stade Brestois 29,1214042,21125,2025-05-10,Ligue 1,D,,422595,Luc Zogbé,1214042,formatting_variants,low
+api_football,442188,Iker Córdoba,770,Valencia CF,1208512,13418,2024-08-28,Liga,D,,442188,Iker Córdoba,1208512,formatting_variants,low
+api_football,442188,Iker Cordoba,770,Valencia CF,1212922,13565,2024-12-18,Liga,D,11,442188,Iker Cordoba,1212922,formatting_variants,low
+api_football,442188,Iker Cordoba,770,Valencia CF,1208659,13581,2025-01-11,Liga,D,,442188,Iker Cordoba,1208659,formatting_variants,low
+api_football,443162,Jesus Rodriguez,15228,Real Betis Balompié,1208531,13434,2024-09-13,Liga,F,,443162,Jesus Rodriguez,1208531,formatting_variants,low
+api_football,443162,Jesús Rodriguez,15228,Real Betis Balompié,1208673,13588,2025-01-18,Liga,M,71,443162,Jesús Rodriguez,1208673,formatting_variants,low
+api_football,443162,Jesús Rodriguez,15228,Real Betis Balompié,1208679,13596,2025-01-25,Liga,M,74,443162,Jesús Rodriguez,1208679,formatting_variants,low
+api_football,449509,Abdulay Juma Bah,15229,Real Valladolid CF,1208562,13465,2024-09-27,Liga,D,90,449509,Abdulay Juma Bah,1208562,multiple_teams_review,high
+api_football,449509,Abdulay Juma Bah,15229,Real Valladolid CF,1208591,13496,2024-10-26,Liga,D,,449509,Abdulay Juma Bah,1208591,multiple_teams_review,high
+api_football,449509,Abdulay Juma Bah,66439,Racing Club de Lens,1213971,21049,2025-03-08,Ligue 1,D,90,449509,Abdulay Juma Bah,1213971,multiple_teams_review,high
+api_football,478243,Marco de las Sías,18128,Rayo Vallecano de Madrid,1208505,13409,2024-08-24,Liga,D,,478243,Marco de las Sías,1208505,formatting_variants,low
+api_football,478243,Marco de las Sias,18128,Rayo Vallecano de Madrid,1208736,13658,2025-03-09,Liga,D,,478243,Marco de las Sias,1208736,formatting_variants,low
+api_football,478243,Marco de las Sias,18128,Rayo Vallecano de Madrid,1208806,13735,2025-05-09,Liga,D,,478243,Marco de las Sias,1208806,formatting_variants,low
+api_football,498791,Raphael Marc Le Guen,66445,Stade Brestois 29,1213908,20986,2025-01-18,Ligue 1,D,,498791,Raphael Marc Le Guen,1213908,name_variants_review,medium
+api_football,498791,Raphaël Le Guen,66445,Stade Brestois 29,1214042,21125,2025-05-10,Ligue 1,D,,498791,Raphaël Le Guen,1214042,name_variants_review,medium
