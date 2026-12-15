@@ -16,6 +16,7 @@ on:
       - feature/player-predictions-audacious-bets
       - chore/repository-cleanup # Validate repository cleanup changes
       - 'audit/**' # Validate PostgreSQL audit branches
+      - 'feature/manual-null-investigation' # Validate manual NULL investigation
 
 permissions:
   contents: read
@@ -41,6 +42,12 @@ jobs:
 
       - name: Test audacious-bets safety rules
         run: python -m unittest discover -s tests -p "test_audacious_bets.py" -v
+
+      - name: Test player NULL evidence classification
+        run: python -m unittest discover -s tests -p "test_player_null_evidence.py" -v
+
+      - name: Test player source/database parity audit
+        run: python -m unittest discover -s tests -p "test_player_source_db_parity.py" -v
       - name: Test local fixture sync guidance
         run: python -m unittest discover -s tests -p "test_local_sync_guidance.py" -v
       - name: Test OpenFootball fixture synchronization
