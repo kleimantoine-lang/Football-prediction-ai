@@ -8,6 +8,7 @@ on:
       - feature/supabase-local-postgresql
       - feature/player-predictions-audacious-bets
       - chore/repository-cleanup
+      - feature/manual-null-investigation
   push:
     branches:
       - feature/supabase-local-postgresql
@@ -17,6 +18,7 @@ on:
       - chore/repository-cleanup # Validate repository cleanup changes
       - 'audit/**' # Validate PostgreSQL audit branches
       - 'feature/manual-null-investigation' # Validate manual NULL investigation
+      - 'fix/register-missing-playoff-fixtures' # Validate verified playoff fixture registration
 
 permissions:
   contents: read
