@@ -48,6 +48,8 @@ jobs:
 
       - name: Test player source/database parity audit
         run: python -m unittest discover -s tests -p "test_player_source_db_parity.py" -v
+      - name: Test missing playoff fixture registration safeguards
+        run: python -m unittest discover -s tests -p "test_register_missing_player_fixtures.py" -v
       - name: Test local fixture sync guidance
         run: python -m unittest discover -s tests -p "test_local_sync_guidance.py" -v
       - name: Test OpenFootball fixture synchronization
