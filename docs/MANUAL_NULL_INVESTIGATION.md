@@ -33,6 +33,16 @@ Les catégories \`null_unresolved\`, \`missing_unresolved\` et \`null_without_st
 
 Les lignes classées \`zero_consistent\` sont déjà des zéros enregistrés de manière cohérente ; le script ne les modifie pas.
 
+## Contrôle de parité avant correction
+
+Le rapport local montre 10 467 observations PostgreSQL, alors que le fichier historique versionné contient 10 547 observations. Cet écart de 80 doit être expliqué avant toute correction de statistiques. Utiliser :
+
+```powershell
+python scripts/audit_player_source_db_parity.py
+```
+
+Ce script compare les clés fixture/joueur, les champs statistiques, `raw_values` et `field_status` entre le JSONL historique et PostgreSQL local. Il exporte les observations source absentes de la base, les observations supplémentaires, les différences de champs et les écarts par fixture. Il est strictement en lecture seule et ne tente jamais de réimporter les lignes manquantes.
+
 ## Étape suivante après l'audit
 
 Examiner les observations de façon ciblée, une par une ou par lots homogènes avec preuves identifiables :
