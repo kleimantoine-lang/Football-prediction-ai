@@ -76,3 +76,32 @@ jobs:
 
       - name: Run PostgreSQL quota integration tests
         run: python -m unittest discover -s tests -p "test_api_quota_integration.py" -v
+
+  powershell:
+    name: Validate Windows synchronization scripts
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Parse PowerShell scripts
+        shell: pwsh
+        run: |
+          $paths = @(
+            "scripts/run_daily_sync.ps1",
+            "scripts/install_daily_sync_task.ps1"
+          )
+          foreach ($path in $paths) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile(
+              (Resolve-Path $path),
+              [ref]$tokens,
+              [ref]$errors
+            ) | Out-Null
+            if ($errors.Count -gt 0) {
+              $errors | Format-List
+              throw "Erreur de syntaxe PowerShell dans $path"
+            }
+            Write-Host "Syntaxe valide : $path"
+          }
