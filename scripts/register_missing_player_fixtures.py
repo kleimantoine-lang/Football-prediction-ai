@@ -234,7 +234,7 @@ def main() -> int:
                 for fixture_id in sorted(FIXTURES)
             ]
 
-            print("\\nRENCONTRES À ENREGISTRER")
+            print("\nRENCONTRES À ENREGISTRER")
             for item in prepared:
                 print(
                     f"- {item['date']} | {item['competition']} | "
@@ -246,7 +246,7 @@ def main() -> int:
 
             if not args.apply:
                 connection.rollback()
-                print("\\nSIMULATION TERMINÉE — aucune donnée modifiée.")
+                print("\nSIMULATION TERMINÉE — aucune donnée modifiée.")
                 return 0
 
             inserted_ids = []
@@ -275,7 +275,7 @@ def main() -> int:
                 )
 
             connection.commit()
-            print("\\nENREGISTREMENT VALIDÉ.")
+            print("\nENREGISTREMENT VALIDÉ.")
             print(f"Identifiants internes créés : {inserted_ids}")
             print("Deux matchs ajoutés; équipes, prédictions et statistiques inchangées.")
             print("Les 80 statistiques joueurs ne sont PAS importées par ce script.")
