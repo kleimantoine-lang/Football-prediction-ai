@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -8,6 +9,7 @@ from scripts.analyze_calibration_validation import (
     bootstrap_mean_ci,
     reliability_curve,
     score_probabilities,
+    summarize_group,
 )
 
 
@@ -64,6 +66,40 @@ class CalibrationValidationAuditTests(unittest.TestCase):
         self.assertEqual(result["ci_low"], 0.0)
         self.assertEqual(result["ci_high"], 0.0)
         self.assertIsNone(result["replicates_positive"])
+
+    def test_summarize_group_uses_raw_and_active_record_keys(self):
+        markets = ("over_1.5", "over_2.5", "over_3.5", "btts")
+        records = [
+            {
+                "raw": {market: 0.60 for market in markets},
+                "active": {market: 0.70 for market in markets},
+                "outcomes": {market: 1 for market in markets},
+            },
+            {
+                "raw": {market: 0.40 for market in markets},
+                "active": {market: 0.30 for market in markets},
+                "outcomes": {market: 0 for market in markets},
+            },
+        ]
+        intervals = [
+            {
+                "n": 2, "mean": 0.0, "ci_low": 0.0, "ci_high": 0.0,
+                "replicates_positive": 0.5, "identical": False,
+                "insufficient": False,
+            }
+            for _ in markets
+        ]
+        with patch(
+            "scripts.analyze_calibration_validation.bootstrap_matrix_ci",
+            side_effect=[intervals, intervals],
+        ):
+            result = summarize_group(records, np.random.default_rng(42))
+
+        self.assertEqual(result["n_matches"], 2)
+        self.assertEqual(set(result["markets"]), set(markets))
+        for market in markets:
+            self.assertAlmostEqual(result["markets"][market]["Brut"]["brier"], 0.16)
+            self.assertAlmostEqual(result["markets"][market]["Actif"]["brier"], 0.09)
 
     def test_invalid_probability_is_rejected(self):
         with self.assertRaises(ValueError):
