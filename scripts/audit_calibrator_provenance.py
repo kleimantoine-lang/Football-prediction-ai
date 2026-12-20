@@ -4,12 +4,17 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 import joblib
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
+# Make project modules (notably src.* used by joblib pickles) importable
+# when this script is launched directly from the scripts/ directory.
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 REGISTRY_DIRS = {
     "Actif": ROOT_DIR / "models" / "calibrators",
     "Candidat": ROOT_DIR / "models" / "calibrators_candidate",
