@@ -185,7 +185,6 @@ def main() -> int:
                                 null_by_minutes[minute_bucket] += 1
                                 position = str(row[indexes["position"]] or "UNKNOWN").upper()
                                 null_by_position[position] += 1
-                                minute_bucket = minute_bucket_for(minutes)
                                 field_buckets = sample_candidates.setdefault(field, {})
                                 bucket_samples = field_buckets.setdefault(minute_bucket, [])
                                 # Keep a bounded candidate pool per field and minute
