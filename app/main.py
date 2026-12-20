@@ -119,8 +119,10 @@ def get_teams(competition):
 
 @st.cache_resource
 def load_calibrators():
+    # A trained calibration file is optional: the raw Poisson model remains usable.
     registry = CalibrationRegistry()
-    registry.load_all(CALIBRATOR_DIR)
+    if (CALIBRATOR_DIR / "registry.joblib").exists():
+        registry.load_all(CALIBRATOR_DIR)
     return registry
 
 
