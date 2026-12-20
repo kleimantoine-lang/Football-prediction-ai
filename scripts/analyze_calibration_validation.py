@@ -527,6 +527,11 @@ def main():
     print("Lecture seule PostgreSQL | aucun appel API | aucun modèle modifié")
     print("Chargement du registre actif...")
     registry, total, records, skipped = evaluate_matches()
+    if not records:
+        raise RuntimeError(
+            "Aucun match n'a pu être évalué. Vérifie la période, le schéma "
+            "PostgreSQL et les causes d'exclusion avant de produire un rapport."
+        )
     report = build_report(registry, total, records, skipped)
     print_report(report)
     paths = export_reports(report, args.output_dir)
