@@ -41,6 +41,8 @@ jobs:
 
       - name: Test audacious-bets safety rules
         run: python -m unittest discover -s tests -p "test_audacious_bets.py" -v
+      - name: Test simple Poisson prediction markets
+        run: python -m unittest discover -s tests -p "test_simple_prediction_markets.py" -v
       - name: Test local fixture sync guidance
         run: python -m unittest discover -s tests -p "test_local_sync_guidance.py" -v
       - name: Test OpenFootball fixture synchronization
