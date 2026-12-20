@@ -279,6 +279,7 @@ def write_provenance_manifest(registry, data, processed, skipped):
             "general_weight": GENERAL_WEIGHT,
             "min_samples": MIN_SAMPLES,
             "markets": MARKETS,
+            "matches_total": int(processed + skipped),
             "matches_processed": int(processed),
             "matches_skipped": int(skipped),
             "git_commit": git_commit,
@@ -294,7 +295,7 @@ def write_provenance_manifest(registry, data, processed, skipped):
     manifest_path = MODEL_DIR / "provenance.json"
     temporary_path = manifest_path.with_suffix(".json.tmp")
     temporary_path.write_text(
-        json.dumps(manifest, indent=2, ensure_ascii=False) + "\\n",
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
     temporary_path.replace(manifest_path)
