@@ -8,6 +8,7 @@ on:
       - feature/supabase-local-postgresql
       - feature/player-predictions-audacious-bets
       - chore/repository-cleanup
+      - feature/simple-poisson-engine # Validate calibration audit pull requests
   push:
     branches:
       - feature/supabase-local-postgresql
@@ -15,6 +16,7 @@ on:
       - feature/api-football-quota-manager
       - feature/player-predictions-audacious-bets
       - feature/simple-poisson-engine # Validate prediction engine changes
+      - feature/calibration-validation-audit # Validate calibration audit changes
       - chore/repository-cleanup # Validate repository cleanup changes
       - 'audit/**' # Validate PostgreSQL audit branches
 
@@ -47,6 +49,9 @@ jobs:
         run: python -m unittest discover -s tests -p "test_audacious_bets.py" -v
       - name: Test simple Poisson prediction markets
         run: python -m unittest discover -s tests -p "test_simple_prediction_markets.py" -v
+
+      - name: Test calibration validation audit
+        run: python -m unittest discover -s tests -p "test_calibration_validation_audit.py" -v
       - name: Test local fixture sync guidance
         run: python -m unittest discover -s tests -p "test_local_sync_guidance.py" -v
       - name: Test OpenFootball fixture synchronization
