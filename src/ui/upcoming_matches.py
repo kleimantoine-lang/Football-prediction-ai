@@ -791,6 +791,43 @@ def render_upcoming_matches(registry):
                 _render_data_coverage(result)
 
             st.markdown("---")
+            st.markdown("### 🏆 Résultat du match (1N2)")
+            st.caption(
+                "Probabilités brutes issues du modèle de Poisson : victoire à domicile, "
+                "match nul ou victoire à l'extérieur."
+            )
+            outcome = result["match_outcome_probabilities"]
+            outcome_columns = st.columns(3)
+            outcome_columns[0].metric(
+                f"Victoire {selected.home_team}",
+                f"{outcome['home_win']:.1%}",
+            )
+            outcome_columns[1].metric("Match nul", f"{outcome['draw']:.1%}")
+            outcome_columns[2].metric(
+                f"Victoire {selected.away_team}",
+                f"{outcome['away_win']:.1%}",
+            )
+
+            with st.expander("Voir les 5 scores exacts les plus probables"):
+                score_rows = [
+                    {
+                        "Score": f"{home_goals} - {away_goals}",
+                        "Probabilité": probability,
+                    }
+                    for home_goals, away_goals, probability in result["top_scores"]
+                ]
+                score_frame = pd.DataFrame(score_rows)
+                st.dataframe(
+                    score_frame.style.format({"Probabilité": "{:.1%}"}),
+                    use_container_width=True,
+                    hide_index=True,
+                )
+                st.caption(
+                    "Les scores sont des scénarios classés par probabilité, "
+                    "pas des résultats annoncés."
+                )
+
+            st.markdown("---")
             st.markdown("### 🎯 Les pronostics expliqués")
             st.caption(
                 "Le pourcentage représente une probabilité estimée. "
