@@ -127,44 +127,65 @@ def reliability_curve(probabilities, outcomes, bins=RELIABILITY_BINS):
     }
 
 
-def bootstrap_mean_ci(differences, rng, replicates=BOOTSTRAP_REPLICATES,
-                      batch_size=BOOTSTRAP_BATCH_SIZE):
-    """IC percentile bilatéral de la moyenne, par bootstrap apparié."""
+def bootstrap_matrix_ci(differences, rng, replicates=BOOTSTRAP_REPLICATES,
+                        batch_size=BOOTSTRAP_BATCH_SIZE):
+    """Bootstrap apparié par match ; chaque ligne conserve tous les marchés."""
     values = np.asarray(differences, dtype=float)
-    if values.ndim != 1 or len(values) == 0:
-        raise ValueError("Le bootstrap nécessite des différences appariées.")
-    observed = float(values.mean())
-    if len(values) < 2:
-        return {
-            "n": int(len(values)), "mean": observed, "ci_low": None,
-            "ci_high": None, "replicates_positive": None,
-            "identical": False, "insufficient": True,
-        }
-    if np.all(np.abs(values) <= 1e-15):
-        return {
-            "n": int(len(values)), "mean": 0.0, "ci_low": 0.0,
-            "ci_high": 0.0, "replicates_positive": None, "identical": True,
-        }
+    if values.ndim == 1:
+        values = values.reshape(-1, 1)
+    if values.ndim != 2 or values.shape[0] == 0:
+        raise ValueError("Le bootstrap nécessite une matrice de différences appariées.")
 
-    samples = np.empty(replicates, dtype=float)
+    n_matches, n_metrics = values.shape
+    observed = values.mean(axis=0)
+    if n_matches < 2:
+        return [{
+            "n": int(n_matches), "mean": float(observed[index]),
+            "ci_low": None, "ci_high": None,
+            "replicates_positive": None, "identical": False,
+            "insufficient": True,
+        } for index in range(n_metrics)]
+
+    identical = np.all(np.abs(values) <= 1e-15, axis=0)
+    samples = np.empty((replicates, n_metrics), dtype=float)
     offset = 0
     while offset < replicates:
         size = min(batch_size, replicates - offset)
-        indexes = rng.integers(0, len(values), size=(size, len(values)))
+        # Un même tirage de matchs est utilisé simultanément pour chaque marché.
+        indexes = rng.integers(0, n_matches, size=(size, n_matches))
         samples[offset:offset + size] = values[indexes].mean(axis=1)
         offset += size
 
-    low, high = np.quantile(samples, [0.025, 0.975])
-    return {
-        "n": int(len(values)),
-        "mean": observed,
-        "ci_low": float(low),
-        "ci_high": float(high),
-        "replicates_positive": float(np.mean(samples > 0)),
-        "identical": False,
-        "insufficient": False,
-    }
+    results = []
+    for metric_index in range(n_metrics):
+        if identical[metric_index]:
+            results.append({
+                "n": int(n_matches), "mean": 0.0, "ci_low": 0.0,
+                "ci_high": 0.0, "replicates_positive": None,
+                "identical": True, "insufficient": False,
+            })
+            continue
+        low, high = np.quantile(samples[:, metric_index], [0.025, 0.975])
+        results.append({
+            "n": int(n_matches),
+            "mean": float(observed[metric_index]),
+            "ci_low": float(low),
+            "ci_high": float(high),
+            "replicates_positive": float(
+                np.mean(samples[:, metric_index] > 0)
+            ),
+            "identical": False,
+            "insufficient": False,
+        })
+    return results
 
+
+def bootstrap_mean_ci(differences, rng, replicates=BOOTSTRAP_REPLICATES,
+                      batch_size=BOOTSTRAP_BATCH_SIZE):
+    """Compatibilité et test univarié du bootstrap apparié."""
+    return bootstrap_matrix_ci(
+        differences, rng, replicates=replicates, batch_size=batch_size
+    )[0]
 
 def _loss_differences(records, market, metric):
     raw_losses = []
@@ -203,13 +224,20 @@ def summarize_group(records, rng):
             probabilities = [record[version.lower()][market] for record in records]
             market_result[version] = score_probabilities(probabilities, outcomes)
 
-        market_result["bootstrap_brier_gain"] = bootstrap_mean_ci(
-            _loss_differences(records, market, "brier"), rng
-        )
-        market_result["bootstrap_log_loss_gain"] = bootstrap_mean_ci(
-            _loss_differences(records, market, "log_loss"), rng
-        )
         summary["markets"][market] = market_result
+
+    # Un même échantillonnage de matchs est partagé entre les quatre marchés.
+    brier_matrix = np.column_stack([
+        _loss_differences(records, market, "brier") for market in MARKETS
+    ])
+    log_loss_matrix = np.column_stack([
+        _loss_differences(records, market, "log_loss") for market in MARKETS
+    ])
+    brier_intervals = bootstrap_matrix_ci(brier_matrix, rng)
+    log_loss_intervals = bootstrap_matrix_ci(log_loss_matrix, rng)
+    for index, market in enumerate(MARKETS):
+        summary["markets"][market]["bootstrap_brier_gain"] = brier_intervals[index]
+        summary["markets"][market]["bootstrap_log_loss_gain"] = log_loss_intervals[index]
     return summary
 
 
