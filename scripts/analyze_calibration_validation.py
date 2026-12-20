@@ -39,6 +39,7 @@ VENUE_WEIGHT = 0.60
 GENERAL_WEIGHT = 0.40
 MARKETS = ("over_1.5", "over_2.5", "over_3.5", "btts")
 VERSIONS = ("Brut", "Actif")
+VERSION_KEYS = {"Brut": "raw", "Actif": "active"}
 ACTIVE_DIR = ROOT_DIR / "models" / "calibrators"
 BOOTSTRAP_REPLICATES = 10_000
 BOOTSTRAP_SEED = 20261220
@@ -221,7 +222,7 @@ def summarize_group(records, rng):
         outcomes = [record["outcomes"][market] for record in records]
         market_result = {}
         for version in VERSIONS:
-            probabilities = [record[version.lower()][market] for record in records]
+            probabilities = [record[VERSION_KEYS[version]][market] for record in records]
             market_result[version] = score_probabilities(probabilities, outcomes)
 
         summary["markets"][market] = market_result
@@ -349,7 +350,7 @@ def build_report(registry, total_matches, records, skipped):
         curves[market] = {}
         for version in VERSIONS:
             curves[market][version] = reliability_curve(
-                [record[version.lower()][market] for record in records],
+                [record[VERSION_KEYS[version]][market] for record in records],
                 [record["outcomes"][market] for record in records],
             )
         ece_by_competition[market] = {}
@@ -357,7 +358,7 @@ def build_report(registry, total_matches, records, skipped):
             ece_by_competition[market][competition] = {}
             for version in VERSIONS:
                 curve = reliability_curve(
-                    [record[version.lower()][market] for record in group_records],
+                    [record[VERSION_KEYS[version]][market] for record in group_records],
                     [record["outcomes"][market] for record in group_records],
                 )
                 ece_by_competition[market][competition][version] = {
