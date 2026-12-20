@@ -131,9 +131,15 @@ def bootstrap_mean_ci(differences, rng, replicates=BOOTSTRAP_REPLICATES,
                       batch_size=BOOTSTRAP_BATCH_SIZE):
     """IC percentile bilatéral de la moyenne, par bootstrap apparié."""
     values = np.asarray(differences, dtype=float)
-    if values.ndim != 1 or len(values) < 2:
-        raise ValueError("Le bootstrap nécessite au moins deux différences appariées.")
+    if values.ndim != 1 or len(values) == 0:
+        raise ValueError("Le bootstrap nécessite des différences appariées.")
     observed = float(values.mean())
+    if len(values) < 2:
+        return {
+            "n": int(len(values)), "mean": observed, "ci_low": None,
+            "ci_high": None, "replicates_positive": None,
+            "identical": False, "insufficient": True,
+        }
     if np.all(np.abs(values) <= 1e-15):
         return {
             "n": int(len(values)), "mean": 0.0, "ci_low": 0.0,
@@ -156,6 +162,7 @@ def bootstrap_mean_ci(differences, rng, replicates=BOOTSTRAP_REPLICATES,
         "ci_high": float(high),
         "replicates_positive": float(np.mean(samples > 0)),
         "identical": False,
+        "insufficient": False,
     }
 
 
@@ -187,6 +194,8 @@ def _loss_differences(records, market, metric):
 
 def summarize_group(records, rng):
     summary = {"n_matches": len(records), "markets": {}}
+    if not records:
+        return summary
     for market in MARKETS:
         outcomes = [record["outcomes"][market] for record in records]
         market_result = {}
@@ -398,6 +407,9 @@ def print_report(report):
     for group, summary in report["metrics_and_bootstrap"].items():
         print(f"\n### {group} (N={summary['n_matches']})")
         for market in MARKETS:
+            if market not in summary["markets"]:
+                print(f"  {market}: aucune donnée")
+                continue
             values = summary["markets"][market]
             raw = values["Brut"]
             active = values["Actif"]
@@ -405,13 +417,20 @@ def print_report(report):
             log_ci = values["bootstrap_log_loss_gain"]
             if ci["identical"]:
                 interval = "IC95% [0, 0] (identique)"
+            elif ci.get("insufficient"):
+                interval = "IC95% indisponible (N<2)"
             else:
                 interval = f"IC95% [{ci['ci_low']:+.6f}, {ci['ci_high']:+.6f}]"
+            log_interval = (
+                "IC95% LL indisponible (N<2)"
+                if log_ci.get("insufficient")
+                else f"IC95% LL [{log_ci['ci_low']:+.6f}, {log_ci['ci_high']:+.6f}]"
+            )
             print(
                 f"  {market:<9} Brier {raw['brier']:.5f} -> {active['brier']:.5f} "
                 f"| gain {ci['mean']:+.6f} {interval} "
                 f"| LogLoss {raw['log_loss']:.5f} -> {active['log_loss']:.5f} "
-                f"| IC95% LL [{log_ci['ci_low']:+.6f}, {log_ci['ci_high']:+.6f}]"
+                f"| {log_interval}"
             )
 
     print("\nCOURBES DE FIABILITÉ — agrégat tous championnats")
@@ -458,7 +477,7 @@ def print_report(report):
 
 def export_reports(report, output_dir):
     output_dir.mkdir(parents=True, exist_ok=True)
-    stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     json_path = output_dir / f"calibration_audit_{stamp}.json"
     reliability_path = output_dir / f"calibration_reliability_{stamp}.csv"
     skipped_path = output_dir / f"calibration_skipped_{stamp}.csv"
