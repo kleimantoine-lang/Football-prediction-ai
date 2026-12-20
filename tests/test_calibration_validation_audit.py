@@ -4,6 +4,7 @@ import numpy as np
 
 from scripts.analyze_calibration_validation import (
     actual_outcomes,
+    bootstrap_matrix_ci,
     bootstrap_mean_ci,
     reliability_curve,
     score_probabilities,
@@ -42,6 +43,18 @@ class CalibrationValidationAuditTests(unittest.TestCase):
         self.assertGreater(result["mean"], 0)
         self.assertGreater(result["ci_low"], 0)
         self.assertFalse(result["identical"])
+
+    def test_matrix_bootstrap_returns_one_interval_per_market(self):
+        differences = np.asarray([
+            [0.10, 0.05, 0.03, 0.02],
+            [0.12, 0.06, 0.04, 0.03],
+            [0.08, 0.04, 0.02, 0.01],
+        ])
+        results = bootstrap_matrix_ci(
+            differences, np.random.default_rng(7), replicates=200, batch_size=25
+        )
+        self.assertEqual(len(results), 4)
+        self.assertTrue(all(result["ci_low"] > 0 for result in results))
 
     def test_bootstrap_identical_models_have_zero_interval(self):
         result = bootstrap_mean_ci(
