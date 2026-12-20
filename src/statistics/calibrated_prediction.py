@@ -72,9 +72,11 @@ def calculate_value_bets(probabilities, bookmaker_odds):
 
 
 def load_calibrators():
-    """Charge les calibrateurs Platt enregistrés."""
+    """Charge les calibrateurs Platt ; le moteur reste utilisable sans calibrateur."""
     registry = CalibrationRegistry()
-    registry.load_all(CALIBRATOR_DIR)
+    registry_path = CALIBRATOR_DIR / "registry.joblib"
+    if registry_path.exists():
+        registry.load_all(CALIBRATOR_DIR)
     return registry
 
 
@@ -93,24 +95,51 @@ def poisson_distribution(lam, max_goals=MAX_GOALS):
     return [probability / total for probability in probabilities]
 
 
-def calculate_market_probabilities(lambda_home, lambda_away):
-    """Calcule les probabilités brutes Over 1.5/2.5/3.5 et BTTS."""
+def calculate_score_probabilities(lambda_home, lambda_away):
+    """Retourne la distribution des scores exacts, triée du plus probable au moins probable."""
     home = poisson_distribution(lambda_home)
     away = poisson_distribution(lambda_away)
+    scores = [
+        (home_goals, away_goals, p_home * p_away)
+        for home_goals, p_home in enumerate(home)
+        for away_goals, p_away in enumerate(away)
+    ]
+
+    # La normalisation protège les calculs contre les effets d'une distribution tronquée.
+    total = sum(probability for _, _, probability in scores)
+    if not math.isfinite(total) or total <= 0:
+        raise ValueError("Distribution des scores invalide.")
+
+    normalized = [
+        (home_goals, away_goals, probability / total)
+        for home_goals, away_goals, probability in scores
+    ]
+    return sorted(normalized, key=lambda item: item[2], reverse=True)
+
+
+def calculate_market_probabilities(lambda_home, lambda_away):
+    """Calcule les probabilités brutes 1N2, Over/Under et BTTS avec Poisson."""
+    scores = calculate_score_probabilities(lambda_home, lambda_away)
     total_goals = [0.0] * (MAX_GOALS * 2 + 1)
 
-    for home_goals, p_home in enumerate(home):
-        for away_goals, p_away in enumerate(away):
-            total_goals[home_goals + away_goals] += p_home * p_away
+    for home_goals, away_goals, probability in scores:
+        total_goals[home_goals + away_goals] += probability
 
     def over_probability(line):
-        return 1.0 - sum(total_goals[:line + 1])
+        return sum(
+            probability
+            for total, probability in enumerate(total_goals)
+            if total > line
+        )
 
     return {
+        "home_win": sum(p for h, a, p in scores if h > a),
+        "draw": sum(p for h, a, p in scores if h == a),
+        "away_win": sum(p for h, a, p in scores if h < a),
         "over_1.5": over_probability(1),
         "over_2.5": over_probability(2),
         "over_3.5": over_probability(3),
-        "btts": (1.0 - home[0]) * (1.0 - away[0]),
+        "btts": sum(p for h, a, p in scores if h > 0 and a > 0),
     }
 
 
@@ -185,6 +214,7 @@ def predict_calibrated_match(
     lambda_away = prediction["lambda_away"]
 
     raw_probabilities = calculate_market_probabilities(lambda_home, lambda_away)
+    score_probabilities = calculate_score_probabilities(lambda_home, lambda_away)
     calibrated_probabilities = {
         market: registry.predict(competition, market, raw_probabilities[market])
         for market in MARKETS
@@ -206,6 +236,12 @@ def predict_calibrated_match(
         "total_expected_goals": lambda_home + lambda_away,
         "raw_probabilities": raw_probabilities,
         "calibrated_probabilities": calibrated_probabilities,
+        "top_scores": score_probabilities[:5],
+        "match_outcome_probabilities": {
+            "home_win": raw_probabilities["home_win"],
+            "draw": raw_probabilities["draw"],
+            "away_win": raw_probabilities["away_win"],
+        },
         "calibration_loaded": len(registry.calibrators),
         "team_statistics": {
             "home": home_stats,
