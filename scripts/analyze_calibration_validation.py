@@ -238,12 +238,15 @@ def evaluate_matches():
             cursor.execute("SET TRANSACTION READ ONLY")
             cursor.execute(
                 """
-                SELECT id, competition, match_date, home_team_id, away_team_id,
-                       home_goals, away_goals
-                FROM public.matches
-                WHERE match_date >= %s AND match_date < %s
-                  AND home_goals IS NOT NULL AND away_goals IS NOT NULL
-                ORDER BY match_date ASC, id ASC
+                SELECT m.id, m.competition, m.match_date,
+                       m.home_team_id, m.away_team_id, m.home_goals, m.away_goals,
+                       home.name AS home_team_name, away.name AS away_team_name
+                FROM public.matches AS m
+                LEFT JOIN public.teams AS home ON home.id = m.home_team_id
+                LEFT JOIN public.teams AS away ON away.id = m.away_team_id
+                WHERE m.match_date >= %s AND m.match_date < %s
+                  AND m.home_goals IS NOT NULL AND m.away_goals IS NOT NULL
+                ORDER BY m.match_date ASC, m.id ASC
                 """,
                 (TEST_START, TEST_END),
             )
@@ -253,7 +256,7 @@ def evaluate_matches():
 
             for index, match in enumerate(matches, start=1):
                 (match_id, competition, match_date, home_id, away_id,
-                 home_goals, away_goals) = match
+                 home_goals, away_goals, home_name, away_name) = match
                 try:
                     prediction = engine.predict_expected_goals(
                         cursor, home_id, away_id, competition,
@@ -287,6 +290,8 @@ def evaluate_matches():
                         "match_date": str(match_date),
                         "home_team_id": int(home_id),
                         "away_team_id": int(away_id),
+                        "home_team_name": home_name,
+                        "away_team_name": away_name,
                         "error_type": type(error).__name__,
                         "reason": str(error),
                     })
@@ -470,8 +475,9 @@ def print_report(report):
         for item in report["skipped_matches"]:
             print(
                 f"  ID={item['match_id']} | {item['match_date']} | "
-                f"{item['competition']} | équipes {item['home_team_id']} vs "
-                f"{item['away_team_id']} | {item['error_type']}: {item['reason']}"
+                f"{item['competition']} | {item['home_team_name'] or item['home_team_id']} "
+                f"vs {item['away_team_name'] or item['away_team_id']} | "
+                f"{item['error_type']}: {item['reason']}"
             )
 
 
@@ -506,7 +512,8 @@ def export_reports(report, output_dir):
     with skipped_path.open("w", newline="", encoding="utf-8-sig") as file:
         fields = [
             "match_id", "competition", "match_date", "home_team_id",
-            "away_team_id", "error_type", "reason",
+            "away_team_id", "home_team_name", "away_team_name",
+            "error_type", "reason",
         ]
         writer = csv.DictWriter(file, fieldnames=fields)
         writer.writeheader()
