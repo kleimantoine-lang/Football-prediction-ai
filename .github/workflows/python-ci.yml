@@ -14,6 +14,7 @@ on:
       - fix/postgres-target-neutrality
       - feature/api-football-quota-manager
       - feature/player-predictions-audacious-bets
+      - feature/simple-poisson-engine # Validate prediction engine changes
       - chore/repository-cleanup # Validate repository cleanup changes
       - 'audit/**' # Validate PostgreSQL audit branches
 
