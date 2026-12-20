@@ -7,9 +7,14 @@ Les résultats futurs ne sont donc pas utilisés pour prédire ce match.
 Période d'entraînement : 2016-07-01 à 2025-07-01.
 """
 
+import hashlib
+import json
 import math
 import os
+import platform
+import subprocess
 import sys
+from datetime import datetime, timezone
 from collections import defaultdict
 from pathlib import Path
 
@@ -216,6 +221,88 @@ def build_training_data(cursor, matches):
 
 
 # --------------------------------------------------
+# TRAÇABILITÉ DE L'ENTRAÎNEMENT
+# --------------------------------------------------
+
+def _sha256_file(path):
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as file:
+        for chunk in iter(lambda: file.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def write_provenance_manifest(registry, data, processed, skipped):
+    """Écrit les métadonnées de provenance après la sauvegarde du registre."""
+    artifact_path = MODEL_DIR / "registry.joblib"
+    if not artifact_path.is_file():
+        raise FileNotFoundError(f"Registre sauvegardé introuvable : {artifact_path}")
+
+    source_files = (
+        ROOT_DIR / "scripts" / "train_calibrators.py",
+        ROOT_DIR / "src" / "statistics" / "prediction_engine.py",
+        ROOT_DIR / "src" / "statistics" / "calibration.py",
+    )
+    try:
+        git_commit = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=ROOT_DIR,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        git_commit = None
+
+    per_calibrator = {}
+    for (competition, market), calibrator in sorted(registry.calibrators.items()):
+        per_calibrator[f"{competition}|{market}"] = {
+            "training_samples": int(calibrator.training_samples),
+            "min_samples": int(calibrator.min_samples),
+        }
+
+    manifest = {
+        "schema_version": 1,
+        "created_at_utc": datetime.now(timezone.utc).isoformat(),
+        "artifact": {
+            "filename": artifact_path.name,
+            "size_bytes": artifact_path.stat().st_size,
+            "sha256": _sha256_file(artifact_path),
+        },
+        "training": {
+            "method": "Platt Scaling",
+            "source_table": "public.matches",
+            "start_inclusive": TRAIN_START,
+            "end_exclusive": TRAIN_END,
+            "recent_matches": RECENT_MATCHES,
+            "venue_weight": VENUE_WEIGHT,
+            "general_weight": GENERAL_WEIGHT,
+            "min_samples": MIN_SAMPLES,
+            "markets": MARKETS,
+            "matches_total": int(processed + skipped),
+            "matches_processed": int(processed),
+            "matches_skipped": int(skipped),
+            "git_commit": git_commit,
+            "python_version": platform.python_version(),
+        },
+        "calibrators": per_calibrator,
+        "source_sha256": {
+            str(path.relative_to(ROOT_DIR)): _sha256_file(path)
+            for path in source_files if path.is_file()
+        },
+    }
+
+    manifest_path = MODEL_DIR / "provenance.json"
+    temporary_path = manifest_path.with_suffix(".json.tmp")
+    temporary_path.write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    temporary_path.replace(manifest_path)
+    print(f"Manifeste de provenance sauvegardé : {manifest_path}")
+
+
+# --------------------------------------------------
 # ENTRAÎNEMENT ET SAUVEGARDE
 # --------------------------------------------------
 
@@ -294,6 +381,8 @@ def main():
     print(f"Matchs ignorés : {skipped}")
 
     registry = train_calibrators(data)
+    if registry.calibrators:
+        write_provenance_manifest(registry, data, processed, skipped)
 
     print("\nRÉSULTAT FINAL")
     print("=" * 55)
