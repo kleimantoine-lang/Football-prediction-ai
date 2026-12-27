@@ -9,6 +9,7 @@ from src.database.postgres import postgres_connection
 RECENT_MATCHES = 10
 MIN_RECENT_MATCHES = 5
 MIN_VENUE_MATCHES = 3
+VENUE_FALLBACK_POLICY = "adaptive_linear_v1"
 MIN_LEAGUE_MATCHES = 30
 
 VENUE_WEIGHT = 0.60
@@ -172,12 +173,24 @@ def get_league_averages(cursor, competition, as_of_date=None):
 # CALCUL DES FORCES
 # ==========================================
 
-def blend_strength(venue_value, general_value):
-    """Combine les performances spécifiques et générales."""
+def blend_strength(venue_value, general_value, venue_matches_count):
+    """Combine les forces avec un poids domicile/extérieur adapté à l'échantillon.
+
+    Le poids spécifique atteint VENUE_WEIGHT seulement à partir de
+    MIN_VENUE_MATCHES. En dessous, il diminue linéairement. Le poids
+    général complète toujours à 1, ce qui évite de surinterpréter
+    quelques rencontres dans un contexte domicile/extérieur.
+    """
+    if venue_matches_count < 0:
+        raise ValueError("Le nombre de matchs de contexte ne peut pas être négatif.")
+
+    reliability = min(venue_matches_count / MIN_VENUE_MATCHES, 1.0)
+    effective_venue_weight = VENUE_WEIGHT * reliability
+    effective_general_weight = 1.0 - effective_venue_weight
 
     return (
-        VENUE_WEIGHT * venue_value
-        + GENERAL_WEIGHT * general_value
+        effective_venue_weight * venue_value
+        + effective_general_weight * general_value
     )
 
 
@@ -211,21 +224,24 @@ def calculate_team_strengths(
     if len(general_matches) < MIN_RECENT_MATCHES:
         return None
 
-    if len(venue_matches) < MIN_VENUE_MATCHES:
-        return None
-
     general_stats = calculate_weighted_statistics(
         general_matches,
         team_id
     )
 
+    if general_stats is None:
+        return None
+
+    # L'échantillon domicile/extérieur peut être plus petit que le seuil :
+    # il est alors utilisé avec un poids réduit, sans bloquer la prédiction.
     venue_stats = calculate_weighted_statistics(
         venue_matches,
         team_id
     )
+    venue_matches_count = len(venue_matches)
 
-    if general_stats is None or venue_stats is None:
-        return None
+    # Sans aucun match dans ce contexte, seule la forme générale est utilisée.
+    effective_venue_stats = venue_stats or general_stats
 
     # Les références dépendent du lieu du match.
     if venue == "home":
@@ -238,18 +254,26 @@ def calculate_team_strengths(
     general_reference = league_averages["overall"]
 
     attack_strength = blend_strength(
-        venue_stats["scored"] / venue_attack_reference,
-        general_stats["scored"] / general_reference
+        effective_venue_stats["scored"] / venue_attack_reference,
+        general_stats["scored"] / general_reference,
+        venue_matches_count,
     )
 
     defence_weakness = blend_strength(
-        venue_stats["conceded"] / venue_defence_reference,
-        general_stats["conceded"] / general_reference
+        effective_venue_stats["conceded"] / venue_defence_reference,
+        general_stats["conceded"] / general_reference,
+        venue_matches_count,
+    )
+
+    effective_venue_weight = VENUE_WEIGHT * min(
+        venue_matches_count / MIN_VENUE_MATCHES, 1.0
     )
 
     return {
         "matches": general_stats["matches"],
-        "venue_matches": venue_stats["matches"],
+        "venue_matches": venue_matches_count,
+        "venue_weight": effective_venue_weight,
+        "general_weight": 1.0 - effective_venue_weight,
         "attack_strength": attack_strength,
         "defence_weakness": defence_weakness,
         "general_stats": general_stats,

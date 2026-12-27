@@ -7,20 +7,23 @@ on:
     branches:
       - feature/supabase-local-postgresql
       - feature/player-predictions-audacious-bets
+      - feature/simple-poisson-engine
+      - feature/calibration-validation-audit
+      - feature/calibrator-provenance-audit
+      - feature/audacious-bets-value-analysis
       - chore/repository-cleanup
-      - feature/simple-poisson-engine # Validate calibration audit pull requests
-      - feature/calibration-validation-audit # Validate calibrator provenance pull requests
   push:
     branches:
       - feature/supabase-local-postgresql
       - fix/postgres-target-neutrality
       - feature/api-football-quota-manager
       - feature/player-predictions-audacious-bets
-      - feature/simple-poisson-engine # Validate prediction engine changes
-      - feature/calibration-validation-audit # Validate calibration audit changes
-      - feature/calibrator-provenance-audit # Validate calibrator provenance changes
-      - chore/repository-cleanup # Validate repository cleanup changes
-      - 'audit/**' # Validate PostgreSQL audit branches
+      - feature/simple-poisson-engine
+      - feature/calibration-validation-audit
+      - feature/calibrator-provenance-audit
+      - feature/audacious-bets-value-analysis
+      - chore/repository-cleanup
+      - 'audit/**'
 
 permissions:
   contents: read
@@ -47,17 +50,24 @@ jobs:
       - name: Test player stats importer safeguards
         run: python -m unittest discover -s tests -p "test_player_stats_importer.py" -v
 
-      - name: Test audacious-bets safety rules
+      - name: Test audacious-bets safety and value calculations
         run: python -m unittest discover -s tests -p "test_audacious_bets.py" -v
+
+      - name: Test adaptive venue weighting for sparse team history
+        run: python -m unittest discover -s tests -p "test_adaptive_venue_weight.py" -v
+
       - name: Test simple Poisson prediction markets
         run: python -m unittest discover -s tests -p "test_simple_prediction_markets.py" -v
 
       - name: Test calibration validation audit
         run: python -m unittest discover -s tests -p "test_calibration_validation_audit.py" -v
+
       - name: Test calibrator provenance audit
         run: python -m unittest discover -s tests -p "test_calibrator_provenance_audit.py" -v
+
       - name: Test local fixture sync guidance
         run: python -m unittest discover -s tests -p "test_local_sync_guidance.py" -v
+
       - name: Test OpenFootball fixture synchronization
         run: python -m unittest discover -s tests -p "test_sync_fixtures.py" -v
 
@@ -65,7 +75,7 @@ jobs:
         run: python -c "from src.database.postgres import get_database_target, connect_postgres; from src.api.football import api_get; from src.api.quota import reserve_api_call, get_daily_usage; print('Database and API quota helpers import successfully')"
 
   quota-integration:
-    name: Test quota ledger on PostgreSQL
+    name: Test quota ledger on isolated PostgreSQL
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -73,14 +83,16 @@ jobs:
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: football_prediction
+          POSTGRES_DB: football_prediction_test
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U postgres -d football_prediction"
+          --health-cmd "pg_isready -U postgres -d football_prediction_test"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
+    env:
+      FOOTBALL_TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/football_prediction_test
     steps:
       - name: Checkout
         uses: actions/checkout@v4
