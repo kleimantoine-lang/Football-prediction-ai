@@ -139,6 +139,7 @@ def classify_match(cursor, competition: str, match_date: date, home_id: int, awa
 
 def import_data(*, apply: bool, start_year: int, end_year: int, source_base: str = SOURCE_BASE) -> Counter:
     counts: Counter = Counter()
+    unmapped_names: Counter = Counter()
     with postgres_connection() as connection:
         with connection.cursor() as cursor:
             team_lookup = load_team_lookup(cursor)
@@ -165,6 +166,12 @@ def import_data(*, apply: bool, start_year: int, end_year: int, source_base: str
                         away_id = team_lookup.get(normalize_team_name(away_name))
                         if home_id is None or away_id is None or home_id == away_id:
                             counts["unmapped_team"] += 1
+                            if home_id is None:
+                                unmapped_names[f"DOMICILE: {home_name}"] += 1
+                            if away_id is None:
+                                unmapped_names[f"EXTÉRIEUR: {away_name}"] += 1
+                            if home_id is not None and away_id is not None and home_id == away_id:
+                                counts["same_team_after_normalization"] += 1
                             continue
 
                         score = parse_final_score(source_match)
@@ -207,6 +214,7 @@ def import_data(*, apply: bool, start_year: int, end_year: int, source_base: str
                     if apply:
                         connection.commit()
 
+    counts["_unmapped_names"] = unmapped_names
     return counts
 
 
@@ -226,8 +234,15 @@ def main() -> int:
     )
     mode = "IMPORT APPLIQUÉ" if args.apply else "SIMULATION — AUCUNE ÉCRITURE"
     print(f"\n{mode}")
+    unmapped_names = counts.pop("_unmapped_names", Counter())
     for key, value in sorted(counts.items()):
         print(f"- {key}: {value}")
+    if unmapped_names:
+        print("\\nÉQUIPES NON RECONNUES (fréquence par nom et côté) :")
+        for name, frequency in unmapped_names.most_common(100):
+            print(f"- {name}: {frequency}")
+        if len(unmapped_names) > 100:
+            print(f"- ... {len(unmapped_names) - 100} autres variantes")
     if not args.apply:
         print("\nPour appliquer exactement ce périmètre : relancer avec --apply.")
     return 0
