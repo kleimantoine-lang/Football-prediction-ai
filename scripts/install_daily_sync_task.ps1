@@ -30,10 +30,10 @@ $trigger = New-ScheduledTaskTrigger -Daily -At ([datetime]::Today.Add($parsedTim
 $settings = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 30) -RestartCount 2 -RestartInterval (New-TimeSpan -Minutes 10)
 $principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive -RunLevel Limited
 
-Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $trigger -Settings $settings -Principal $principal -Description "Synchronise les calendriers et scores OpenFootball dans PostgreSQL local." -Force | Out-Null
+Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $trigger -Settings $settings -Principal $principal -Description "Synchronise les calendriers et scores API-Football dans PostgreSQL local." -Force | Out-Null
 
 Write-Host "Tâche '$TaskName' enregistrée : tous les jours à $StartTime (heure locale)." -ForegroundColor Green
 Write-Host "Elle s'exécute lorsque cette session Windows est ouverte."
-Write-Host "Aucun appel API-Football n'est effectué par cette synchronisation."
+Write-Host "Les appels API-Football utilisent le quota partagé et la clé API_FOOTBALL_KEY."
 Write-Host "Pour tester maintenant : Start-ScheduledTask -TaskName '$TaskName'"
 Write-Host "Journaux : $env:LOCALAPPDATA\FootballPredictionAI\logs"

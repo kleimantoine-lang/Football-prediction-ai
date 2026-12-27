@@ -616,8 +616,7 @@ def render_upcoming_matches(registry):
     )
 
     st.caption(
-        "Source gratuite : OpenFootball. Les calendriers peuvent être incomplets "
-        "ou publiés tardivement selon les compétitions."
+        "Source des calendriers et scores : API-Football."
     )
 
     if matches.empty:
@@ -625,7 +624,7 @@ def render_upcoming_matches(registry):
             "Aucun match à venir n'est actuellement présent dans la base. "
             "Depuis le PC qui héberge PostgreSQL local, lance "
             "`python scripts/sync_fixtures.py`, puis actualise cette page. "
-            "Vérifie également la disponibilité des fichiers de saison OpenFootball."
+            "Vérifie la clé API_FOOTBALL_KEY et l'accès de ton forfait aux saisons récentes."
         )
         _render_prediction_history()
         return

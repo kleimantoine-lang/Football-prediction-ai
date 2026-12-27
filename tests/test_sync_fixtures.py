@@ -1,17 +1,21 @@
-"""Unit tests for deterministic OpenFootball fixture parsing and upserts."""
-from datetime import date
 import unittest
+from datetime import date
 
-from scripts.sync_fixtures import extract_full_time_score, season_labels, upsert_match
+from scripts.sync_fixtures import (
+    extract_final_score,
+    map_provider_status,
+    season_labels,
+    sync_fixture,
+)
 
 
 class FakeCursor:
-    def __init__(self, existing_match=None):
-        self.existing_match = existing_match
+    def __init__(self, existing=None, candidates=None):
+        self.existing = existing
+        self.candidates = candidates or []
         self.last_query = ""
         self.params = None
         self.executed = []
-        self.team_ids = {"Home FC": 10, "Away FC": 20}
 
     def execute(self, query, params=None):
         self.last_query = " ".join(query.split()).lower()
@@ -19,84 +23,104 @@ class FakeCursor:
         self.executed.append((self.last_query, params))
 
     def fetchone(self):
-        if "from public.teams" in self.last_query:
-            team_name = self.params[0]
-            team_id = self.team_ids.get(team_name)
-            return (team_id,) if team_id is not None else None
-        if "from public.matches" in self.last_query:
-            return self.existing_match
-        if "returning id" in self.last_query:
-            return (99,)
+        if "where api_fixture_id" in self.last_query:
+            return self.existing
         return None
 
-
-class SeasonLabelTests(unittest.TestCase):
-    def test_july_starts_new_season(self):
-        self.assertEqual(
-            season_labels(date(2026, 7, 1)),
-            ["2025-26", "2026-27"],
-        )
-
-    def test_june_stays_in_previous_season(self):
-        self.assertEqual(
-            season_labels(date(2026, 6, 30)),
-            ["2024-25", "2025-26"],
-        )
+    def fetchall(self):
+        if "where competition" in self.last_query:
+            return self.candidates
+        return []
 
 
-class FullTimeScoreTests(unittest.TestCase):
-    def test_extracts_openfootball_dict_score(self):
-        self.assertEqual(
-            extract_full_time_score({"score": {"ft": [2, 1]}}),
-            (2, 1),
-        )
-
-    def test_extracts_legacy_list_score(self):
-        self.assertEqual(extract_full_time_score({"score": [0, 0]}), (0, 0))
-
-    def test_rejects_missing_or_invalid_score(self):
-        self.assertIsNone(extract_full_time_score({}))
-        self.assertIsNone(extract_full_time_score({"score": {"ft": [1, None]}}))
-        self.assertIsNone(extract_full_time_score({"score": {"ft": ["1", "0"]}}))
+def fixture(status="FT", goals=(2, 1)):
+    return {
+        "fixture_id": 9001,
+        "competition": "Ligue 1",
+        "match_date": date(2026, 12, 20),
+        "home_api_id": 100,
+        "away_api_id": 200,
+        "status_code": status,
+        "score": goals if status in {"FT", "AET", "PEN"} else None,
+    }
 
 
-class MatchUpsertTests(unittest.TestCase):
-    def _match(self, score=None):
-        value = {
-            "date": "2026-12-20",
-            "team1": "Home FC",
-            "team2": "Away FC",
-        }
-        if score is not None:
-            value["score"] = {"ft": score}
-        return value
+class SeasonTests(unittest.TestCase):
+    def test_current_and_previous_seasons(self):
+        self.assertEqual(season_labels(date(2026, 12, 27)), [2026, 2025])
+        self.assertEqual(season_labels(date(2027, 3, 1)), [2026, 2025])
+        self.assertEqual(season_labels(date(2027, 7, 1)), [2027, 2026])
 
-    def test_missing_provider_score_never_erases_existing_final_score(self):
-        cursor = FakeCursor(existing_match=(7, 2, 1, "finished"))
-        result = upsert_match(cursor, "Ligue 1", "France", self._match())
-        updates = [sql for sql, _ in cursor.executed if sql.startswith("update")]
-        self.assertEqual(result, "unchanged")
-        self.assertEqual(updates, [])
 
-    def test_new_final_score_updates_existing_match(self):
-        cursor = FakeCursor(existing_match=(7, 1, 0, "scheduled"))
-        result = upsert_match(cursor, "Ligue 1", "France", self._match([2, 0]))
-        updates = [sql for sql, _ in cursor.executed if sql.startswith("update")]
+class StatusTests(unittest.TestCase):
+    def test_status_mapping(self):
+        self.assertEqual(map_provider_status("FT"), "finished")
+        self.assertEqual(map_provider_status("PST"), "postponed")
+        self.assertEqual(map_provider_status("CANC"), "cancelled")
+        self.assertEqual(map_provider_status("NS"), "scheduled")
+        self.assertEqual(map_provider_status("1H"), "live")
+        self.assertIsNone(map_provider_status("UNKNOWN"))
+
+    def test_only_final_statuses_expose_final_score(self):
+        self.assertEqual(extract_final_score({
+            "fixture": {"status": {"short": "AET"}},
+            "goals": {"home": 2, "away": 1},
+        }), (2, 1))
+        self.assertIsNone(extract_final_score({
+            "fixture": {"status": {"short": "1H"}},
+            "goals": {"home": 1, "away": 0},
+        }))
+        self.assertIsNone(extract_final_score({
+            "fixture": {"status": {"short": "FT"}},
+            "goals": {"home": 1, "away": None},
+        }))
+
+
+class FixtureSyncTests(unittest.TestCase):
+    def test_skips_unmapped_teams(self):
+        cursor = FakeCursor()
+        self.assertEqual(sync_fixture(cursor, fixture(), {100: 10}), "unmapped")
+        self.assertEqual(cursor.executed, [])
+
+    def test_updates_final_score_for_known_fixture(self):
+        cursor = FakeCursor(existing=(7, 1, 0, "scheduled"))
+        result = sync_fixture(cursor, fixture(), {100: 10, 200: 20})
         self.assertEqual(result, "updated")
-        self.assertEqual(len(updates), 1)
-        self.assertIn("home_goals = %s", updates[0])
+        update = [sql for sql, _ in cursor.executed if sql.startswith("update")]
+        self.assertEqual(len(update), 1)
+        self.assertIn("home_goals = %s", update[0])
 
-    def test_identical_final_score_is_unchanged(self):
-        cursor = FakeCursor(existing_match=(7, 2, 0, "finished"))
-        result = upsert_match(cursor, "Ligue 1", "France", self._match([2, 0]))
+    def test_never_erases_existing_final_score_when_provider_score_missing(self):
+        cursor = FakeCursor(existing=(7, 2, 1, "finished"))
+        result = sync_fixture(cursor, fixture(status="NS", goals=None), {100: 10, 200: 20})
         self.assertEqual(result, "unchanged")
+        update = [sql for sql, _ in cursor.executed if sql.startswith("update")]
+        self.assertEqual(len(update), 1)
+        self.assertIn("api_fixture_id", update[0])
+        self.assertNotIn("home_goals =", update[0])
 
-    def test_new_fixture_is_inserted(self):
-        cursor = FakeCursor(existing_match=None)
-        result = upsert_match(cursor, "Ligue 1", "France", self._match())
-        inserts = [sql for sql, _ in cursor.executed if sql.startswith("insert into public.matches")]
+    def test_does_not_mark_finished_without_complete_score(self):
+        cursor = FakeCursor(existing=None, candidates=[])
+        self.assertEqual(
+            sync_fixture(cursor, fixture(status="FT", goals=None), {100: 10, 200: 20}),
+            "skipped",
+        )
+        self.assertFalse(any(sql.startswith("insert") for sql, _ in cursor.executed))
+
+    def test_inserts_new_fixture_when_both_teams_are_mapped(self):
+        cursor = FakeCursor(existing=None, candidates=[])
+        result = sync_fixture(cursor, fixture(), {100: 10, 200: 20})
         self.assertEqual(result, "inserted")
+        inserts = [sql for sql, _ in cursor.executed if sql.startswith("insert into public.matches")]
         self.assertEqual(len(inserts), 1)
+
+    def test_skips_ambiguous_date_fallback(self):
+        cursor = FakeCursor(existing=None, candidates=[
+            (7, None, None, "scheduled"),
+            (8, None, None, "scheduled"),
+        ])
+        self.assertEqual(sync_fixture(cursor, fixture(), {100: 10, 200: 20}), "ambiguous")
+        self.assertFalse(any(sql.startswith("insert") for sql, _ in cursor.executed))
 
 
 if __name__ == "__main__":
