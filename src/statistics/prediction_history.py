@@ -89,6 +89,7 @@ def settle_finished_predictions(connection):
             FROM public.prediction_history AS p
             JOIN public.matches AS m ON m.id = p.match_id
             WHERE p.settled_at IS NULL
+              AND m.status = 'finished'
               AND m.home_goals IS NOT NULL
               AND m.away_goals IS NOT NULL
             """
