@@ -216,7 +216,7 @@ def render_upcoming_matches(registry):
         f"""
         <div class="market-card">
           <div class="eyebrow">{selected['competition']}</div>
-          <h2 style="margin:.45rem 0">{selected['home_team']} <span style="color:#A3E635">vs</span> {selected['away_team']}</h2>
+          <h2 style="margin:.45rem 0">{selected['home_team']} <span style="color:#35D6C3">vs</span> {selected['away_team']}</h2>
           <div class="muted">{_match_label(selected)}</div>
         </div>
         """,
