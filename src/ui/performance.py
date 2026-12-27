@@ -84,7 +84,7 @@ def render_performance_page():
         return
 
     if newly_settled:
-        st.toast(f"{newly_settled} prédiction(s) rapprochée(s) des scores finaux.")
+        st.success(f"{newly_settled} prédiction(s) rapprochée(s) des scores finaux.")
 
     total_count = len(predictions) + pending_count
     first, second, third = st.columns(3)
