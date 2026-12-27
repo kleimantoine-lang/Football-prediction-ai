@@ -12,6 +12,7 @@ on:
       - feature/calibrator-provenance-audit
       - feature/audacious-bets-value-analysis
       - feature/api-football-fixture-identity
+      - feature/interface-redesign
       - chore/repository-cleanup
   push:
     branches:
