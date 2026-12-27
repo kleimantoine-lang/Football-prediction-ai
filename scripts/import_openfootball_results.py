@@ -48,6 +48,8 @@ def normalize_team_name(value: str) -> str:
     tokens = re.findall(r"[a-z0-9]+", text)
     while tokens and tokens[-1] in TEAM_SUFFIXES:
         tokens.pop()
+    while tokens and tokens[0] in {"fc", "afc", "cf", "sc", "ac"}:
+        tokens.pop(0)
     return " ".join(tokens)
 
 
