@@ -126,11 +126,6 @@ def load_calibrators():
     manifest_path = CALIBRATOR_DIR / "provenance.json"
 
     if not artifact_path.exists() or not manifest_path.exists():
-        st.warning(
-            "Calibrateurs désactivés : leur provenance ou leur compatibilité "
-            "avec le moteur actuel n'est pas vérifiable. Réentraîne un registre "
-            "candidat et valide-le avant activation."
-        )
         return registry
 
     with manifest_path.open("r", encoding="utf-8") as manifest_file:
@@ -138,10 +133,6 @@ def load_calibrators():
 
     training = manifest.get("training", {})
     if training.get("venue_fallback_policy") != engine.VENUE_FALLBACK_POLICY:
-        st.warning(
-            "Calibrateurs désactivés : ils n'ont pas été entraînés avec la "
-            "politique actuelle de pondération domicile/extérieur."
-        )
         return registry
 
     registry.load_all(CALIBRATOR_DIR)
@@ -183,6 +174,11 @@ if not database["latest_date"]:
 try:
     registry = load_calibrators()
     calibrator_count = len(registry.calibrators)
+    if calibrator_count == 0:
+        st.warning(
+            "Calibrateurs désactivés ou indisponibles : le registre actif doit "
+            "être réentraîné avec le moteur actuel puis validé avant activation."
+        )
 except Exception as error:
     registry = None
     calibrator_count = 0
