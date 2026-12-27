@@ -17,6 +17,20 @@ CALIBRATOR_DIR = ROOT_DIR / "models" / "calibrators"
 MAX_GOALS = 15
 MARKETS = ["over_1.5", "over_2.5", "over_3.5", "btts"]
 
+# Validation chronologique : 30 % de signal équipe, 70 % de référence championnat.
+TEAM_LEAGUE_WEIGHT = 0.30
+
+
+def blend_team_and_league_lambdas(lambda_home, lambda_away, league_averages, team_weight=TEAM_LEAGUE_WEIGHT):
+    """Shrink team-specific expected goals toward historical league averages."""
+    if not 0.0 <= team_weight <= 1.0:
+        raise ValueError("team_weight doit être compris entre 0 et 1.")
+    league_weight = 1.0 - team_weight
+    return (
+        league_weight * float(league_averages["home"]) + team_weight * float(lambda_home),
+        league_weight * float(league_averages["away"]) + team_weight * float(lambda_away),
+    )
+
 
 def calculate_value_bet(probability, bookmaker_odds):
     """
@@ -212,8 +226,13 @@ def predict_calibrated_match(
         as_of_date=as_of_date,
     )
 
-    lambda_home = prediction["lambda_home"]
-    lambda_away = prediction["lambda_away"]
+    raw_lambda_home = prediction["lambda_home"]
+    raw_lambda_away = prediction["lambda_away"]
+    lambda_home, lambda_away = blend_team_and_league_lambdas(
+        raw_lambda_home,
+        raw_lambda_away,
+        prediction["league_averages"],
+    )
 
     raw_probabilities = calculate_market_probabilities(lambda_home, lambda_away)
     score_probabilities = calculate_score_probabilities(lambda_home, lambda_away)
