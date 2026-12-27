@@ -186,6 +186,8 @@ def main() -> int:
                 "match_date": fixture["match_date"].isoformat(),
                 "home": fixture["home_name"],
                 "away": fixture["away_name"],
+                "home_api_id": fixture["home_api_id"],
+                "away_api_id": fixture["away_api_id"],
                 "same_day_local_candidates": suggestions[:3],
             })
 
