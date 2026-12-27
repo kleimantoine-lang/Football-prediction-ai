@@ -231,6 +231,8 @@ def import_data(*, apply: bool, start_year: int, end_year: int, source_base: str
                             cursor, competition, match_date, home_id, away_id, score
                         )
                         counts[action] += 1
+                        if action == "insert":
+                            counts["insert_finished" if score is not None else "insert_scheduled"] += 1
 
                         if not apply:
                             continue
@@ -289,8 +291,8 @@ def main() -> int:
     print(f"\n{mode}")
     unmapped_names = counts.pop("_unmapped_names", Counter())
     team_rows = counts.pop("_team_rows", [])
-    for key, value in sorted(counts.items()):
-        print(f"- {key}: {value}")
+    for key in ("exists", "insert", "insert_finished", "insert_scheduled", "fill_score", "score_conflict", "ambiguous", "unmapped_team", "same_team_after_normalization", "invalid_date", "source_file_missing_or_empty", "inserted", "scores_filled"):
+        print(f"- {key}: {counts.get(key, 0)}")
     if unmapped_names:
         print("\nÉQUIPES NON RECONNUES (fréquence par nom et côté) :")
         for name, frequency in unmapped_names.most_common(100):
