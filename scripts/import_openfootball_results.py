@@ -127,13 +127,13 @@ def resolve_team_id(name: str, team_lookup: dict[str, int]) -> int | None:
     return team_lookup.get(key)
 
 
-def suggest_team_candidates(name: str, team_rows: list[tuple[int, str]], limit: int = 3) -> list[tuple[str, float]]:
+def suggest_team_candidates(name: str, team_rows: list[tuple[int, str]], limit: int = 5) -> list[tuple[int, str, float]]:
     source_key = normalize_team_name(name)
     ranked = []
-    for _team_id, team_name in team_rows:
+    for team_id, team_name in team_rows:
         ratio = SequenceMatcher(None, source_key, normalize_team_name(team_name)).ratio()
-        ranked.append((team_name, ratio))
-    return sorted(ranked, key=lambda item: item[1], reverse=True)[:limit]
+        ranked.append((team_id, team_name, ratio))
+    return sorted(ranked, key=lambda item: item[2], reverse=True)[:limit]
 
 
 def classify_match(cursor, competition: str, match_date: date, home_id: int, away_id: int, score):
@@ -272,7 +272,7 @@ def main() -> int:
         for name, frequency in unmapped_names.most_common(100):
             raw_name = name.split(": ", 1)[-1]
             candidates = suggest_team_candidates(raw_name, team_rows)
-            formatted = ", ".join(f"{team} ({score:.0%})" for team, score in candidates)
+            formatted = ", ".join(f"#{team_id} {team} ({score:.0%})" for team_id, team, score in candidates)
             print(f"- {name}: {frequency} | candidats à vérifier : {formatted}")
         if len(unmapped_names) > 100:
             print(f"- ... {len(unmapped_names) - 100} autres variantes")
