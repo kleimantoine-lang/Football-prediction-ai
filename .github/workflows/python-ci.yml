@@ -7,20 +7,23 @@ on:
     branches:
       - feature/supabase-local-postgresql
       - feature/player-predictions-audacious-bets
+      - feature/simple-poisson-engine
+      - feature/calibration-validation-audit
+      - feature/calibrator-provenance-audit
+      - feature/audacious-bets-value-analysis
       - chore/repository-cleanup
-      - feature/simple-poisson-engine # Validate calibration audit pull requests
-      - feature/calibration-validation-audit # Validate calibrator provenance pull requests
   push:
     branches:
       - feature/supabase-local-postgresql
       - fix/postgres-target-neutrality
       - feature/api-football-quota-manager
       - feature/player-predictions-audacious-bets
-      - feature/simple-poisson-engine # Validate prediction engine changes
-      - feature/calibration-validation-audit # Validate calibration audit changes
-      - feature/calibrator-provenance-audit # Validate calibrator provenance changes
-      - chore/repository-cleanup # Validate repository cleanup changes
-      - 'audit/**' # Validate PostgreSQL audit branches
+      - feature/simple-poisson-engine
+      - feature/calibration-validation-audit
+      - feature/calibrator-provenance-audit
+      - feature/audacious-bets-value-analysis
+      - chore/repository-cleanup
+      - 'audit/**'
 
 permissions:
   contents: read
@@ -47,17 +50,21 @@ jobs:
       - name: Test player stats importer safeguards
         run: python -m unittest discover -s tests -p "test_player_stats_importer.py" -v
 
-      - name: Test audacious-bets safety rules
+      - name: Test audacious-bets safety and value calculations
         run: python -m unittest discover -s tests -p "test_audacious_bets.py" -v
+
       - name: Test simple Poisson prediction markets
         run: python -m unittest discover -s tests -p "test_simple_prediction_markets.py" -v
 
       - name: Test calibration validation audit
         run: python -m unittest discover -s tests -p "test_calibration_validation_audit.py" -v
+
       - name: Test calibrator provenance audit
         run: python -m unittest discover -s tests -p "test_calibrator_provenance_audit.py" -v
+
       - name: Test local fixture sync guidance
         run: python -m unittest discover -s tests -p "test_local_sync_guidance.py" -v
+
       - name: Test OpenFootball fixture synchronization
         run: python -m unittest discover -s tests -p "test_sync_fixtures.py" -v
 
