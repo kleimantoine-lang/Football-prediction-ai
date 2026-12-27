@@ -4,7 +4,7 @@ from src.statistics.performance_metrics import calculate_market_metrics
 
 
 class PerformanceMetricsTests(unittest.TestCase):
-    def test_perfect_forecasts_have_zero_brier_and_log_loss(self):
+    def test_high_confidence_correct_forecasts_have_low_error(self):
         rows = [
             {
                 "calibrated_probabilities_json": {"over_1.5": 0.99},
