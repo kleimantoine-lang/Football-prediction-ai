@@ -44,7 +44,7 @@ class ApiTeamExtractionTests(unittest.TestCase):
             }],
         }
         teams = load_api_teams(report)
-        self.assertEqual([item["api_team_id"] for item in teams], [36, 40, 33] if False else [36, 33, 40])
+        self.assertEqual([item["api_team_id"] for item in teams], [36, 40, 33])
 
 
 class MappingProposalTests(unittest.TestCase):
