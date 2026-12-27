@@ -59,6 +59,9 @@ jobs:
       - name: Test simple Poisson prediction markets
         run: python -m unittest discover -s tests -p "test_simple_prediction_markets.py" -v
 
+      - name: Test comparative goal-model backtest variants
+        run: python -m unittest discover -s tests -p "test_backtest_goal_model_variants.py" -v
+
       - name: Test calibration validation audit
         run: python -m unittest discover -s tests -p "test_calibration_validation_audit.py" -v
 
