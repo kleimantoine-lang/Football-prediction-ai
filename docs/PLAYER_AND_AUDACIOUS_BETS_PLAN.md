@@ -33,6 +33,18 @@ Une EV positive signifie uniquement que la cote saisie est supérieure à la cot
 
 Le niveau de risque affiché décrit la probabilité estimée que l'événement ne se produise pas. Il ne mesure pas l'incertitude du modèle ni la qualité des données. La couverture historique est affichée séparément.
 
+## Historique limité et pondération adaptative
+
+Le moteur exige toujours au moins 5 matchs récents dans le championnat pour chaque équipe. Le seuil minimal de 3 matchs domicile/extérieur n'est plus bloquant : le poids du contexte spécifique est réduit linéairement en fonction du nombre de matchs disponibles.
+
+Avec les paramètres actuels :
+- 0 match dans le contexte : 0 % contexte / 100 % général.
+- 1 match : 20 % contexte / 80 % général.
+- 2 matchs : 40 % contexte / 60 % général.
+- 3 matchs ou plus : 60 % contexte / 40 % général.
+
+La moyenne générale reste obligatoire ; une équipe avec moins de 5 matchs historiques ne reçoit toujours pas de prédiction. Le poids réellement appliqué est affiché dans les diagnostics. Cette politique change le moteur : les anciens calibrateurs ne sont donc pas compatibles. L'application les désactive tant qu'un registre n'a pas été réentraîné avec la politique `adaptive_linear_v1` et validé hors échantillon.
+
 ## Limites actuelles
 
 - Pas de récupération automatique des cotes bookmaker.
