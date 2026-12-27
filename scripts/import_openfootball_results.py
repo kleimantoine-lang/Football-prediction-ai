@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from difflib import SequenceMatcher
 import sys
 import unicodedata
 from collections import Counter
@@ -91,11 +92,13 @@ def fetch_season(competition_code: str, season: str, source_base: str = SOURCE_B
     return matches
 
 
-def load_team_lookup(cursor) -> dict[str, int]:
+def load_team_lookup(cursor) -> tuple[dict[str, int], list[tuple[int, str]]]:
     cursor.execute("SELECT id, name FROM public.teams")
     lookup: dict[str, int] = {}
+    team_rows: list[tuple[int, str]] = []
     ambiguous: set[str] = set()
     for team_id, name in cursor.fetchall():
+        team_rows.append((int(team_id), str(name)))
         key = normalize_team_name(name)
         if not key:
             continue
@@ -105,7 +108,16 @@ def load_team_lookup(cursor) -> dict[str, int]:
             lookup[key] = int(team_id)
     for key in ambiguous:
         lookup.pop(key, None)
-    return lookup
+    return lookup, team_rows
+
+
+def suggest_team_candidates(name: str, team_rows: list[tuple[int, str]], limit: int = 3) -> list[tuple[str, float]]:
+    source_key = normalize_team_name(name)
+    ranked = []
+    for _team_id, team_name in team_rows:
+        ratio = SequenceMatcher(None, source_key, normalize_team_name(team_name)).ratio()
+        ranked.append((team_name, ratio))
+    return sorted(ranked, key=lambda item: item[1], reverse=True)[:limit]
 
 
 def classify_match(cursor, competition: str, match_date: date, home_id: int, away_id: int, score):
@@ -142,7 +154,7 @@ def import_data(*, apply: bool, start_year: int, end_year: int, source_base: str
     unmapped_names: Counter = Counter()
     with postgres_connection() as connection:
         with connection.cursor() as cursor:
-            team_lookup = load_team_lookup(cursor)
+            team_lookup, team_rows = load_team_lookup(cursor)
             if not team_lookup:
                 raise RuntimeError("Aucune équipe exploitable trouvée dans public.teams.")
 
@@ -215,6 +227,7 @@ def import_data(*, apply: bool, start_year: int, end_year: int, source_base: str
                         connection.commit()
 
     counts["_unmapped_names"] = unmapped_names
+    counts["_team_rows"] = team_rows
     return counts
 
 
@@ -235,12 +248,16 @@ def main() -> int:
     mode = "IMPORT APPLIQUÉ" if args.apply else "SIMULATION — AUCUNE ÉCRITURE"
     print(f"\n{mode}")
     unmapped_names = counts.pop("_unmapped_names", Counter())
+    team_rows = counts.pop("_team_rows", [])
     for key, value in sorted(counts.items()):
         print(f"- {key}: {value}")
     if unmapped_names:
         print("\\nÉQUIPES NON RECONNUES (fréquence par nom et côté) :")
         for name, frequency in unmapped_names.most_common(100):
-            print(f"- {name}: {frequency}")
+            raw_name = name.split(": ", 1)[-1]
+            candidates = suggest_team_candidates(raw_name, team_rows)
+            formatted = ", ".join(f"{team} ({score:.0%})" for team, score in candidates)
+            print(f"- {name}: {frequency} | candidats à vérifier : {formatted}")
         if len(unmapped_names) > 100:
             print(f"- ... {len(unmapped_names) - 100} autres variantes")
     if not args.apply:
