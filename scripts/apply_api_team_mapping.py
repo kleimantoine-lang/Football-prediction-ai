@@ -78,7 +78,8 @@ def build_exact_mapping_plan(report: dict) -> list[dict]:
     return plan
 
 
-def validate_database_state(cursor, plan: list[dict]) -> None:
+def validate_database_state(cursor, plan: list[dict]) -> int:
+    pending_updates = 0
     for item in plan:
         cursor.execute(
             """
@@ -108,6 +109,8 @@ def validate_database_state(cursor, plan: list[dict]) -> None:
             raise ValueError(
                 f"Conflit : {local_name} possède déjà api_team_id={existing_api_id}."
             )
+        if existing_api_id is None:
+            pending_updates += 1
 
         cursor.execute(
             """
@@ -123,6 +126,7 @@ def validate_database_state(cursor, plan: list[dict]) -> None:
                 f"API team ID {item['api_team_id']} est déjà attribué "
                 f"à l'équipe locale {conflict[0]}."
             )
+    return pending_updates
 
 
 def apply_plan(plan: list[dict], apply: bool) -> int:
@@ -130,7 +134,7 @@ def apply_plan(plan: list[dict], apply: bool) -> int:
     with postgres_connection() as connection:
         try:
             with connection.cursor() as cursor:
-                validate_database_state(cursor, plan)
+                pending_updates = validate_database_state(cursor, plan)
                 if apply:
                     for item in plan:
                         cursor.execute(
@@ -142,10 +146,7 @@ def apply_plan(plan: list[dict], apply: bool) -> int:
                             (item["api_team_id"], item["local_team_id"]),
                         )
                         updated += cursor.rowcount
-                    if updated != sum(
-                        1 for item in plan
-                        if item["api_team_id"] is not None
-                    ):
+                    if updated != pending_updates:
                         raise RuntimeError(
                             "Le nombre de lignes mises à jour ne correspond pas au plan."
                         )
