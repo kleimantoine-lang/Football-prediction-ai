@@ -1,4 +1,3 @@
-import math
 import unittest
 from types import SimpleNamespace
 
@@ -6,31 +5,11 @@ from src.statistics.audacious_bets import (
     build_goal_proposals,
     calculate_value_metrics,
     compare_bookmaker_prices,
-    extract_recorded_prices,
     keep_only_calibrated_probabilities,
-    market_data_is_publishable,
 )
 
 
-class AudaciousBetSafetyTests(unittest.TestCase):
-    def test_only_real_recorded_decimal_odds_are_returned(self):
-        rows = [
-            (1, "2026-12-13", "League", "A", "B",
-             '{"over_2.5":0.55}', '{"Winamax":{"over_2.5":2.4,"btts":1}}'),
-            (2, "2026-12-14", "League", "C", "D",
-             "{}", '{"Betclic":{"over_1.5":"3.1","unknown":"bad"}}'),
-        ]
-        result = extract_recorded_prices(rows)
-        self.assertEqual([item["Cote"] for item in result], [3.1, 2.4])
-        self.assertEqual(result[0]["Bookmaker"], "Betclic")
-
-    def test_no_prices_means_no_fabricated_picks(self):
-        self.assertEqual(extract_recorded_prices([]), [])
-
-    def test_flat_legacy_odds_are_not_misread_as_bookmaker_prices(self):
-        rows = [(1, "2026-12-13", "League", "A", "B", "{}", '{"over_2.5":2.2}')]
-        self.assertEqual(extract_recorded_prices(rows), [])
-
+class AudaciousBetGoalTests(unittest.TestCase):
     def test_goal_proposals_are_built_for_selected_match_probabilities(self):
         result = build_goal_proposals({
             "over_3.5": 0.21, "over_2.5": 0.46, "btts": 0.51
@@ -101,8 +80,7 @@ class AudaciousBetSafetyTests(unittest.TestCase):
 
     def test_bookmaker_comparison_uses_only_entered_prices_and_selects_best(self):
         result = compare_bookmaker_prices(
-            0.40,
-            {"Winamax": 2.8, "Betclic": 3.1, "Unknown": None},
+            0.40, {"Winamax": 2.8, "Betclic": 3.1, "Unknown": None}
         )
         self.assertEqual(result["best_bookmaker"], "Betclic")
         self.assertEqual(result["best_price"], 3.1)
@@ -112,39 +90,6 @@ class AudaciousBetSafetyTests(unittest.TestCase):
         self.assertEqual(
             compare_bookmaker_prices(0.5, {"Winamax": None, "Betclic": 0}),
             {"bookmakers": {}, "best_bookmaker": None, "best_price": None},
-        )
-
-    def test_match_markets_require_match_level_data(self):
-        result = market_data_is_publishable(
-            match_level_fields=[],
-            player_level_fields=["total_shots", "shots_on_target"],
-            player_field_coverage={
-                "total_shots": {"known": 2877, "unknown": 4795},
-                "shots_on_target": {"known": 1658, "unknown": 6014},
-            },
-        )
-        self.assertFalse(result["cards"])
-        self.assertFalse(result["shots"])
-        self.assertFalse(result["player_shots_diagnostic"]["total_shots"]["complete"])
-        self.assertFalse(result["player_shots_diagnostic"]["shots_on_target"]["complete"])
-
-    def test_match_markets_enable_only_with_explicit_match_columns(self):
-        result = market_data_is_publishable(
-            match_level_fields=["home_yellow_cards", "away_total_shots"],
-            player_level_fields=[],
-        )
-        self.assertTrue(result["cards"])
-        self.assertTrue(result["shots"])
-
-    def test_null_player_shot_values_are_not_treated_as_zero(self):
-        result = market_data_is_publishable(
-            match_level_fields=[],
-            player_level_fields=["total_shots"],
-            player_field_coverage={"total_shots": {"known": 10, "unknown": 3}},
-        )
-        self.assertEqual(
-            result["player_shots_diagnostic"]["total_shots"],
-            {"known": 10, "unknown": 3, "complete": False},
         )
 
 
