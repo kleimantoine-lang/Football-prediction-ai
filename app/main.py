@@ -13,6 +13,7 @@ from src.database.postgres import get_database_target, postgres_connection
 from src.statistics import prediction_engine as engine
 from src.statistics.calibration import CalibrationRegistry
 from src.ui.upcoming_matches import render_upcoming_matches
+from src.ui.performance import render_performance_page
 
 
 st.set_page_config(
@@ -234,7 +235,7 @@ with st.sidebar:
     st.markdown("---")
     page = st.radio(
         "Navigation",
-        ["Accueil", "Matchs"],
+        ["Accueil", "Matchs", "Performances"],
         key="current_page",
         label_visibility="collapsed",
     )
@@ -257,8 +258,10 @@ except Exception as error:
 
 if page == "Accueil":
     render_home(database)
-else:
+elif page == "Matchs":
     render_upcoming_matches(registry)
+else:
+    render_performance_page()
 
 st.markdown("---")
 st.caption("GOALSCOPE · Analyse statistique expérimentale · Aucun résultat ni gain garanti")
