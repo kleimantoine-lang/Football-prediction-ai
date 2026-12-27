@@ -58,7 +58,11 @@ def load_api_teams(report: dict) -> list[dict]:
             api_id = fixture.get(f"{side}_api_id")
             name = fixture.get(f"{side}_name") or fixture.get(side)
             if api_id is None or not name:
-                continue
+                raise ValueError(
+                    "Le rapport fixture ne contient pas les IDs API complets "
+                    "pour toutes les équipes. Relance audit_api_fixture_mapping.py "
+                    "avec la version mise à jour avant cet audit."
+                )
             api_id = int(api_id)
             value = {"api_team_id": api_id, "api_name": str(name)}
             previous = teams.get(api_id)
