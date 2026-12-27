@@ -38,11 +38,16 @@ def current_season(today: date | None = None) -> int:
     return today.year if today.month >= 7 else today.year - 1
 
 
+NAME_SUFFIX_TOKENS = {"fc", "cf", "afc", "sc", "ac", "as", "club", "football", "futbol", "calcio"}
+
+
 def normalize_name(value: str | None) -> str:
+    """Normalize club names while ignoring common legal/football suffixes."""
     value = unicodedata.normalize("NFKD", value or "")
     value = "".join(char for char in value if not unicodedata.combining(char))
-    value = value.casefold()
-    return re.sub(r"[^a-z0-9]+", "", value)
+    tokens = re.findall(r"[a-z0-9]+", value.casefold())
+    tokens = [token for token in tokens if token not in NAME_SUFFIX_TOKENS]
+    return "".join(tokens)
 
 
 def load_local_matches(start_date: date, end_date: date):
