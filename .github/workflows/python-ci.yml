@@ -11,6 +11,7 @@ on:
       - feature/calibration-validation-audit
       - feature/calibrator-provenance-audit
       - feature/audacious-bets-value-analysis
+      - feature/api-football-fixture-identity
       - chore/repository-cleanup
   push:
     branches:
@@ -22,6 +23,7 @@ on:
       - feature/calibration-validation-audit
       - feature/calibrator-provenance-audit
       - feature/audacious-bets-value-analysis
+      - feature/api-football-fixture-identity
       - chore/repository-cleanup
       - 'audit/**'
 
@@ -65,7 +67,10 @@ jobs:
       - name: Test chronological goal-model weight validation
         run: python -m unittest discover -s tests -p "test_backtest_goal_model_validation.py" -v
 
-      - name: Test per-market goal-model weight validation\n        run: python -m unittest discover -s tests -p "test_backtest_goal_model_market_weights.py" -v\n\n      - name: Test calibration validation audit
+      - name: Test per-market goal-model weight validation
+        run: python -m unittest discover -s tests -p "test_backtest_goal_model_market_weights.py" -v
+
+      - name: Test calibration validation audit
         run: python -m unittest discover -s tests -p "test_calibration_validation_audit.py" -v
 
       - name: Test calibrator provenance audit
