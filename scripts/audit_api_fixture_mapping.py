@@ -158,13 +158,7 @@ def main() -> int:
             })
         elif len(matches) > 1:
             ambiguous.append({
-                "fixture_id": fixture["fixture_id"],
-                "competition": fixture["competition"],
-                "match_date": fixture["match_date"].isoformat(),
-                "home": fixture["home_name"],
-                "away": fixture["away_name"],
-                "home_api_id": fixture["home_api_id"],
-                "away_api_id": fixture["away_api_id"],
+                **fixture,
                 "local_match_ids": [row["match_id"] for row in matches],
             })
         else:
@@ -183,13 +177,7 @@ def main() -> int:
                 })
             suggestions.sort(key=lambda item: item["similarity"], reverse=True)
             unmatched.append({
-                "fixture_id": fixture["fixture_id"],
-                "competition": fixture["competition"],
-                "match_date": fixture["match_date"].isoformat(),
-                "home": fixture["home_name"],
-                "away": fixture["away_name"],
-                "home_api_id": fixture["home_api_id"],
-                "away_api_id": fixture["away_api_id"],
+                **fixture,
                 "same_day_local_candidates": suggestions[:3],
             })
 
