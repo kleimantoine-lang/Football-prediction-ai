@@ -35,8 +35,8 @@ st.markdown("""
     --line: #253247;
     --text: #F4F7FB;
     --muted: #91A0B5;
-    --accent: #A3E635;
-    --accent-dark: #365314;
+    --accent: #35D6C3;
+    --accent-dark: #0B3434;
 }
 .stApp {
     background:
@@ -56,17 +56,42 @@ p, label, .stMarkdown { color: #C4CDDA; }
 }
 [data-testid="stMetricLabel"] { color: var(--muted) !important; }
 [data-testid="stMetricValue"] { color: var(--accent) !important; font-weight: 750; }
-.stButton > button {
-    border: 1px solid #A3E635;
-    border-radius: 11px;
+.stButton > button,
+.stButton > button[kind="primary"],
+.stButton > button[kind="secondary"] {
+    border: 1px solid #35D6C3 !important;
+    border-radius: 11px !important;
     min-height: 2.85rem;
-    color: #10180A;
-    background: var(--accent);
-    font-weight: 750;
+    color: #062522 !important;
+    -webkit-text-fill-color: #062522 !important;
+    background: #35D6C3 !important;
+    font-weight: 800 !important;
+    opacity: 1 !important;
+    box-shadow: 0 5px 18px rgba(53,214,195,.16);
     transition: all .15s ease;
 }
-.stButton > button:hover { background: #BEF264; border-color: #BEF264; color: #10180A; }
-.stButton > button:disabled { background: #293444; color: #7F8B9C; border-color: #293444; }
+.stButton > button p,
+.stButton > button span,
+.stButton > button div {
+    color: #062522 !important;
+    -webkit-text-fill-color: #062522 !important;
+    opacity: 1 !important;
+}
+.stButton > button:hover {
+    background: #65E8D8 !important;
+    border-color: #65E8D8 !important;
+    color: #062522 !important;
+    transform: translateY(-1px);
+}
+.stButton > button:disabled {
+    background: #293444 !important;
+    color: #AAB7C8 !important;
+    -webkit-text-fill-color: #AAB7C8 !important;
+    border-color: #3B4A60 !important;
+    box-shadow: none;
+}
+.stButton > button:disabled p,
+.stButton > button:disabled span { color: #AAB7C8 !important; -webkit-text-fill-color: #AAB7C8 !important; }
 div[data-baseweb="select"] > div, div[data-baseweb="input"] > div {
     background: var(--surface);
     border: 1px solid var(--line);
@@ -97,13 +122,13 @@ footer, [data-testid="stDeployButton"] { visibility: hidden; }
 .brand-mark {
     display: inline-flex; align-items: center; justify-content: center;
     width: 42px; height: 42px; border-radius: 13px;
-    background: var(--accent); color: #142006; font-size: 1.35rem;
+    background: var(--accent); color: #062522; font-size: 1.35rem;
     margin-right: 12px;
 }
 .muted { color: var(--muted); font-size: .9rem; }
 .pill {
     display: inline-block; padding: 5px 10px; border-radius: 999px;
-    background: rgba(163,230,53,.12); border: 1px solid rgba(163,230,53,.28);
+    background: rgba(53,214,195,.12); border: 1px solid rgba(53,214,195,.30);
     color: var(--accent); font-size: .75rem; font-weight: 700;
 }
 .market-card {
