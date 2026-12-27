@@ -86,6 +86,7 @@ def main():
     print(f"Période test : {TEST_START} à {TEST_END} (fin exclue)")
     print("Entraînement arrêté avant le 01/07/2025")
     print(f"Historique moteur : {RECENT_MATCHES} matchs")
+    print(f"Politique domicile/extérieur : {engine.VENUE_FALLBACK_POLICY}")
     print(f"Registre actif : {len(registries['Actif'].calibrators)} calibrateurs")
     print(f"Registre candidat : {len(registries['Candidat'].calibrators)} calibrateurs")
     print("Aucune écriture en base ou dans les modèles.")
