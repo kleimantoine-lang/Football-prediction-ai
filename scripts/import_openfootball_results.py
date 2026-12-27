@@ -252,7 +252,7 @@ def main() -> int:
     for key, value in sorted(counts.items()):
         print(f"- {key}: {value}")
     if unmapped_names:
-        print("\\nÉQUIPES NON RECONNUES (fréquence par nom et côté) :")
+        print("\nÉQUIPES NON RECONNUES (fréquence par nom et côté) :")
         for name, frequency in unmapped_names.most_common(100):
             raw_name = name.split(": ", 1)[-1]
             candidates = suggest_team_candidates(raw_name, team_rows)
