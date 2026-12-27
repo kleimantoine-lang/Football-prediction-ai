@@ -162,7 +162,7 @@ def main():
         score = sum(vals)/len(vals) if vals else float("nan")
         print(f"{comp:<18} matchs={means[MARKETS[0]]['n']:>5} | Brier moyen={score:.5f}")
 
-    print("\\nSTABILITÉ DU HOLDOUT PAR SAISON ET COMPÉTITION — Δ BRIER (modèle - baseline)")
+    print("\nSTABILITÉ DU HOLDOUT PAR SAISON ET COMPÉTITION — Δ BRIER (modèle - baseline)")
     print(f"{'Saison':<10} {'Compétition':<18} {'N':>5} " + " ".join(f"{m:>10}" for m in MARKETS))
     for (season, comp), stores in sorted(by_season_competition.items()):
         selected_rows = metric_means(stores["selected"])
