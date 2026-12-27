@@ -178,10 +178,19 @@ def render_audacious_bets(registry=None):
         "La cote juste est une référence mathématique issue du modèle, pas une "
         "cote bookmaker. L'EV dépend directement de la fiabilité de la probabilité."
     )
+    home_stats = result["team_statistics"]["home"]
+    away_stats = result["team_statistics"]["away"]
     st.caption(
         f"Couverture historique : {coverage['level']} · "
         f"{coverage['league_matches']} matchs du championnat · "
         f"calibrateurs chargés : {result['calibration_loaded']}"
+    )
+    st.caption(
+        "Pondération domicile/extérieur : "
+        f"{selected['home_team']} {home_stats['venue_weight']:.0%} contexte / "
+        f"{home_stats['general_weight']:.0%} général · "
+        f"{selected['away_team']} {away_stats['venue_weight']:.0%} contexte / "
+        f"{away_stats['general_weight']:.0%} général."
     )
 
     calibrated = keep_only_calibrated_probabilities(
