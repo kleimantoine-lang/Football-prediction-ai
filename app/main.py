@@ -207,9 +207,12 @@ def render_home(database):
           <p class="muted">Sélectionne un championnat et une rencontre. Le moteur estime les buts attendus et les probabilités des marchés.</p>
         </div>
         """, unsafe_allow_html=True)
-        if st.button("Ouvrir les matchs à analyser  →", type="primary", use_container_width=True):
-            st.session_state["current_page"] = "Matchs"
-            st.rerun()
+        st.button(
+            "Ouvrir les matchs à analyser  →",
+            type="primary",
+            use_container_width=True,
+            on_click=lambda: st.session_state.update(current_page="Matchs"),
+        )
     with right:
         st.markdown("""
         <div class="market-card">
