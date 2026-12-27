@@ -35,6 +35,24 @@ class TeamNormalizationTests(unittest.TestCase):
         self.assertIsNone(resolve_team_id("FC Bayern München", {}))
         self.assertIsNone(resolve_team_id("RC Lens", {"racing club de lens": 20}))
 
+    def test_bayern_duplicate_identity_is_selected_by_match_date(self):
+        lookup = {}
+        ids = {2281, 16741}
+        self.assertEqual(resolve_team_id("FC Bayern München", lookup, date(2019, 8, 1), ids), 2281)
+        self.assertEqual(resolve_team_id("Bayern München", lookup, date(2024, 8, 1), ids), 16741)
+        self.assertIsNone(resolve_team_id("Bayern München", lookup, date(2010, 1, 1), ids))
+
+    def test_hull_city_duplicate_identity_is_selected_by_match_date(self):
+        lookup = {}
+        ids = {2893, 61415}
+        self.assertEqual(resolve_team_id("Hull City", lookup, date(2017, 5, 1), ids), 2893)
+        self.assertEqual(resolve_team_id("Hull City AFC", lookup, date(2027, 5, 1), ids), 61415)
+        self.assertIsNone(resolve_team_id("Hull City", lookup, date(2020, 1, 1), ids))
+
+    def test_lens_uses_explicit_alias_but_gazelec_is_not_ac_ajaccio(self):
+        self.assertEqual(resolve_team_id("RC Lens", {"racing club de lens": 66439}), 66439)
+        self.assertIsNone(resolve_team_id("Gazélec FC Ajaccio", {"ac ajaccio": 67068}))
+
 
 class ScoreParsingTests(unittest.TestCase):
     def test_reads_only_complete_full_time_score(self):
