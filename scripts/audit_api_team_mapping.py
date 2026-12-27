@@ -52,6 +52,7 @@ def load_api_teams(report: dict) -> list[dict]:
     """Extract unique API team IDs/names from exact and unmatched fixtures."""
     teams: dict[int, dict] = {}
     fixtures = list(report.get("exact_matches", []))
+    fixtures.extend(report.get("ambiguous_matches", []))
     fixtures.extend(report.get("unmatched_api_fixtures", []))
     for fixture in fixtures:
         for side in ("home", "away"):
