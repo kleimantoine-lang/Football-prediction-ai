@@ -22,7 +22,7 @@ class TeamNormalizationTests(unittest.TestCase):
     def test_resolves_only_explicit_aliases_to_existing_unique_targets(self):
         lookup = {
             "olympique de marseille": 10,
-            "stade rennais 1901": 11,
+            "stade rennais fc 1901": 11,
             "rc strasbourg alsace": 12,
             "es troyes": 13,
         }
