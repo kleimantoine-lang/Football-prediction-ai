@@ -9,6 +9,7 @@ from src.database.postgres import postgres_connection
 RECENT_MATCHES = 10
 MIN_RECENT_MATCHES = 5
 MIN_VENUE_MATCHES = 3
+VENUE_FALLBACK_POLICY = "adaptive_linear_v1"
 MIN_LEAGUE_MATCHES = 30
 
 VENUE_WEIGHT = 0.60
