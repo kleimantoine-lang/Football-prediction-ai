@@ -1,7 +1,7 @@
-"""Match-first Paris Audacieux page.
+"""Match-first Paris Audacieux page with explicit bookmaker-price comparison.
 
-Only goals, cards and shots are in scope. Probabilities are shown only when
-backed by a validated, match-specific model.
+Only calibrated goal markets are published. Cards and shots stay disabled
+until match-level data and a chronologically validated model are available.
 """
 import pandas as pd
 import streamlit as st
@@ -10,6 +10,7 @@ from src.database.postgres import postgres_connection
 from src.statistics.calibrated_prediction import predict_calibrated_match
 from src.statistics.audacious_bets import (
     build_goal_proposals,
+    compare_bookmaker_prices,
     keep_only_calibrated_probabilities,
 )
 
@@ -154,11 +155,73 @@ def load_upcoming_matches(limit=300):
     )
 
 
+def _render_bookmaker_comparison(proposal, match_id):
+    """Ask for real prices; never invent or persist bookmaker odds."""
+    market = proposal["market"]
+    key_prefix = f"audacious_odds_{match_id}_{market}"
+    st.caption(
+        "Saisis les cotes décimales réellement affichées par tes bookmakers. "
+        "Laisse 0 si tu n'as pas la cote."
+    )
+    winamax_col, betclic_col = st.columns(2)
+    winamax = winamax_col.number_input(
+        "Winamax",
+        min_value=0.0,
+        value=0.0,
+        step=0.05,
+        format="%.2f",
+        key=f"{key_prefix}_winamax",
+    )
+    betclic = betclic_col.number_input(
+        "Betclic",
+        min_value=0.0,
+        value=0.0,
+        step=0.05,
+        format="%.2f",
+        key=f"{key_prefix}_betclic",
+    )
+
+    comparison = compare_bookmaker_prices(
+        proposal["probability"],
+        {
+            "Winamax": winamax if winamax > 1.0 else None,
+            "Betclic": betclic if betclic > 1.0 else None,
+        },
+    )
+    if not comparison["bookmakers"]:
+        st.info("Aucune cote saisie : impossible de calculer une EV.")
+        return
+
+    best = comparison["best_bookmaker"]
+    best_metrics = comparison["bookmakers"][best]
+    st.markdown(
+        f"**Meilleure cote saisie : {best} — {best_metrics['bookmaker_odds']:.2f}**"
+    )
+    st.caption(
+        f"EV théorique : {best_metrics['expected_value']:+.1%} · "
+        f"Écart de probabilité brut : {best_metrics['probability_edge']:+.1%}"
+    )
+    if best_metrics["expected_value"] > 0:
+        st.success(
+            "EV mathématique positive selon la probabilité du modèle. "
+            "Ce n'est pas une preuve de value bet : l'incertitude du modèle "
+            "et la marge bookmaker ne sont pas corrigées ici."
+        )
+    else:
+        st.warning(
+            "La cote saisie ne dépasse pas la cote juste estimée par le modèle."
+        )
+    st.caption(
+        "Les cotes saisies restent temporaires dans cette session et ne sont "
+        "pas enregistrées dans l'historique."
+    )
+
+
 def render_audacious_bets(registry=None):
     st.header("🔥 Paris Audacieux")
     st.caption(
         "Sélectionne un match puis un marché : buts, cartons ou tirs. "
-        "Les propositions les plus risquées passent en premier. "
+        "Les scénarios les moins probables sont présentés en premier. "
         "Aucune cote bookmaker n'est inventée."
     )
 
@@ -264,7 +327,7 @@ def render_audacious_bets(registry=None):
     st.warning(
         "Estimations expérimentales : une probabilité n'est pas une garantie. "
         "La cote juste est une référence mathématique issue du modèle, pas une cote "
-        "Winamax/Betclic. Aucune valeur (EV) n'est calculée sans cote réelle saisie."
+        "Winamax/Betclic. L'EV dépend directement de la fiabilité de la probabilité."
     )
     st.caption(
         f"Couverture historique : {coverage['level']} · "
@@ -288,13 +351,13 @@ def render_audacious_bets(registry=None):
             left, right = st.columns([3, 1])
             left.markdown(f"**{proposal['label']}**")
             left.caption(proposal["explanation"])
-            left.caption(f"Risque estimé : **{proposal['risk']}**")
+            left.caption(
+                f"Risque de perte estimé : **{proposal['loss_probability']:.1%}** "
+                f"({proposal['risk']})"
+            )
             right.metric("Probabilité modèle", f"{proposal['probability']:.1%}")
             right.metric("Cote juste indicative", f"{proposal['fair_odds']:.2f}")
-            st.caption(
-                "Compare cette référence à une cote réelle chez ton bookmaker. "
-                "Une cote élevée augmente aussi le risque de perte."
-            )
+            _render_bookmaker_comparison(proposal, int(selected_id))
 
     with st.expander("Voir les statistiques qui expliquent les propositions"):
         stats = result["team_statistics"]
