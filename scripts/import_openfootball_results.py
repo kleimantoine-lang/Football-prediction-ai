@@ -2,7 +2,7 @@
 
 The importer is deliberately conservative:
 - dry-run by default; --apply is required to write;
-- exact normalized team-name matching only (no fuzzy auto-mapping);
+- exact normalized team-name matching plus explicit, reviewed aliases (no fuzzy auto-mapping);
 - no team creation, no date/team correction, no deletion;
 - existing non-null scores are never overwritten;
 - ambiguous or conflicting rows are reported and skipped.
@@ -39,6 +39,14 @@ COMPETITIONS = {
 DEFAULT_START_SEASON = 2015
 DEFAULT_END_SEASON = 2026
 TEAM_SUFFIXES = {"fc", "afc", "cf", "sc", "ac", "as", "club", "football", "futbol", "calcio"}
+
+# Explicit source-name aliases. Targets are resolved only when unique in the DB.
+TEAM_ALIASES = {
+    "olympique marseille": "olympique de marseille",
+    "stade rennais": "stade rennais fc 1901",
+    "rc strasbourg": "rc strasbourg alsace",
+    "estac troyes": "es troyes ac",
+}
 
 
 def normalize_team_name(value: str) -> str:
@@ -111,6 +119,14 @@ def load_team_lookup(cursor) -> tuple[dict[str, int], list[tuple[int, str]]]:
     return lookup, team_rows
 
 
+def resolve_team_id(name: str, team_lookup: dict[str, int]) -> int | None:
+    key = normalize_team_name(name)
+    target_key = normalize_team_name(TEAM_ALIASES.get(key, ""))
+    if target_key:
+        return team_lookup.get(target_key)
+    return team_lookup.get(key)
+
+
 def suggest_team_candidates(name: str, team_rows: list[tuple[int, str]], limit: int = 3) -> list[tuple[str, float]]:
     source_key = normalize_team_name(name)
     ranked = []
@@ -174,8 +190,8 @@ def import_data(*, apply: bool, start_year: int, end_year: int, source_base: str
 
                         home_name = source_match.get("team1")
                         away_name = source_match.get("team2")
-                        home_id = team_lookup.get(normalize_team_name(home_name))
-                        away_id = team_lookup.get(normalize_team_name(away_name))
+                        home_id = resolve_team_id(home_name, team_lookup)
+                        away_id = resolve_team_id(away_name, team_lookup)
                         if home_id is None or away_id is None or home_id == away_id:
                             counts["unmapped_team"] += 1
                             if home_id is None:
