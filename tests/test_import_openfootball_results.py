@@ -3,6 +3,7 @@ from datetime import date
 
 from scripts.import_openfootball_results import (
     normalize_team_name,
+    resolve_team_id,
     parse_final_score,
     season_labels,
 )
@@ -17,6 +18,22 @@ class TeamNormalizationTests(unittest.TestCase):
     def test_normalizes_accents_and_punctuation(self):
         self.assertEqual(normalize_team_name("Atlético de Madrid"), "atletico de madrid")
         self.assertEqual(normalize_team_name("Brighton & Hove Albion FC"), "brighton and hove albion")
+
+    def test_resolves_only_explicit_aliases_to_existing_unique_targets(self):
+        lookup = {
+            "olympique de marseille": 10,
+            "stade rennais 1901": 11,
+            "rc strasbourg alsace": 12,
+            "es troyes": 13,
+        }
+        self.assertEqual(resolve_team_id("Olympique Marseille", lookup), 10)
+        self.assertEqual(resolve_team_id("Stade Rennais", lookup), 11)
+        self.assertEqual(resolve_team_id("RC Strasbourg", lookup), 12)
+        self.assertEqual(resolve_team_id("ESTAC Troyes", lookup), 13)
+
+    def test_alias_does_not_guess_when_target_is_missing_or_ambiguous(self):
+        self.assertIsNone(resolve_team_id("FC Bayern München", {}))
+        self.assertIsNone(resolve_team_id("RC Lens", {"racing club de lens": 20}))
 
 
 class ScoreParsingTests(unittest.TestCase):
