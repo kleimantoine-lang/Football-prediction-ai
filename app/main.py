@@ -13,7 +13,6 @@ from src.statistics import prediction_engine as engine
 from src.statistics.calibration import CalibrationRegistry
 from src.ui.upcoming_matches import render_upcoming_matches
 from src.ui.performance_dashboard import render_prediction_performance
-from src.ui.player_predictions import render_player_predictions
 from src.ui.audacious_bets import render_audacious_bets
 
 st.set_page_config(
@@ -146,7 +145,7 @@ with st.sidebar:
     st.markdown("### Navigation")
     page = st.radio(
         "Menu",
-        ["Accueil", "Analyse de match", "Pronostics joueurs", "Paris Audacieux", "Performances"],
+        ["Accueil", "Analyse de match", "Paris Audacieux", "Performances"],
         label_visibility="collapsed",
     )
     st.markdown("---")
@@ -221,8 +220,6 @@ if page == "Accueil":
 elif page == "Analyse de match":
     render_upcoming_matches(registry)
 
-elif page == "Pronostics joueurs":
-    render_player_predictions()
 
 elif page == "Paris Audacieux":
     render_audacious_bets(registry)
