@@ -46,6 +46,19 @@ TEAM_ALIASES = {
     "stade rennais": "stade rennais fc 1901",
     "rc strasbourg": "rc strasbourg alsace",
     "estac troyes": "es troyes ac",
+    "rc lens": "racing club de lens",
+}
+
+# These names normalize to duplicate DB keys. Resolve only in audited date windows.
+TEAM_DATE_ID_RULES = {
+    "bayern munchen": (
+        (date(2015, 1, 1), date(2020, 6, 30), 2281),
+        (date(2020, 7, 1), date(2035, 12, 31), 16741),
+    ),
+    "hull city": (
+        (date(2016, 8, 1), date(2017, 6, 30), 2893),
+        (date(2026, 8, 1), date(2027, 7, 31), 61415),
+    ),
 }
 
 
@@ -119,8 +132,18 @@ def load_team_lookup(cursor) -> tuple[dict[str, int], list[tuple[int, str]]]:
     return lookup, team_rows
 
 
-def resolve_team_id(name: str, team_lookup: dict[str, int]) -> int | None:
+def resolve_team_id(
+    name: str,
+    team_lookup: dict[str, int],
+    match_date: date | None = None,
+    team_ids: set[int] | None = None,
+) -> int | None:
     key = normalize_team_name(name)
+    if match_date is not None and key in TEAM_DATE_ID_RULES:
+        for start_date, end_date, team_id in TEAM_DATE_ID_RULES[key]:
+            if start_date <= match_date <= end_date:
+                return team_id if team_ids is None or team_id in team_ids else None
+        return None
     target_key = normalize_team_name(TEAM_ALIASES.get(key, ""))
     if target_key:
         return team_lookup.get(target_key)
@@ -171,6 +194,7 @@ def import_data(*, apply: bool, start_year: int, end_year: int, source_base: str
     with postgres_connection() as connection:
         with connection.cursor() as cursor:
             team_lookup, team_rows = load_team_lookup(cursor)
+            team_ids = {team_id for team_id, _name in team_rows}
             if not team_lookup:
                 raise RuntimeError("Aucune équipe exploitable trouvée dans public.teams.")
 
@@ -190,8 +214,8 @@ def import_data(*, apply: bool, start_year: int, end_year: int, source_base: str
 
                         home_name = source_match.get("team1")
                         away_name = source_match.get("team2")
-                        home_id = resolve_team_id(home_name, team_lookup)
-                        away_id = resolve_team_id(away_name, team_lookup)
+                        home_id = resolve_team_id(home_name, team_lookup, match_date, team_ids)
+                        away_id = resolve_team_id(away_name, team_lookup, match_date, team_ids)
                         if home_id is None or away_id is None or home_id == away_id:
                             counts["unmapped_team"] += 1
                             if home_id is None:
