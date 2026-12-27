@@ -1,5 +1,6 @@
 import sys
 from pathlib import Path
+import json
 import streamlit as st
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -119,10 +120,31 @@ def get_teams(competition):
 
 @st.cache_resource
 def load_calibrators():
-    # A trained calibration file is optional: the raw Poisson model remains usable.
+    """Load only calibrators trained with the current prediction-engine policy."""
     registry = CalibrationRegistry()
-    if (CALIBRATOR_DIR / "registry.joblib").exists():
-        registry.load_all(CALIBRATOR_DIR)
+    artifact_path = CALIBRATOR_DIR / "registry.joblib"
+    manifest_path = CALIBRATOR_DIR / "provenance.json"
+
+    if not artifact_path.exists() or not manifest_path.exists():
+        st.warning(
+            "Calibrateurs désactivés : leur provenance ou leur compatibilité "
+            "avec le moteur actuel n'est pas vérifiable. Réentraîne un registre "
+            "candidat et valide-le avant activation."
+        )
+        return registry
+
+    with manifest_path.open("r", encoding="utf-8") as manifest_file:
+        manifest = json.load(manifest_file)
+
+    training = manifest.get("training", {})
+    if training.get("venue_fallback_policy") != engine.VENUE_FALLBACK_POLICY:
+        st.warning(
+            "Calibrateurs désactivés : ils n'ont pas été entraînés avec la "
+            "politique actuelle de pondération domicile/extérieur."
+        )
+        return registry
+
+    registry.load_all(CALIBRATOR_DIR)
     return registry
 
 
