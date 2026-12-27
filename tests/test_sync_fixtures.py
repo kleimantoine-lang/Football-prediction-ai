@@ -99,6 +99,14 @@ class FixtureSyncTests(unittest.TestCase):
         self.assertIn("api_fixture_id", update[0])
         self.assertNotIn("home_goals =", update[0])
 
+    def test_does_not_mark_finished_without_complete_score(self):
+        cursor = FakeCursor(existing=None, candidates=[])
+        self.assertEqual(
+            sync_fixture(cursor, fixture(status="FT", goals=None), {100: 10, 200: 20}),
+            "skipped",
+        )
+        self.assertFalse(any(sql.startswith("insert") for sql, _ in cursor.executed))
+
     def test_inserts_new_fixture_when_both_teams_are_mapped(self):
         cursor = FakeCursor(existing=None, candidates=[])
         result = sync_fixture(cursor, fixture(), {100: 10, 200: 20})
