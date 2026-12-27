@@ -53,6 +53,9 @@ jobs:
       - name: Test audacious-bets safety and value calculations
         run: python -m unittest discover -s tests -p "test_audacious_bets.py" -v
 
+      - name: Test adaptive venue weighting for sparse team history
+        run: python -m unittest discover -s tests -p "test_adaptive_venue_weight.py" -v
+
       - name: Test simple Poisson prediction markets
         run: python -m unittest discover -s tests -p "test_simple_prediction_markets.py" -v
 
