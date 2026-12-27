@@ -66,6 +66,10 @@ def main() -> int:
 
                         from scripts.import_openfootball_results import parse_final_score
                         score = parse_final_score(source_match)
+                        if score is None:
+                            row["source_without_score"] += 1
+                        else:
+                            row["source_with_score"] += 1
                         action, existing = classify_match(
                             cursor, competition, match_date, home_id, away_id, score
                         )
@@ -76,6 +80,7 @@ def main() -> int:
                             if score is not None:
                                 row["missing_finished"] += 1
                         elif action == "fill_score":
+                            row["db_score_missing"] += 1
                             row["score_missing"] += 1
                         elif action == "score_conflict":
                             row["score_conflict"] += 1
@@ -84,6 +89,7 @@ def main() -> int:
                             if existing and existing[1] is not None and existing[2] is not None:
                                 row["with_score"] += 1
                             elif score is not None:
+                                row["db_score_missing"] += 1
                                 row["score_missing"] += 1
 
                     label = f"{competition:<16} {season}"
@@ -92,7 +98,9 @@ def main() -> int:
                         f"| présents={row['present']:>3} "
                         f"| avec_score={row['with_score']:>3} "
                         f"| à_ajouter={row['missing']:>3} "
-                        f"| scores_à_compléter={row['score_missing']:>3} "
+                        f"| scores_source={row['source_with_score']:>3} "
+                        f"| source_sans_score={row['source_without_score']:>3} "
+                        f"| scores_DB_manquants={row['db_score_missing']:>2} "
                         f"| équipes_non_reconnues={row['unmapped']:>2} "
                         f"| conflits={row['score_conflict']:>2} "
                         f"| ambigus={row['ambiguous']:>2}"
@@ -102,8 +110,10 @@ def main() -> int:
     print()
     print("TOTAUX")
     for key in (
-        "source", "present", "with_score", "missing", "missing_finished",
-        "score_missing", "unmapped", "score_conflict", "ambiguous", "invalid",
+        "source", "present", "with_score", "source_with_score",
+        "source_without_score", "missing", "missing_finished",
+        "db_score_missing", "score_missing", "unmapped", "score_conflict",
+        "ambiguous", "invalid",
     ):
         print(f"- {key}: {totals[key]}")
     print()
