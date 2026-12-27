@@ -1,7 +1,7 @@
 import unittest
 from scripts.backtest_goal_model_market_weights import (
     MARKETS, WEIGHTS, actual_markets, blend_lambdas, new_metrics,
-    add_metrics, select_market_weights,
+    add_metrics, select_market_weights, season_label,
 )
 
 class GoalModelMarketWeightTests(unittest.TestCase):
@@ -33,6 +33,12 @@ class GoalModelMarketWeightTests(unittest.TestCase):
             add_metrics(data[w], probs, actual)
         self.assertEqual(select_market_weights(data),
                          dict(zip(MARKETS, targets)))
+
+    def test_season_label(self):
+        from datetime import date
+        self.assertEqual(season_label(date(2025, 8, 10)), "2025-26")
+        self.assertEqual(season_label(date(2026, 2, 1)), "2025-26")
+        self.assertEqual(season_label(date(2026, 7, 1)), "2026-27")
 
     def test_empty_data_raises(self):
         with self.assertRaises(ValueError):
