@@ -215,7 +215,7 @@ if page == "Accueil":
     with st.expander("État technique du moteur"):
         st.write(f"Calibrateurs chargés : {calibrator_count}")
         st.write("Base de données : PostgreSQL local")
-        st.write("Source calendrier et scores : synchronisation OpenFootball")
+        st.write("Source calendrier et scores : API-Football")
         st.caption("Une bonne couverture historique mesure le volume de données, pas la certitude d'un pronostic.")
 
 elif page == "Analyse de match":
