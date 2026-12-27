@@ -149,11 +149,13 @@ def _team_diagnostics(strengths):
     venue = strengths["venue_stats"]
     return {
         "recent_matches": general["matches"],
-        "venue_matches": venue["matches"],
+        "venue_matches": strengths["venue_matches"],
         "recent_scored": general["scored"],
         "recent_conceded": general["conceded"],
-        "venue_scored": venue["scored"],
-        "venue_conceded": venue["conceded"],
+        "venue_scored": venue["scored"] if venue else None,
+        "venue_conceded": venue["conceded"] if venue else None,
+        "venue_weight": strengths["venue_weight"],
+        "general_weight": strengths["general_weight"],
     }
 
 
