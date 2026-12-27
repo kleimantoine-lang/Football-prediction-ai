@@ -26,6 +26,12 @@ def blend_lambdas(prediction, league, weight):
             (1-weight)*league["away"] + weight*prediction["lambda_away"])
 
 
+def season_label(match_date):
+    """Return the football season label for a date (July-June)."""
+    start_year = match_date.year if match_date.month >= 7 else match_date.year - 1
+    return f"{start_year}-{str(start_year + 1)[-2:]}"
+
+
 def actual_markets(hg, ag):
     total = int(hg) + int(ag)
     return {"over_1.5": int(total >= 2), "over_2.5": int(total >= 3),
@@ -71,6 +77,7 @@ def main():
     development = {w: new_metrics() for w in WEIGHTS}
     baseline_dev, selected_test, baseline_test = new_metrics(), new_metrics(), new_metrics()
     by_competition = defaultdict(new_metrics)
+    by_season_competition = defaultdict(lambda: {"selected": new_metrics(), "baseline": new_metrics()})
     holdout_rows = []
     counts = {"development": 0, "holdout": 0, "skipped": 0}
 
@@ -112,13 +119,13 @@ def main():
                         add_metrics(development[w], calculate_market_probabilities(lh, la), actual)
                 else:
                     counts["holdout"] += 1
-                    holdout_rows.append((competition, pred, league, actual, base_probs))
+                    holdout_rows.append((competition, match_date, pred, league, actual, base_probs))
 
     weights = select_market_weights(development)
     dev_means = {w: metric_means(s) for w, s in development.items()}
 
     # Holdout is scored only after the four per-market weights are fixed.
-    for competition, pred, league, actual, base_probs in holdout_rows:
+    for competition, match_date, pred, league, actual, base_probs in holdout_rows:
         selected_probs = {}
         for market, weight in weights.items():
             lh, la = blend_lambdas(pred, league, weight)
@@ -126,6 +133,9 @@ def main():
         add_metrics(selected_test, selected_probs, actual)
         add_metrics(baseline_test, base_probs, actual)
         add_metrics(by_competition[competition], selected_probs, actual)
+        season_bucket = by_season_competition[(season_label(match_date), competition)]
+        add_metrics(season_bucket["selected"], selected_probs, actual)
+        add_metrics(season_bucket["baseline"], base_probs, actual)
 
     dev_base = metric_means(baseline_dev)
     print("\nSÉLECTION SUR LE DÉVELOPPEMENT")
@@ -151,6 +161,18 @@ def main():
         vals = [means[m]["brier"] for m in MARKETS if means[m]["brier"] is not None]
         score = sum(vals)/len(vals) if vals else float("nan")
         print(f"{comp:<18} matchs={means[MARKETS[0]]['n']:>5} | Brier moyen={score:.5f}")
+
+    print("\\nSTABILITÉ DU HOLDOUT PAR SAISON ET COMPÉTITION — Δ BRIER (modèle - baseline)")
+    print(f"{'Saison':<10} {'Compétition':<18} {'N':>5} " + " ".join(f"{m:>10}" for m in MARKETS))
+    for (season, comp), stores in sorted(by_season_competition.items()):
+        selected_rows = metric_means(stores["selected"])
+        baseline_rows = metric_means(stores["baseline"])
+        n = selected_rows[MARKETS[0]]["n"]
+        deltas = []
+        for market in MARKETS:
+            a, b = selected_rows[market]["brier"], baseline_rows[market]["brier"]
+            deltas.append("n/a" if a is None or b is None else f"{a-b:+.4f}")
+        print(f"{season:<10} {comp:<18} {n:>5} " + " ".join(f"{d:>10}" for d in deltas))
 
     print(f"\nÉchantillon : développement={counts['development']}, holdout={counts['holdout']}, ignorés={counts['skipped']}")
     print("Holdout non utilisé pour choisir les poids. Aucun calibrateur ni aucune donnée modifiés.")
