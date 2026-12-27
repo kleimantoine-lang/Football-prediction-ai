@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import time
 import unicodedata
 from collections import defaultdict
 from datetime import date
@@ -75,7 +76,10 @@ def load_local_matches(start_date: date, end_date: date):
 
 def fetch_api_fixtures(api_key: str, season: int):
     fixtures = []
-    for competition, league_id in LEAGUES.items():
+    for index, (competition, league_id) in enumerate(LEAGUES.items()):
+        # Stay below the shared quota manager's rolling 8-requests/60s guard.
+        if index:
+            time.sleep(8.6)
         payload = api_get(
             "fixtures",
             {"league": league_id, "season": season},
