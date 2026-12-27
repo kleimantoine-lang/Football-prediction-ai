@@ -33,7 +33,9 @@ class TeamNormalizationTests(unittest.TestCase):
 
     def test_alias_does_not_guess_when_target_is_missing_or_ambiguous(self):
         self.assertIsNone(resolve_team_id("FC Bayern München", {}))
-        self.assertIsNone(resolve_team_id("RC Lens", {"racing club de lens": 20}))
+        # RC Lens is now an explicit, reviewed alias to Racing Club de Lens.
+        self.assertEqual(resolve_team_id("RC Lens", {"racing club de lens": 20}), 20)
+        self.assertIsNone(resolve_team_id("RC Lens", {}))
 
     def test_bayern_duplicate_identity_is_selected_by_match_date(self):
         lookup = {}
