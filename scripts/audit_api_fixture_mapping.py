@@ -105,117 +105,103 @@ def fetch_api_fixtures(api_key: str, season: int):
     return fixtures
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(
-        description="Compare les fixtures locales et API-Football sans modifier les données métier."
-    )
-    parser.add_argument("--season", type=int, default=current_season())
-    parser.add_argument("--output", type=Path, default=Path("reports/api_fixture_mapping_audit.json"))
-    args = parser.parse_args()
-
-    api_key = os.environ.get("API_FOOTBALL_KEY", "").strip()
-    if not api_key:
-        print("ERREUR : définis la variable d'environnement API_FOOTBALL_KEY.")
-        return 2
-
-    start_date = date(args.season, 7, 1)
-    end_date = date(args.season + 1, 6, 30)
-    print(f"Saison auditée : {args.season}-{str(args.season + 1)[-2:]}")
-    print("Appels API prévus : 5 (un par championnat).")
-    local_rows = load_local_matches(start_date, end_date)
-    fixtures = fetch_api_fixtures(api_key, args.season)
-
+def match_fixtures(fixtures: list[dict], local_rows: list[tuple]):
+    """Match one season's API fixtures to local rows without writing business data."""
     local_by_day = defaultdict(list)
     for row in local_rows:
         match_id, competition, match_date, home, away, status, home_goals, away_goals = row
         local_by_day[(competition, match_date)].append({
-            "match_id": match_id,
-            "home": home,
-            "away": away,
-            "home_norm": normalize_name(home),
-            "away_norm": normalize_name(away),
-            "status": status,
-            "home_goals": home_goals,
-            "away_goals": away_goals,
+            "match_id": match_id, "home": home, "away": away,
+            "home_norm": normalize_name(home), "away_norm": normalize_name(away),
+            "status": status, "home_goals": home_goals, "away_goals": away_goals,
         })
-
     exact, ambiguous, unmatched = [], [], []
     for fixture in fixtures:
-        key = (fixture["competition"], fixture["match_date"])
-        candidates = local_by_day.get(key, [])
+        candidates = local_by_day.get((fixture["competition"], fixture["match_date"]), [])
         home_norm = normalize_name(fixture["home_name"])
         away_norm = normalize_name(fixture["away_name"])
-        matches = [
-            row for row in candidates
-            if row["home_norm"] == home_norm and row["away_norm"] == away_norm
-        ]
+        matches = [row for row in candidates if row["home_norm"] == home_norm and row["away_norm"] == away_norm]
         if len(matches) == 1:
-            exact.append({
-                **fixture,
-                "local_match_id": matches[0]["match_id"],
-                "local_status": matches[0]["status"],
-                "local_score": [matches[0]["home_goals"], matches[0]["away_goals"]],
-            })
+            exact.append({**fixture, "local_match_id": matches[0]["match_id"], "local_status": matches[0]["status"], "local_score": [matches[0]["home_goals"], matches[0]["away_goals"]]})
         elif len(matches) > 1:
-            ambiguous.append({
-                **fixture,
-                "local_match_ids": [row["match_id"] for row in matches],
-            })
+            ambiguous.append({**fixture, "local_match_ids": [row["match_id"] for row in matches]})
         else:
             suggestions = []
             for row in candidates:
-                score = difflib.SequenceMatcher(
-                    None,
-                    home_norm + "|" + away_norm,
-                    row["home_norm"] + "|" + row["away_norm"],
-                ).ratio()
-                suggestions.append({
-                    "match_id": row["match_id"],
-                    "home": row["home"],
-                    "away": row["away"],
-                    "similarity": round(score, 3),
-                })
+                score = difflib.SequenceMatcher(None, home_norm + "|" + away_norm, row["home_norm"] + "|" + row["away_norm"]).ratio()
+                suggestions.append({"match_id": row["match_id"], "home": row["home"], "away": row["away"], "similarity": round(score, 3)})
             suggestions.sort(key=lambda item: item["similarity"], reverse=True)
-            unmatched.append({
-                **fixture,
-                "same_day_local_candidates": suggestions[:3],
-            })
+            unmatched.append({**fixture, "same_day_local_candidates": suggestions[:3]})
+    return exact, ambiguous, unmatched
 
+def is_season_access_error(error: Exception) -> bool:
+    """Only treat an explicit plan/season restriction as a skippable season."""
+    message = str(error).casefold()
+    return (("free plans" in message and "season" in message) or ("try from 2022 to 2024" in message))
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Compare les fixtures locales et API-Football sans modifier les données métier.")
+    parser.add_argument("--season", type=int, default=None, help="Audite une seule saison (ex. 2024).")
+    parser.add_argument("--from-season", type=int, default=None, help="Première saison à auditer, incluse (ex. 2026).")
+    parser.add_argument("--to-season", type=int, default=None, help="Dernière saison à auditer, incluse (ex. 2022).")
+    parser.add_argument("--output", type=Path, default=Path("reports/api_fixture_mapping_audit.json"))
+    args = parser.parse_args()
+    if (args.from_season is None) != (args.to_season is None):
+        parser.error("--from-season et --to-season doivent être fournis ensemble.")
+    if args.season is not None and args.from_season is not None:
+        parser.error("--season ne peut pas être combiné avec --from-season/--to-season.")
+    first, last = (args.season if args.season is not None else current_season(),) * 2 if args.from_season is None else (args.from_season, args.to_season)
+    if first < last:
+        parser.error("--from-season doit être supérieur ou égal à --to-season.")
+    api_key = os.environ.get("API_FOOTBALL_KEY", "").strip()
+    if not api_key:
+        print("ERREUR : définis la variable d'environnement API_FOOTBALL_KEY.")
+        return 2
+    seasons = list(range(first, last - 1, -1))
+    print("Saisons à auditer (récent vers ancien) : " + ", ".join(map(str, seasons)))
+    print(f"Maximum théorique : {len(seasons) * len(LEAGUES)} appels API.")
+    print("Les saisons refusées explicitement par le forfait seront ignorées.")
+    all_exact, all_ambiguous, all_unmatched = [], [], []
+    processed, unavailable = [], []
+    total_local = total_api = 0
+    for season in seasons:
+        start_date, end_date = date(season, 7, 1), date(season + 1, 6, 30)
+        print(f"\n--- Saison {season}-{str(season + 1)[-2:]} ---")
+        try:
+            fixtures = fetch_api_fixtures(api_key, season)
+        except Exception as error:
+            if is_season_access_error(error):
+                print(f"Saison inaccessible avec ce forfait : {error}")
+                unavailable.append({"season": season, "reason": str(error)})
+                continue
+            print(f"ARRÊT : erreur API pendant la saison {season} : {error}")
+            print("Aucune saison plus ancienne ne sera appelée pour préserver le quota.")
+            break
+        local_rows = load_local_matches(start_date, end_date)
+        exact, ambiguous, unmatched = match_fixtures(fixtures, local_rows)
+        all_exact.extend(exact); all_ambiguous.extend(ambiguous); all_unmatched.extend(unmatched)
+        total_api += len(fixtures); total_local += len(local_rows); processed.append(season)
+        print(f"Fixtures API : {len(fixtures)} | locaux : {len(local_rows)} | exactes : {len(exact)} | ambiguës : {len(ambiguous)} | sans correspondance : {len(unmatched)}")
     report = {
-        "season": args.season,
-        "api_fixtures": len(fixtures),
-        "local_matches": len(local_rows),
-        "exact_matches": exact,
-        "ambiguous_matches": ambiguous,
-        "unmatched_api_fixtures": unmatched,
+        "season_range_descending": seasons, "seasons_processed": processed,
+        "seasons_unavailable": unavailable, "api_fixtures": total_api,
+        "local_matches": total_local, "exact_matches": all_exact,
+        "ambiguous_matches": all_ambiguous, "unmatched_api_fixtures": all_unmatched,
         "business_data_modified": False,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
-
-    print("\n=== RÉSULTAT DU RAPPROCHEMENT ===")
-    print(f"Fixtures API-Football : {len(fixtures)}")
-    print(f"Matchs locaux sur la saison : {len(local_rows)}")
-    print(f"Correspondances exactes et uniques : {len(exact)}")
-    print(f"Correspondances ambiguës : {len(ambiguous)}")
-    print(f"Fixtures sans correspondance exacte : {len(unmatched)}")
+    print("\n=== BILAN GLOBAL ===")
+    print(f"Saisons traitées : {processed}")
+    print(f"Saisons refusées par le forfait : {[item['season'] for item in unavailable]}")
+    print(f"Fixtures API-Football : {total_api}")
+    print(f"Matchs locaux : {total_local}")
+    print(f"Correspondances exactes : {len(all_exact)}")
+    print(f"Correspondances ambiguës : {len(all_ambiguous)}")
+    print(f"Sans correspondance exacte : {len(all_unmatched)}")
     print(f"Rapport : {args.output}")
+    print("Appels API : au maximum 5 par saison effectivement tentée.")
     print("Aucune donnée métier PostgreSQL modifiée.")
-    if ambiguous:
-        print("\nATTENTION : correspondances ambiguës à examiner avant tout backfill.")
-    if unmatched:
-        print("\nExemples de fixtures sans correspondance exacte :")
-        for item in unmatched[:15]:
-            print(
-                f"- {item['match_date']} | {item['competition']} | "
-                f"{item['home']} - {item['away']}"
-            )
-            for suggestion in item["same_day_local_candidates"][:2]:
-                print(
-                    f"    candidat local #{suggestion['match_id']}: "
-                    f"{suggestion['home']} - {suggestion['away']} "
-                    f"(similarité {suggestion['similarity']})"
-                )
     return 0
 
 
