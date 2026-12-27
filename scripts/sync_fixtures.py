@@ -150,6 +150,8 @@ def sync_fixture(cursor, fixture: dict, team_mapping: dict[int, int]) -> str:
 
     score = fixture.get("score")
     mapped_status = map_provider_status(fixture.get("status_code"))
+    if mapped_status == "finished" and score is None:
+        return "unchanged" if existing is not None else "skipped"
 
     if existing is None:
         if mapped_status is None:
