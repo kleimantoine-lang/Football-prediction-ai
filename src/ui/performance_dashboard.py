@@ -368,8 +368,6 @@ def render_prediction_performance():
                 success_chart.to_frame("Taux de réussite"),
                 y="Taux de réussite",
                 height=300,
-                y_min=0,
-                y_max=1,
             )
         else:
             st.info(
