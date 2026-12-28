@@ -336,6 +336,47 @@ def render_prediction_performance():
         })
     st.dataframe(pd.DataFrame(market_rows), use_container_width=True, hide_index=True)
 
+    # Graphiques toujours visibles : les volumes peuvent être affichés à zéro
+    # dès le démarrage, sans fabriquer de taux de réussite.
+    st.markdown("---")
+    st.subheader("Visualisation des performances")
+    chart_left, chart_right = st.columns(2)
+    market_order = list(MARKET_LABELS.keys())
+    market_chart_labels = [MARKET_LABELS[key] for key in market_order]
+    selection_counts = (
+        selected.groupby("market")["outcome"].size()
+        if not selected.empty else pd.Series(dtype="int64")
+    )
+    volume_chart = pd.DataFrame({
+        "Marché": market_chart_labels,
+        "Sélections retenues": [
+            int(selection_counts.get(key, 0)) for key in market_order
+        ],
+    }).set_index("Marché")
+    with chart_left:
+        st.markdown("#### Volume des sélections")
+        st.bar_chart(volume_chart, y="Sélections retenues", height=300)
+    with chart_right:
+        st.markdown("#### Taux de réussite par marché")
+        if not selected.empty:
+            success_chart = (
+                selected.groupby("market")["outcome"].mean()
+                .reindex(market_order)
+            )
+            success_chart.index = market_chart_labels
+            st.bar_chart(
+                success_chart.to_frame("Taux de réussite"),
+                y="Taux de réussite",
+                height=300,
+                y_min=0,
+                y_max=1,
+            )
+        else:
+            st.info(
+                "Le graphique apparaîtra avec les premiers résultats validés. "
+                "Aucun taux de réussite n'est calculé tant qu'il n'y a pas de sélection."
+            )
+
     if not selected.empty:
         monthly = (
             selected.groupby(["month", "market_label"], as_index=False)
