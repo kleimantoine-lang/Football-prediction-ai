@@ -13,7 +13,7 @@ from src.database.postgres import get_database_target, postgres_connection
 from src.statistics import prediction_engine as engine
 from src.statistics.calibration import CalibrationRegistry
 from src.ui.upcoming_matches import render_upcoming_matches
-from src.ui.performance import render_performance_page
+from src.ui.performance_dashboard import render_prediction_performance
 
 
 st.set_page_config(
@@ -261,7 +261,7 @@ if page == "Accueil":
 elif page == "Matchs":
     render_upcoming_matches(registry)
 else:
-    render_performance_page()
+    render_prediction_performance()
 
 st.markdown("---")
 st.caption("GOALSCOPE · Analyse statistique expérimentale · Aucun résultat ni gain garanti")
