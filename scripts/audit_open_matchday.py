@@ -128,6 +128,8 @@ def main() -> int:
     print("AUDIT OPEN-MATCHDAY 2026/27 — MODE STRICTEMENT LECTURE SEULE")
     print(f"Équipes PostgreSQL : {sum(map(len, team_index.values()))}")
     print(f"Matchs PostgreSQL : {len(db_matches)}")
+    print("Compétitions PostgreSQL :", ", ".join(sorted({str(row[1]) for row in db_matches})))
+    print("Noms équipes PostgreSQL :", " | ".join(sorted({name for values in team_index.values() for _, name in values})))
 
     for competition, folder in COMPETITIONS.items():
         print(f"\n=== {competition} ===")
