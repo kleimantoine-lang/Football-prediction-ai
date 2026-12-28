@@ -12,7 +12,7 @@ import csv
 import io
 import sys
 from collections import Counter
-from datetime import date
+from datetime import date, datetime
 from urllib.request import Request, urlopen
 from pathlib import Path
 
@@ -126,7 +126,8 @@ def find_existing_match(cursor, competition, home_id, away_id, match_date):
 
 
 def upsert_source_match(
-    cursor, competition, row, kind, team_index, today, dry_run=False
+    cursor, competition, row, kind, team_index, today, dry_run=False,
+    detail_rows=None,
 ) -> str:
     try:
         match_date = parse_match_date(row.get("date", ""))
@@ -157,6 +158,23 @@ def upsert_source_match(
 
     if decision == "new":
         if dry_run:
+            if detail_rows is not None:
+                detail_rows.append({
+                    "action": "INSERTION",
+                    "source_type": kind,
+                    "competition": competition,
+                    "date_source": match_date.isoformat(),
+                    "home": row.get("home", ""),
+                    "away": row.get("away", ""),
+                    "match_id": "",
+                    "date_db": "",
+                    "date_delta_days": "",
+                    "old_status": "",
+                    "new_status": "finished" if score is not None else "scheduled",
+                    "old_score": "",
+                    "new_score": f"{score[0]}-{score[1]}" if score is not None else "",
+                    "reason": "Aucun match correspondant dans PostgreSQL pour cette saison.",
+                })
             return "would_insert"
         goals = score if score is not None else (None, None)
         status = "finished" if score is not None else "scheduled"
@@ -178,10 +196,44 @@ def upsert_source_match(
     if score is not None:
         if old_home is not None and old_away is not None:
             if (int(old_home), int(old_away)) != score:
+                if dry_run and detail_rows is not None:
+                    detail_rows.append({
+                        "action": "CONFLIT_SCORE",
+                        "source_type": kind,
+                        "competition": competition,
+                        "date_source": match_date.isoformat(),
+                        "home": row.get("home", ""),
+                        "away": row.get("away", ""),
+                        "match_id": match_id,
+                        "date_db": old_date.isoformat() if old_date else "",
+                        "date_delta_days": (match_date - old_date).days if old_date else "",
+                        "old_status": old_status,
+                        "new_status": "finished",
+                        "old_score": f"{old_home}-{old_away}",
+                        "new_score": f"{score[0]}-{score[1]}",
+                        "reason": "Le score source diffère d'un score déjà enregistré : aucune modification autorisée.",
+                    })
                 return "score_conflict"
             if old_status == "finished" and old_date == match_date:
                 return "unchanged"
         if dry_run:
+            if detail_rows is not None:
+                detail_rows.append({
+                    "action": "MISE_A_JOUR",
+                    "source_type": kind,
+                    "competition": competition,
+                    "date_source": match_date.isoformat(),
+                    "home": row.get("home", ""),
+                    "away": row.get("away", ""),
+                    "match_id": match_id,
+                    "date_db": old_date.isoformat() if old_date else "",
+                    "date_delta_days": (match_date - old_date).days if old_date else "",
+                    "old_status": old_status,
+                    "new_status": "finished",
+                    "old_score": f"{old_home}-{old_away}" if old_home is not None and old_away is not None else "",
+                    "new_score": f"{score[0]}-{score[1]}",
+                    "reason": "Score source disponible ; score DB absent, statut à finaliser ou date à aligner.",
+                })
             return "would_update"
         cursor.execute(
             """
@@ -200,6 +252,23 @@ def upsert_source_match(
     if old_date == match_date and str(old_status).lower() == "scheduled":
         return "unchanged"
     if dry_run:
+        if detail_rows is not None:
+            detail_rows.append({
+                "action": "MISE_A_JOUR",
+                "source_type": kind,
+                "competition": competition,
+                "date_source": match_date.isoformat(),
+                "home": row.get("home", ""),
+                "away": row.get("away", ""),
+                "match_id": match_id,
+                "date_db": old_date.isoformat() if old_date else "",
+                "date_delta_days": (match_date - old_date).days if old_date else "",
+                "old_status": old_status,
+                "new_status": "scheduled",
+                "old_score": "",
+                "new_score": "",
+                "reason": "Calendrier source différent ; match non terminé et sans score enregistré.",
+            })
         return "would_update"
     cursor.execute(
         """
@@ -219,6 +288,7 @@ def sync_open_matchday(dry_run: bool = False) -> dict[str, int]:
     source_data = load_source_data()
 
     totals: Counter[str] = Counter()
+    detail_rows: list[dict[str, object]] = []
     with postgres_connection() as connection:
         with connection.cursor() as cursor:
             team_index = load_team_index(cursor)
@@ -229,7 +299,8 @@ def sync_open_matchday(dry_run: bool = False) -> dict[str, int]:
                 for kind in ("results", "fixtures"):
                     for row in kinds[kind]:
                         outcome = upsert_source_match(
-                            cursor, competition, row, kind, team_index, today, dry_run
+                            cursor, competition, row, kind, team_index, today, dry_run,
+                            detail_rows=detail_rows if dry_run else None,
                         )
                         totals[f"{kind}_{outcome}"] += 1
                 print(f"{competition} : résultats et calendrier traités")
@@ -243,6 +314,20 @@ def sync_open_matchday(dry_run: bool = False) -> dict[str, int]:
     for key in sorted(totals):
         print(f"- {key}: {totals[key]}")
     if dry_run:
+        if detail_rows:
+            report_dir = Path.home() / "AppData" / "Local" / "FootballPredictionAI" / "reports"
+            report_dir.mkdir(parents=True, exist_ok=True)
+            report_path = report_dir / (
+                f"open_matchday_dry_run_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv"
+            )
+            with report_path.open("w", newline="", encoding="utf-8-sig") as report_file:
+                writer = csv.DictWriter(report_file, fieldnames=list(detail_rows[0].keys()), delimiter=";")
+                writer.writeheader()
+                writer.writerows(detail_rows)
+            print(f"Rapport détaillé : {report_path}")
+            print(f"Lignes détaillées : {len(detail_rows)} (insertions, mises à jour et conflits de score)")
+        else:
+            print("Aucune insertion, mise à jour ou conflit à détailler.")
         print("Simulation terminée : aucune écriture PostgreSQL effectuée.")
     else:
         print("Synchronisation terminée. Historique des prédictions conservé.")
