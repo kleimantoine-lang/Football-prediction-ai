@@ -10,7 +10,6 @@ ROOT_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT_DIR))
 
 from src.database.postgres import postgres_connection
-from src.statistics.prediction_history import settle_finished_predictions
 
 BASE_URL = "https://raw.githubusercontent.com/openfootball/football.json/master"
 
@@ -167,8 +166,6 @@ def main():
         if successful_sources == 0:
             raise RuntimeError("No OpenFootball season file could be downloaded.")
 
-        settled_predictions = settle_finished_predictions(connection)
-        print(f"Predictions automatically settled: {settled_predictions}")
 
     print(f"Sync completed. Summary: {totals}")
 
