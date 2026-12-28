@@ -36,7 +36,7 @@ def _load_predictions():
                 SELECT
                     p.id, p.created_at, p.as_of_date, p.competition,
                     p.home_team, p.away_team, p.calibrated_probabilities_json,
-                    m.match_date, m.status,
+                    m.match_date, m.status, m.home_goals, m.away_goals,
                     r.actual_home_goals, r.actual_away_goals,
                     r.outcomes_json, r.thresholds_json, r.recorded_at,
                     r.updated_at
@@ -136,6 +136,11 @@ def _render_score_entry(pending):
     selected_id = options[selected_label]
     selected = pending.loc[pending["id"] == selected_id].iloc[0]
     probabilities = _json_object(selected["calibrated_probabilities_json"])
+    st.info(
+        f"Score final actuellement présent dans la base : "
+        f"{int(selected['home_goals'])}-{int(selected['away_goals'])}. "
+        "Vérifie-le puis saisis-le ci-dessous pour l'enregistrer dans le suivi."
+    )
     preview_rows = []
     for market, label in MARKET_LABELS.items():
         if market not in probabilities:
@@ -256,6 +261,8 @@ def render_prediction_performance():
     pending = predictions[
         predictions["recorded_at"].isna()
         & predictions["status"].fillna("").str.strip().str.lower().isin(finished_statuses)
+        & predictions["home_goals"].notna()
+        & predictions["away_goals"].notna()
     ].copy()
 
     st.markdown("---")
