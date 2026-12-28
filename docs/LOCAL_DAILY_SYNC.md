@@ -24,6 +24,8 @@ La tâche est enregistrée pour le compte Windows courant, avec un niveau de pri
 - Le fichier privé .streamlit/secrets.toml doit être configuré comme pour un lancement manuel.
 - L'environnement .venv est utilisé s'il existe ; sinon le script utilise python.exe du PATH.
 - Le PC doit disposer d'un accès Internet pour appeler API-Football.
+- Le compteur quotidien API-Football s'initialise automatiquement au premier appel du jour. Aucune commande manuelle `init_api_quota.py` n'est nécessaire.
+- Le suivi du quota quotidien et de la limite glissante par minute reste actif ; les en-têtes renvoyés par API-Football corrigent le compteur local avec la consommation réelle du fournisseur.
 - Les prédictions automatiques commencent au 21/12/2026 inclus. Les rencontres datées du jour même sont volontairement ignorées : la base stocke une date sans heure de coup d'envoi, donc le système ne peut pas garantir qu'une prédiction est antérieure au match.
 - Une seule prédiction existante par match est conservée ; les matchs déjà analysés manuellement ne sont pas dupliqués.
 - Si l'historique statistique d'une équipe ou du championnat est insuffisant, le match est ignoré et signalé dans le journal. Aucune probabilité artificielle n'est créée.
@@ -57,6 +59,6 @@ Unregister-ScheduledTask -TaskName "FootballPredictionAI-DailySync" -Confirm:$fa
 ## Limites
 
 - Cette tâche synchronise les calendriers et scores API-Football, puis génère les prédictions automatiques.
-- Elle consomme le quota API-Football selon le nombre de saisons et de compétitions synchronisées.
+- Elle consomme le quota API-Football selon le nombre de saisons et de compétitions synchronisées. Le compteur interne conserve une marge de sécurité et bloque les appels lorsque le budget configuré est atteint.
 - Elle ne tourne pas lorsque la session Windows du compte est fermée. Le mode « même si l'utilisateur n'est pas connecté » nécessite une configuration d'identifiants Windows distincte.
 - Le script existant scripts/sync_fixtures.py reste la source de vérité pour la logique de synchronisation.
