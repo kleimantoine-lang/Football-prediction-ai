@@ -1,9 +1,7 @@
 """Synchronise 2026/27 fixtures and final scores from Open-Matchday.
 
-All ten CSV files are downloaded and validated before PostgreSQL is opened.
-Matching is restricted to the current season and the same home/away ordering.
-Ambiguous or rescheduled candidates are skipped for review; existing final
-scores are never overwritten by a conflicting source score.
+All ten CSV files are validated before database writes. A plain invocation
+runs in dry-run mode; --apply is required to modify PostgreSQL.
 """
 from __future__ import annotations
 
@@ -339,14 +337,16 @@ def main() -> int:
         description="Synchronise les cinq championnats depuis Open-Matchday."
     )
     parser.add_argument(
-        "--dry-run",
+        "--apply",
         action="store_true",
-        help="Simule les opérations sans modifier PostgreSQL.",
+        help="Applique réellement les données Open-Matchday dans PostgreSQL.",
     )
     args = parser.parse_args()
-    sync_open_matchday(dry_run=args.dry_run)
+    # Safe by default: a plain invocation is always a dry-run.
+    dry_run = not args.apply
+    sync_open_matchday(dry_run=dry_run)
 
-    if not args.dry_run:
+    if args.apply:
         from scripts.generate_daily_predictions import generate_missing_predictions
 
         with postgres_connection() as connection:
