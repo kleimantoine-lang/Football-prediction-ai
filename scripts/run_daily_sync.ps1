@@ -1,6 +1,11 @@
 param(
-    [switch]$DryRun
+    [switch]$DryRun,
+    [switch]$Apply
 )
+
+if ($DryRun -and $Apply) {
+    throw "Choisis -DryRun ou -Apply, pas les deux."
+}
 
 $ErrorActionPreference = "Stop"
 
@@ -36,12 +41,12 @@ try {
     "Source : Open-Matchday" | Add-Content -LiteralPath $logFile
 
     $arguments = @($syncScript)
-    if ($DryRun) {
-        $arguments += "--dry-run"
-        "Mode : simulation, aucune écriture PostgreSQL." | Add-Content -LiteralPath $logFile
+    if ($Apply) {
+        $arguments += "--apply"
+        "Mode : synchronisation réelle Open-Matchday." | Add-Content -LiteralPath $logFile
     }
     else {
-        "Mode : synchronisation réelle." | Add-Content -LiteralPath $logFile
+        "Mode : simulation par défaut, aucune écriture PostgreSQL." | Add-Content -LiteralPath $logFile
     }
 
     & $pythonExe @arguments *>> $logFile
