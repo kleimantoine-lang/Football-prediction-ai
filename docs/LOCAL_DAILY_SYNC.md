@@ -62,3 +62,14 @@ Unregister-ScheduledTask -TaskName "FootballPredictionAI-DailySync" -Confirm:$fa
 - Elle consomme le quota API-Football selon le nombre de saisons et de compétitions synchronisées. Le compteur interne conserve une marge de sécurité et bloque les appels lorsque le budget configuré est atteint.
 - Elle ne tourne pas lorsque la session Windows du compte est fermée. Le mode « même si l'utilisateur n'est pas connecté » nécessite une configuration d'identifiants Windows distincte.
 - Le script existant scripts/sync_fixtures.py reste la source de vérité pour la logique de synchronisation.
+
+
+## Audit préalable Open-Matchday (lecture seule)
+
+Avant toute bascule du fournisseur, lancer depuis la racine du dépôt :
+
+~~~powershell
+.\\.venv\\Scripts\\python.exe .\\scripts\\audit_open_matchday.py
+~~~
+
+Ce script télécharge les CSV 2026/27 des cinq championnats, vérifie les colonnes, rapproche prudemment les noms d'équipes et compare les rencontres à PostgreSQL. Il est strictement en lecture seule : il ne crée ni équipe ni match et ne modifie aucun score. Examiner les équipes non rapprochées et les écarts avant d'implémenter l'import en production.
