@@ -50,26 +50,55 @@ def normalize_team(value: str) -> str:
 
 # Conservative aliases only. Extend this map after reviewing audit output.
 TEAM_ALIASES = {
-    "atleticodemadrid": "atleticodemadrid",
+    # Premier League source names -> canonical PostgreSQL team names
+    "arsenal": "arsenalfc",
+    "astonvilla": "astonvillafc",
+    "bournemouth": "afcbournemouth",
+    "brighton": "brightonandhovealbionfc",
+    "coventry": "coventrycityfc",
+    "hull": "hullcity",
+    "ipswich": "ipswichtownfc",
+    "leeds": "leedsunitedfc",
+    "mancity": "manchestercityfc",
+    "manutd": "manchesterunitedfc",
+    "newcastle": "newcastleunitedfc",
+    "nottmforest": "nottinghamforestfc",
+    "spurs": "tottenhamhotspurfc",
+    # Spain
+    "atleticodemadrid": "atleticomadrid",
+    "celta": "rccelta",
+    "racingclub": "realracingclubdesantander",
+    "rracingclub": "realracingclubdesantander",
+    "rcdeportivo": "rcdeportivolacoruna",
+    "realmadrid": "realmadridcf",
     "athleticclub": "athleticclub",
-    "manutd": "manchesterunited",
-    "manchesterunited": "manchesterunited",
-    "mancity": "manchestercity",
-    "manchestercity": "manchestercity",
-    "spurs": "tottenhamhotspur",
-    "tottenham": "tottenhamhotspur",
-    "nottmforest": "nottinghamforest",
-    "nottinghamforest": "nottinghamforest",
-    "psg": "parissaintgermain",
-    "parissaintgermain": "parissaintgermain",
-    "internazionale": "inter",
-    "inter": "inter",
-    "acmilan": "milan",
-    "milan": "milan",
-    "fcbarcelona": "barcelona",
-    "barcelona": "barcelona",
-    "realmadrid": "realmadrid",
-    "bayernmunchen": "bayernmunchen",
+    # Italy
+    "bologna": "bolognafc",
+    "como": "como1907",
+    "fiorentina": "acffiorentina",
+    "frosinone": "frosinonecalcio",
+    "genoa": "genoacfc",
+    "internazionale": "fcinternazionalemilano",
+    "inter": "fcinternazionalemilano",
+    "lazio": "sslazio",
+    "milan": "acmilan",
+    "monza": "acmonza",
+    "napoli": "sscnapoli",
+    "parma": "parmacalcio1913",
+    "roma": "asroma",
+    "torino": "torinofc",
+    "venezia": "veneziafc",
+    # Germany
+    "tsghoffenheim": "tsg1899hoffenheim",
+    # France
+    "asmonaco": "asmonacofc",
+    "havreathleticclub": "lehavreac",
+    "estactroyes": "estroyesac",
+    "losclille": "lilleosc",
+    "rclens": "racingclubdelens",
+    "staderennais": "staderennaisfc1901",
+    "staderennaisfc": "staderennaisfc1901",
+    "parissaintgermain": "parissaintgermainfc",
 }
 
 
@@ -201,8 +230,8 @@ def main() -> int:
             )
 
     if unmapped:
-        print("\nÉQUIPES NON RAPPROCHÉES (10 premières)")
-        for (competition, name), count in unmapped.most_common(10):
+        print("\nÉQUIPES NON RAPPROCHÉES (toutes les équipes distinctes)")
+        for (competition, name), count in sorted(unmapped.items()):
             print(f"- {competition} | {name} | {count} occurrence(s)")
 
     print("\nBILAN")
