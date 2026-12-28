@@ -5,6 +5,7 @@ on:
     branches:
       - feature/supabase-local-postgresql
       - feature/postgresql-local-only
+      - feature/interface-redesign
   push:
     branches:
       - feature/supabase-local-postgresql
@@ -12,6 +13,7 @@ on:
       - feature/manual-performance-dashboard
       - fix/postgres-target-neutrality
       - feature/api-football-quota-manager
+      - feature/open-matchday-sync
 
 permissions:
   contents: read
@@ -38,6 +40,9 @@ jobs:
       - name: Test manual performance calculations
         run: python -m unittest discover -s tests -p "test_prediction_performance.py" -v
 
+      - name: Test Open-Matchday synchronization safeguards
+        run: python -m unittest discover -s tests -p "test_open_matchday_sync.py" -v
+
       - name: Smoke-test PostgreSQL and API quota imports
         run: python -c "from src.database.postgres import get_database_target, connect_postgres; from src.api.football import api_get; from src.api.quota import reserve_api_call, get_daily_usage; print('Database and API quota helpers import successfully')"
 
@@ -56,8 +61,8 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U postgres -d football_prediction"
           --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
+          --timeout 5s
+          --retries 5
     steps:
       - name: Checkout
         uses: actions/checkout@v4
