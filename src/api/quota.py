@@ -132,6 +132,19 @@ def reserve_api_call(endpoint: str) -> dict[str, int]:
     try:
         with postgres_connection() as connection:
             with connection.cursor() as cursor:
+                # Bootstrap today's row automatically. Provider response headers
+                # reconcile this local estimate with actual provider usage afterward.
+                cursor.execute(
+                    """
+                    INSERT INTO public.api_request_usage (
+                        provider, usage_date, requests_used,
+                        baseline_requests, daily_limit, last_endpoint
+                    )
+                    VALUES (%s, %s, 0, 0, %s, %s)
+                    ON CONFLICT (provider, usage_date) DO NOTHING
+                    """,
+                    (PROVIDER, today, DAILY_BUDGET, "automatic daily baseline"),
+                )
                 cursor.execute(
                     """
                     SELECT requests_used, daily_limit
@@ -143,11 +156,8 @@ def reserve_api_call(endpoint: str) -> dict[str, int]:
                 )
                 current = cursor.fetchone()
                 if current is None:
-                    connection.commit()
-                    raise ApiQuotaNotInitialized(
-                        "Le quota API-Football n'est pas initialisé pour aujourd'hui (UTC). "
-                        "Consulte le tableau de bord du fournisseur, puis lance : "
-                        "python scripts/init_api_quota.py --used-today N"
+                    raise RuntimeError(
+                        "Impossible de créer ou lire le compteur quotidien API-Football."
                     )
 
                 if int(current[0]) >= int(current[1]):
