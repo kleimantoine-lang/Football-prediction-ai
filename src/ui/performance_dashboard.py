@@ -106,7 +106,15 @@ def _filter_recorded(records, period, competition, market):
     if competition != "Toutes":
         data = data[data["competition"] == competition]
     if market != "Tous":
-        data = data[data["market"] == market]
+        # The selectbox displays a human-readable label; the dataframe stores
+        # the stable market key (for example, "over_1.5").
+        market_key = next(
+            (key for key, label in MARKET_LABELS.items() if label == market),
+            None,
+        )
+        if market_key is None:
+            return data.iloc[0:0]
+        data = data[data["market"] == market_key]
     return data
 
 
