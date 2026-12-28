@@ -1,6 +1,6 @@
 # Synchronisation quotidienne sur Windows
 
-La base PostgreSQL du projet tourne sur le PC local. Un runner GitHub hébergé ne peut donc pas la joindre directement. Cette automatisation utilise le Planificateur de tâches Windows sur la machine qui héberge PostgreSQL. Après chaque synchronisation API-Football, elle génère aussi les prédictions manquantes pour les rencontres futures éligibles.
+La base PostgreSQL locale reste la base centrale du projet. La synchronisation quotidienne utilise Open-Matchday pour les calendriers et les scores des cinq championnats suivis : Premier League, Liga, Serie A, Bundesliga et Ligue 1.
 
 ## Installation
 
@@ -10,29 +10,57 @@ Depuis la racine du dépôt, dans PowerShell :
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install_daily_sync_task.ps1
 ~~~
 
-Par défaut, la synchronisation est planifiée tous les jours à **06:15, heure locale**. Pour choisir une autre heure :
+Par défaut, la tâche est planifiée tous les jours à **06:15, heure locale**. Pour choisir une autre heure :
 
 ~~~powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install_daily_sync_task.ps1 -StartTime "07:00"
 ~~~
 
-La tâche est enregistrée pour le compte Windows courant, avec un niveau de privilège standard. Elle s'exécute lorsque la session Windows de ce compte est ouverte. Si une tâche portant déjà le même nom existe, l'installation la remplace avec sa nouvelle configuration. Si le PC est éteint à l'heure prévue, le Planificateur la lancera au prochain démarrage grâce à l'option « démarrer dès que possible après un démarrage planifié manqué ».
+La tâche utilise le compte Windows courant et la base PostgreSQL locale. Le PC doit être allumé et connecté à Internet.
 
-## Pré-requis
+## Première exécution : simulation recommandée
 
-- PostgreSQL local doit être démarré.
-- Le fichier privé .streamlit/secrets.toml doit être configuré comme pour un lancement manuel.
-- L'environnement .venv est utilisé s'il existe ; sinon le script utilise python.exe du PATH.
-- Le PC doit disposer d'un accès Internet pour appeler API-Football.
-- Le compteur quotidien API-Football s'initialise automatiquement au premier appel du jour. Aucune commande manuelle `init_api_quota.py` n'est nécessaire.
-- Le suivi du quota quotidien et de la limite glissante par minute reste actif ; les en-têtes renvoyés par API-Football corrigent le compteur local avec la consommation réelle du fournisseur.
-- Les prédictions automatiques commencent au 21/12/2026 inclus. Les rencontres datées du jour même sont volontairement ignorées : la base stocke une date sans heure de coup d'envoi, donc le système ne peut pas garantir qu'une prédiction est antérieure au match.
-- Une seule prédiction existante par match est conservée ; les matchs déjà analysés manuellement ne sont pas dupliqués.
-- Si l'historique statistique d'une équipe ou du championnat est insuffisant, le match est ignoré et signalé dans le journal. Aucune probabilité artificielle n'est créée.
+Avant la première écriture, lancer une simulation :
+
+~~~powershell
+.\.venv\Scripts\python.exe .\scripts\sync_fixtures.py --dry-run
+~~~
+
+Ou via le script PowerShell :
+
+~~~powershell
+.\scripts\run_daily_sync.ps1 -DryRun
+~~~
+
+La simulation télécharge et valide les dix fichiers CSV, lit les équipes et les matchs PostgreSQL, puis affiche les insertions, mises à jour, conflits et lignes ignorées. Elle ne modifie aucune donnée.
+
+## Synchronisation réelle
+
+Après vérification de la simulation :
+
+~~~powershell
+.\.venv\Scripts\python.exe .\scripts\sync_fixtures.py
+~~~
+
+La tâche quotidienne Windows appelle le même point d'entrée. Aucun compte, clé API ou quota API-Football n'est nécessaire pour Open-Matchday.
+
+## Règles de protection
+
+- PostgreSQL reste la base principale ; aucun historique n'est supprimé.
+- Seuls les cinq championnats configurés et la saison 2026/27 sont synchronisés.
+- Les dix CSV sont téléchargés et validés avant toute connexion en écriture.
+- Les équipes doivent correspondre sans ambiguïté à la table public.teams.
+- Un match existant est rapproché uniquement dans la même compétition, avec les mêmes équipes domicile/extérieur et une date à ±2 jours.
+- Les rapprochements ambigus ou avec un écart de date supérieur à deux jours sont ignorés et signalés ; aucune correspondance éloignée n'est devinée.
+- Un score final déjà enregistré n'est jamais remplacé par un score différent provenant de la source.
+- Les fichiers de calendrier ne peuvent jamais effacer ou rétrograder un score final.
+- Les prédictions existantes restent intactes. Les prédictions automatiques ne sont créées que pour les futurs matchs éligibles, à partir du 21/12/2026 inclus.
+- Les matchs datés du jour même sont exclus de la génération automatique, car PostgreSQL ne stocke pas l'heure de coup d'envoi.
+- La synchronisation ne règle pas automatiquement les prédictions : la validation des scores reste dans le tableau de performance.
 
 ## Journaux et diagnostic
 
-Les journaux sont stockés hors du dépôt, dans :
+Les journaux sont stockés dans :
 
 ~~~text
 %LOCALAPPDATA%\FootballPredictionAI\logs
@@ -56,20 +84,12 @@ Pour la supprimer :
 Unregister-ScheduledTask -TaskName "FootballPredictionAI-DailySync" -Confirm:$false
 ~~~
 
-## Limites
+## Audit préalable
 
-- Cette tâche synchronise les calendriers et scores API-Football, puis génère les prédictions automatiques.
-- Elle consomme le quota API-Football selon le nombre de saisons et de compétitions synchronisées. Le compteur interne conserve une marge de sécurité et bloque les appels lorsque le budget configuré est atteint.
-- Elle ne tourne pas lorsque la session Windows du compte est fermée. Le mode « même si l'utilisateur n'est pas connecté » nécessite une configuration d'identifiants Windows distincte.
-- Le script existant scripts/sync_fixtures.py reste la source de vérité pour la logique de synchronisation.
-
-
-## Audit préalable Open-Matchday (lecture seule)
-
-Avant toute bascule du fournisseur, lancer depuis la racine du dépôt :
+Le script suivant reste disponible en lecture seule :
 
 ~~~powershell
-.\\.venv\\Scripts\\python.exe .\\scripts\\audit_open_matchday.py
+.\.venv\Scripts\python.exe .\scripts\audit_open_matchday.py
 ~~~
 
-Ce script télécharge les CSV 2026/27 des cinq championnats, vérifie les colonnes, rapproche prudemment les noms d'équipes et compare les rencontres à PostgreSQL. Il est strictement en lecture seule : il ne crée ni équipe ni match et ne modifie aucun score. Examiner les équipes non rapprochées et les écarts avant d'implémenter l'import en production.
+Il compare la couverture Open-Matchday avec PostgreSQL sans effectuer d'écriture.
