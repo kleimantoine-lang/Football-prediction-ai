@@ -6,6 +6,7 @@ on:
       - feature/supabase-local-postgresql
       - feature/postgresql-local-only
       - feature/interface-redesign
+      - feature/open-matchday-sync
   push:
     branches:
       - feature/supabase-local-postgresql
@@ -14,6 +15,7 @@ on:
       - fix/postgres-target-neutrality
       - feature/api-football-quota-manager
       - feature/open-matchday-sync
+      - fix/prediction-history-idempotency
 
 permissions:
   contents: read
