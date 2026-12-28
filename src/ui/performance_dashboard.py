@@ -336,57 +336,42 @@ def render_prediction_performance():
         })
     st.dataframe(pd.DataFrame(market_rows), use_container_width=True, hide_index=True)
 
-    # Graphiques toujours visibles : les volumes peuvent être affichés à zéro
-    # dès le démarrage, sans fabriquer de taux de réussite.
+    # Visualisation lisible : réussite / nombre total de matchs par marché.
     st.markdown("---")
-    st.subheader("Visualisation des performances")
-    chart_left, chart_right = st.columns(2)
-    market_order = list(MARKET_LABELS.keys())
-    market_chart_labels = [MARKET_LABELS[key] for key in market_order]
-    selection_counts = (
-        selected.groupby("market")["outcome"].size()
-        if not selected.empty else pd.Series(dtype="int64")
+    st.subheader("Taux de réussite par marché")
+    st.caption(
+        "Chaque barre représente la part de matchs gagnés parmi les sélections "
+        "retenues pour ce marché. Le ratio gagné / total est affiché explicitement."
     )
-    volume_chart = pd.DataFrame({
-        "Marché": market_chart_labels,
-        "Sélections retenues": [
-            int(selection_counts.get(key, 0)) for key in market_order
-        ],
-    }).set_index("Marché")
-    with chart_left:
-        st.markdown("#### Volume des sélections")
-        st.bar_chart(volume_chart, y="Sélections retenues", height=300)
-    with chart_right:
-        st.markdown("#### Taux de réussite par marché")
-        if not selected.empty:
-            success_chart = (
-                selected.groupby("market")["outcome"].mean()
-                .reindex(market_order)
-            )
-            success_chart.index = market_chart_labels
-            st.bar_chart(
-                success_chart.to_frame("Taux de réussite"),
-                y="Taux de réussite",
-                height=300,
-            )
-        else:
-            st.info(
-                "Le graphique apparaîtra avec les premiers résultats validés. "
-                "Aucun taux de réussite n'est calculé tant qu'il n'y a pas de sélection."
-            )
+
+    market_order = list(MARKET_LABELS.keys())
+    chart_columns = st.columns(2)
+    for index, market_key in enumerate(market_order):
+        label = MARKET_LABELS[market_key]
+        subset = selected[selected["market"] == market_key] if not selected.empty else selected
+        total = len(subset)
+        wins_market = int(subset["outcome"].sum()) if total else 0
+        rate = wins_market / total if total else 0.0
+        with chart_columns[index % 2]:
+            st.markdown(f"**{label}**")
+            if total:
+                st.progress(rate, text=f"{rate:.1%} · {wins_market}/{total} matchs gagnés")
+                st.caption(f"{total - wins_market} match(s) perdu(s) sur {total}")
+            else:
+                st.progress(0.0, text="Aucune sélection pour ce marché")
+                st.caption("Pas encore de match comptabilisé")
 
     if not selected.empty:
         monthly = (
             selected.groupby(["month", "market_label"], as_index=False)
             .agg(selections=("outcome", "size"), success_rate=("outcome", "mean"))
         )
-        chart = monthly.pivot(
-            index="month", columns="market_label", values="success_rate"
-        )
-        st.subheader("Évolution mensuelle")
-        st.line_chart(chart, y_label="Taux de réussite", x_label="Mois")
-    else:
-        st.info("Aucune sélection ne correspond aux filtres et seuils actuels.")
+        if monthly["month"].nunique() > 1:
+            chart = monthly.pivot(
+                index="month", columns="market_label", values="success_rate"
+            )
+            st.subheader("Évolution mensuelle")
+            st.line_chart(chart, y_label="Taux de réussite", x_label="Mois")
 
     st.markdown("---")
     st.subheader("Historique des matchs enregistrés")
