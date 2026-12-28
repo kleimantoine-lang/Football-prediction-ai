@@ -133,7 +133,10 @@ def load_team_index(cursor) -> dict[str, list[tuple[int, str]]]:
     cursor.execute("SELECT id, name FROM public.teams ORDER BY name")
     index: dict[str, list[tuple[int, str]]] = {}
     for team_id, name in cursor.fetchall():
-        index.setdefault(canonical_team(name), []).append((int(team_id), str(name)))
+        # Index database names by their own normalized spelling. Do not apply
+        # source aliases here: doing so can collapse distinct historical team
+        # IDs (e.g. "Inter" and "FC Internazionale Milano") into one key.
+        index.setdefault(normalize_team(name), []).append((int(team_id), str(name)))
     return index
 
 
