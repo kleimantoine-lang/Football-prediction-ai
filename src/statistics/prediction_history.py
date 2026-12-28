@@ -35,6 +35,27 @@ def save_prediction(
 ):
     """Store an immutable prediction snapshot before the match is played."""
     ensure_prediction_history_schema(connection)
+    match_id = int(match_id)
+
+    # Serialize writers for the same match without requiring a UNIQUE index.
+    # This is deliberately safe while legacy duplicate rows still exist.
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT pg_advisory_xact_lock(%s, %s)", (73124521, match_id))
+        cursor.execute(
+            """
+            SELECT id
+            FROM public.prediction_history
+            WHERE match_id = %s
+            ORDER BY created_at, id
+            LIMIT 1
+            """,
+            (match_id,),
+        )
+        existing = cursor.fetchone()
+        if existing is not None:
+            connection.commit()  # release the advisory transaction lock
+            return None
+
     # New format: bookmaker -> market -> decimal odds. Keep legacy flat
     # dictionaries readable so older prediction snapshots remain compatible.
     odds = {}
@@ -49,34 +70,38 @@ def save_prediction(
                 odds[str(bookmaker)] = clean_markets
         elif markets is not None and float(markets) > 1.0:
             odds[str(bookmaker)] = float(markets)
-    with connection.cursor() as cursor:
-        cursor.execute(
-            """
-            INSERT INTO public.prediction_history (
-                match_id, created_at, competition, home_team, away_team,
-                as_of_date, lambda_home, lambda_away,
-                raw_probabilities_json, calibrated_probabilities_json,
-                bookmaker_odds_json
-            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
-            RETURNING id
-            """,
-            (
-                int(match_id),
-                datetime.now(timezone.utc),
-                competition,
-                home_team,
-                away_team,
-                as_of_date,
-                float(result["lambda_home"]),
-                float(result["lambda_away"]),
-                json.dumps(result["raw_probabilities"], sort_keys=True),
-                json.dumps(result["calibrated_probabilities"], sort_keys=True),
-                json.dumps(odds, sort_keys=True),
-            ),
-        )
-        prediction_id = cursor.fetchone()[0]
-    connection.commit()
-    return prediction_id
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute(
+                """
+                INSERT INTO public.prediction_history (
+                    match_id, created_at, competition, home_team, away_team,
+                    as_of_date, lambda_home, lambda_away,
+                    raw_probabilities_json, calibrated_probabilities_json,
+                    bookmaker_odds_json
+                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                RETURNING id
+                """,
+                (
+                    match_id,
+                    datetime.now(timezone.utc),
+                    competition,
+                    home_team,
+                    away_team,
+                    as_of_date,
+                    float(result["lambda_home"]),
+                    float(result["lambda_away"]),
+                    json.dumps(result["raw_probabilities"], sort_keys=True),
+                    json.dumps(result["calibrated_probabilities"], sort_keys=True),
+                    json.dumps(odds, sort_keys=True),
+                ),
+            )
+            prediction_id = cursor.fetchone()[0]
+        connection.commit()
+        return prediction_id
+    except Exception:
+        connection.rollback()
+        raise
 
 
 def settle_finished_predictions(connection):
