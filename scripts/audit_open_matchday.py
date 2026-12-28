@@ -10,6 +10,12 @@ import csv
 import io
 import re
 import sys
+from pathlib import Path
+
+# Allow direct execution as `python scripts/audit_open_matchday.py`.
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 import unicodedata
 from collections import Counter
 from datetime import date
