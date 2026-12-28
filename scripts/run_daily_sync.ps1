@@ -37,7 +37,7 @@ try {
             throw "Clé API absente : variable API_FOOTBALL_KEY non définie et fichier .streamlit\secrets.toml introuvable."
         }
 
-        $apiKey = & $pythonExe -c "import sys, tomllib; from pathlib import Path; data = tomllib.loads(Path(sys.argv[1]).read_text(encoding='utf-8')); print(data.get('API_FOOTBALL_KEY', ''))" $secretsFile
+        $apiKey = & $pythonExe -c "import sys, tomllib; from pathlib import Path; data = tomllib.loads(Path(sys.argv[1]).read_text(encoding='utf-8')); print(data.get('api', {}).get('API_FOOTBALL_KEY', data.get('API_FOOTBALL_KEY', '')))" $secretsFile
         if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace(($apiKey -join '').Trim())) {
             throw "Impossible de lire API_FOOTBALL_KEY depuis .streamlit\secrets.toml. Vérifie le format TOML et la version Python (3.11+)."
         }
