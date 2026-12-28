@@ -252,7 +252,7 @@ def main() -> int:
                         )
 
             if missing_diagnostics:
-                print(f"\\nDÉTAIL DES MATCHS NON RAPPROCHÉS — {competition} / {kind}")
+                print(f"\nDÉTAIL DES MATCHS NON RAPPROCHÉS — {competition} / {kind}")
                 for source_date, source_row, reason, db_candidates in missing_diagnostics:
                     print(
                         f"- {source_date} | {source_row['home']} - {source_row['away']} "
