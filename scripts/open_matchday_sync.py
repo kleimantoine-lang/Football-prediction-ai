@@ -336,10 +336,16 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description="Synchronise les cinq championnats depuis Open-Matchday."
     )
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
         "--apply",
         action="store_true",
         help="Applique réellement les données Open-Matchday dans PostgreSQL.",
+    )
+    mode.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Simule les opérations sans modifier PostgreSQL (mode par défaut).",
     )
     args = parser.parse_args()
     # Safe by default: a plain invocation is always a dry-run.
