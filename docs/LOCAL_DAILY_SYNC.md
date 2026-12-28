@@ -36,11 +36,19 @@ La simulation télécharge et valide les dix fichiers CSV, lit les équipes et l
 
 ## Synchronisation réelle
 
-Après vérification de la simulation :
+Après vérification de la simulation et sauvegarde de PostgreSQL :
 
 ~~~powershell
-.\.venv\Scripts\python.exe .\scripts\sync_fixtures.py
+.\.venv\Scripts\python.exe .\scripts\sync_fixtures.py --apply
 ~~~
+
+Ou :
+
+~~~powershell
+.\scripts\run_daily_sync.ps1 -Apply
+~~~
+
+La tâche quotidienne Windows utilise également `-Apply` ; réinstaller la tâche après mise à jour du dépôt pour appliquer cette configuration.
 
 La tâche quotidienne Windows appelle le même point d'entrée. Aucun compte, clé API ou quota API-Football n'est nécessaire pour Open-Matchday.
 
@@ -52,7 +60,7 @@ La tâche quotidienne Windows appelle le même point d'entrée. Aucun compte, cl
 - Les équipes doivent correspondre sans ambiguïté à la table public.teams.
 - Un match existant est rapproché uniquement dans la même compétition, avec les mêmes équipes domicile/extérieur et une date à ±2 jours.
 - Les rapprochements ambigus ou avec un écart de date supérieur à deux jours sont ignorés et signalés ; aucune correspondance éloignée n'est devinée.
-- Un score final déjà enregistré n'est jamais remplacé par un score différent provenant de la source.
+- Un score final déjà enregistré n'est jamais remplacé par un score différent provenant de la source ; tout conflit est ignoré et signalé.
 - Les fichiers de calendrier ne peuvent jamais effacer ou rétrograder un score final.
 - Les prédictions existantes restent intactes. Les prédictions automatiques ne sont créées que pour les futurs matchs éligibles, à partir du 21/12/2026 inclus.
 - Les matchs datés du jour même sont exclus de la génération automatique, car PostgreSQL ne stocke pas l'heure de coup d'envoi.
