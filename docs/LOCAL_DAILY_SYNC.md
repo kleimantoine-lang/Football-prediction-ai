@@ -1,6 +1,6 @@
 # Synchronisation quotidienne sur Windows
 
-La base PostgreSQL du projet tourne sur le PC local. Un runner GitHub hébergé ne peut donc pas la joindre directement. Cette automatisation utilise le Planificateur de tâches Windows sur la machine qui héberge PostgreSQL.
+La base PostgreSQL du projet tourne sur le PC local. Un runner GitHub hébergé ne peut donc pas la joindre directement. Cette automatisation utilise le Planificateur de tâches Windows sur la machine qui héberge PostgreSQL. Après chaque synchronisation API-Football, elle génère aussi les prédictions manquantes pour les rencontres futures éligibles.
 
 ## Installation
 
@@ -23,7 +23,10 @@ La tâche est enregistrée pour le compte Windows courant, avec un niveau de pri
 - PostgreSQL local doit être démarré.
 - Le fichier privé .streamlit/secrets.toml doit être configuré comme pour un lancement manuel.
 - L'environnement .venv est utilisé s'il existe ; sinon le script utilise python.exe du PATH.
-- Le PC doit disposer d'un accès Internet pour télécharger les fichiers OpenFootball.
+- Le PC doit disposer d'un accès Internet pour appeler API-Football.
+- Les prédictions automatiques commencent au 21/12/2026 inclus. Les rencontres datées du jour même sont volontairement ignorées : la base stocke une date sans heure de coup d'envoi, donc le système ne peut pas garantir qu'une prédiction est antérieure au match.
+- Une seule prédiction existante par match est conservée ; les matchs déjà analysés manuellement ne sont pas dupliqués.
+- Si l'historique statistique d'une équipe ou du championnat est insuffisant, le match est ignoré et signalé dans le journal. Aucune probabilité artificielle n'est créée.
 
 ## Journaux et diagnostic
 
@@ -53,7 +56,7 @@ Unregister-ScheduledTask -TaskName "FootballPredictionAI-DailySync" -Confirm:$fa
 
 ## Limites
 
-- Cette tâche synchronise les calendriers et scores OpenFootball uniquement.
-- Elle n'utilise pas API-Football et ne consomme donc pas le quota de cette API.
+- Cette tâche synchronise les calendriers et scores API-Football, puis génère les prédictions automatiques.
+- Elle consomme le quota API-Football selon le nombre de saisons et de compétitions synchronisées.
 - Elle ne tourne pas lorsque la session Windows du compte est fermée. Le mode « même si l'utilisateur n'est pas connecté » nécessite une configuration d'identifiants Windows distincte.
 - Le script existant scripts/sync_fixtures.py reste la source de vérité pour la logique de synchronisation.
