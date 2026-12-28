@@ -18,7 +18,7 @@ MARKET_LABELS = {
     "over_3.5": "Over 3,5",
     "btts": "BTTS",
 }
-TRACKING_START_DATE = "2026-12-28"
+TRACKING_START_DATE = "2026-12-21"
 
 
 def calculate_market_outcomes(home_goals, away_goals):
@@ -119,7 +119,7 @@ def record_manual_score(connection, prediction_id, home_goals, away_goals):
         if row is None:
             raise ValueError(
                 "Cette prédiction n'appartient pas au nouveau suivi "
-                "débuté le 28/12/2026."
+                "débuté le 21/12/2026."
             )
         finished_statuses = {"finished", "ft", "aet", "pen", "completed", "complete"}
         status = str(row[1] or "").strip().lower()
