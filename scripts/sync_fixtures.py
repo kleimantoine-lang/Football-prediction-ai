@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT_DIR))
 from src.api.football import api_get
 from src.database.postgres import postgres_connection
 from src.statistics.prediction_history import settle_finished_predictions
+from scripts.generate_daily_predictions import generate_missing_predictions
 
 LEAGUES = {
     "Premier League": 39,
@@ -251,6 +252,9 @@ def main() -> int:
                     "Aucune saison récente accessible avec la clé API actuelle. "
                     "Aucune donnée métier n'a été modifiée. Vérifie le forfait API-Football."
                 )
+
+        generated = generate_missing_predictions(connection)
+        print(f"Prédictions automatiques : {generated}")
 
         settled = settle_finished_predictions(connection)
         print(f"Pronostics automatiquement réglés : {settled}")
