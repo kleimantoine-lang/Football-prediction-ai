@@ -85,7 +85,7 @@ def generate_missing_predictions(connection=None, registry=None):
                         as_of_date=match_date,
                         registry=registry,
                     )
-                save_prediction(
+                prediction_id = save_prediction(
                     connection=connection,
                     match_id=int(match_id),
                     competition=competition,
@@ -95,12 +95,20 @@ def generate_missing_predictions(connection=None, registry=None):
                     result=result,
                     bookmaker_odds={},
                 )
-                stats["created"] += 1
-                print(f"PRÉDICTION #{match_id} : {home} - {away} ({match_date})")
+                if prediction_id is None:
+                    stats["already_exists"] += 1
+                    print(f"DÉJÀ PRÉSENTE #{match_id} : {home} - {away}")
+                else:
+                    stats["created"] += 1
+                    print(f"PRÉDICTION #{match_id} : {home} - {away} ({match_date})")
             except ValueError as error:
+                # A failed SQL statement aborts the PostgreSQL transaction.
+                # Roll back before processing the next fixture.
+                connection.rollback()
                 stats["insufficient_data"] += 1
                 print(f"IGNORÉ #{match_id} ({home} - {away}) : {error}")
             except Exception as error:
+                connection.rollback()
                 stats["errors"] += 1
                 print(f"ERREUR #{match_id} ({home} - {away}) : {error}")
 
