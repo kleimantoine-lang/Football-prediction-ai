@@ -204,6 +204,7 @@ def main() -> int:
             both_mapped = 0
             ambiguous = 0
             invalid = 0
+            missing_diagnostics = []
             for row in rows:
                 try:
                     match_date = date.fromisoformat(row["date"])
@@ -224,14 +225,47 @@ def main() -> int:
                 home_id = home_matches[0][0]
                 away_id = away_matches[0][0]
                 key = (competition, home_id, away_id)
+                all_pair_matches = match_index.get(key, [])
                 candidates = [
-                    item for item in match_index.get(key, [])
+                    item for item in all_pair_matches
                     if abs((item[1] - match_date).days) <= 2
                 ]
                 if len(candidates) == 1:
                     matched += 1
                 elif len(candidates) > 1:
                     ambiguous += 1
+                    missing_diagnostics.append(
+                        (match_date, row, "AMBIGU — plusieurs matchs à ±2 jours", candidates)
+                    )
+                else:
+                    if all_pair_matches:
+                        closest = min(
+                            all_pair_matches,
+                            key=lambda item: abs((item[1] - match_date).days),
+                        )
+                        missing_diagnostics.append(
+                            (match_date, row, "DATE DIFFÉRENTE", [closest])
+                        )
+                    else:
+                        missing_diagnostics.append(
+                            (match_date, row, "ABSENT DE POSTGRESQL", [])
+                        )
+
+            if missing_diagnostics:
+                print(f"\\nDÉTAIL DES MATCHS NON RAPPROCHÉS — {competition} / {kind}")
+                for source_date, source_row, reason, db_candidates in missing_diagnostics:
+                    print(
+                        f"- {source_date} | {source_row['home']} - {source_row['away']} "
+                        f"| {reason}"
+                    )
+                    for candidate in db_candidates:
+                        db_id, db_date, hg, ag, status = candidate
+                        delta = (db_date - source_date).days
+                        print(
+                            f"    PostgreSQL id={db_id} date={db_date} "
+                            f"écart={delta:+d} jour(s) statut={status} "
+                            f"score={hg}-{ag}"
+                        )
 
             totals[f"{kind}_rows"] += len(rows)
             totals[f"{kind}_mapped"] += both_mapped
