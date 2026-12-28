@@ -18,39 +18,39 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install_daily_sync
 
 La tâche utilise le compte Windows courant et la base PostgreSQL locale. Le PC doit être allumé et connecté à Internet.
 
-## Première exécution : simulation recommandée
+## Première exécution : simulation par défaut
 
-Avant la première écriture, lancer une simulation :
-
-~~~powershell
-.\.venv\Scripts\python.exe .\scripts\sync_fixtures.py --dry-run
-~~~
-
-Ou via le script PowerShell :
+Depuis la racine du dépôt, lancer :
 
 ~~~powershell
-.\scripts\run_daily_sync.ps1 -DryRun
+.\\.venv\\Scripts\\python.exe .\\scripts\\sync_fixtures.py
 ~~~
 
-La simulation télécharge et valide les dix fichiers CSV, lit les équipes et les matchs PostgreSQL, puis affiche les insertions, mises à jour, conflits et lignes ignorées. Elle ne modifie aucune donnée.
+Ou :
+
+~~~powershell
+.\\scripts\\run_daily_sync.ps1
+~~~
+
+La simulation télécharge et valide les dix fichiers CSV, lit PostgreSQL, puis affiche les insertions, mises à jour, conflits et lignes ignorées. Elle ne modifie aucune donnée. L'option `--dry-run` reste disponible explicitement.
 
 ## Synchronisation réelle
 
 Après vérification de la simulation et sauvegarde de PostgreSQL :
 
 ~~~powershell
-.\.venv\Scripts\python.exe .\scripts\sync_fixtures.py --apply
+.\\.venv\\Scripts\\python.exe .\\scripts\\sync_fixtures.py --apply
 ~~~
 
 Ou :
 
 ~~~powershell
-.\scripts\run_daily_sync.ps1 -Apply
+.\\scripts\\run_daily_sync.ps1 -Apply
 ~~~
 
-La tâche quotidienne Windows utilise également `-Apply` ; réinstaller la tâche après mise à jour du dépôt pour appliquer cette configuration.
+La tâche quotidienne Windows utilise `-Apply`. Réinstaller la tâche après mise à jour du dépôt pour appliquer cette configuration.
 
-La tâche quotidienne Windows appelle le même point d'entrée. Aucun compte, clé API ou quota API-Football n'est nécessaire pour Open-Matchday.
+Aucun compte, clé API ou quota API-Football n'est nécessaire pour Open-Matchday.
 
 ## Règles de protection
 
