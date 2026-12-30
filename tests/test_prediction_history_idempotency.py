@@ -72,12 +72,10 @@ class SavePredictionIdempotencyTests(unittest.TestCase):
             bookmaker_odds={},
         )
 
-    def test_existing_match_is_not_inserted_again(self):
+    def test_existing_match_returns_original_id_without_insert(self):
         connection = FakeConnection(existing=(15,))
-
         result = self.call_save(connection)
-
-        self.assertIsNone(result)
+        self.assertEqual(result, 15)
         self.assertFalse(any("INSERT INTO public.prediction_history" in q for q in connection.statements))
         self.assertEqual(connection.commits, 1)
         self.assertEqual(connection.rollbacks, 0)
@@ -85,9 +83,7 @@ class SavePredictionIdempotencyTests(unittest.TestCase):
 
     def test_new_match_is_inserted_and_committed(self):
         connection = FakeConnection(existing=None)
-
         result = self.call_save(connection)
-
         self.assertEqual(result, 123)
         self.assertTrue(any("INSERT INTO public.prediction_history" in q for q in connection.statements))
         self.assertEqual(connection.commits, 1)
@@ -95,10 +91,8 @@ class SavePredictionIdempotencyTests(unittest.TestCase):
 
     def test_insert_failure_rolls_back_and_propagates(self):
         connection = FakeConnection(existing=None, insert_error=True)
-
         with self.assertRaisesRegex(RuntimeError, "simulated insert failure"):
             self.call_save(connection)
-
         self.assertEqual(connection.commits, 0)
         self.assertEqual(connection.rollbacks, 1)
 
