@@ -123,10 +123,10 @@ def record_manual_score(connection, prediction_id, home_goals, away_goals):
             )
         finished_statuses = {"finished", "ft", "aet", "pen", "completed", "complete"}
         status = str(row[1] or "").strip().lower()
-        if status not in finished_statuses or row[2] is None or row[3] is None:
+        if status not in finished_statuses:
             raise ValueError(
-                "Le match doit être terminé et son score final doit être "
-                "disponible dans la base avant toute saisie."
+                "Le match doit être marqué comme terminé dans la base "
+                "avant toute saisie du score manuel."
             )
         probabilities = _json_object(row[0])
         thresholds = {
