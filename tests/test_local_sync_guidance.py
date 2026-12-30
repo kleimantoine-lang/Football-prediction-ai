@@ -15,7 +15,7 @@ class LocalFixtureSyncGuidanceTests(unittest.TestCase):
     def test_readme_documents_current_open_matchday_sync(self):
         readme = README.read_text(encoding="utf-8")
         self.assertIn("Open-Matchday", readme)
-        self.assertIn("python scripts/sync_fixtures.py", readme)
+        self.assertIn(r".\.venv\Scripts\python.exe .\scripts\sync_fixtures.py", readme)
         self.assertIn("PostgreSQL local", readme)
 
 
