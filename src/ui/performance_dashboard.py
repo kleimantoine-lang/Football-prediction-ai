@@ -121,8 +121,9 @@ def _filter_recorded(records, period, competition, market):
 def _render_score_entry(pending):
     st.markdown("### Saisir les scores des matchs terminés")
     st.caption(
-        "Seules les prédictions du nouveau suivi liées à un match marqué "
-        "« terminé » sont proposées. Le score est saisi manuellement."
+        "Les matchs dont la date est passée et qui ont été analysés depuis "
+        "le 21/12/2026 sont proposés. Tu peux saisir le score même s'il manque "
+        "dans la base de données."
     )
     if pending.empty:
         st.info("Aucun match terminé ne reste à compléter.")
@@ -144,11 +145,17 @@ def _render_score_entry(pending):
     selected_id = options[selected_label]
     selected = pending.loc[pending["id"] == selected_id].iloc[0]
     probabilities = _json_object(selected["calibrated_probabilities_json"])
-    st.info(
-        f"Score final actuellement présent dans la base : "
-        f"{int(selected['home_goals'])}-{int(selected['away_goals'])}. "
-        "Vérifie-le puis saisis-le ci-dessous pour l'enregistrer dans le suivi."
-    )
+    if pd.notna(selected["home_goals"]) and pd.notna(selected["away_goals"]):
+        st.info(
+            f"Score actuellement présent dans la base : "
+            f"{int(selected['home_goals'])}-{int(selected['away_goals'])}. "
+            "Vérifie-le ou corrige-le avant validation."
+        )
+    else:
+        st.info(
+            "Aucun score n'est disponible dans la base. "
+            "Saisis le score final vérifié ci-dessous."
+        )
     preview_rows = []
     for market, label in MARKET_LABELS.items():
         if market not in probabilities:
@@ -168,12 +175,14 @@ def _render_score_entry(pending):
         with score_home_col:
             home_goals = st.number_input(
                 selected["home_team"], min_value=0, max_value=30, step=1,
-                value=0, key=f"entry_home_{selected_id}",
+                value=int(selected["home_goals"]) if pd.notna(selected["home_goals"]) else 0,
+                key=f"entry_home_{selected_id}",
             )
         with score_away_col:
             away_goals = st.number_input(
                 selected["away_team"], min_value=0, max_value=30, step=1,
-                value=0, key=f"entry_away_{selected_id}",
+                value=int(selected["away_goals"]) if pd.notna(selected["away_goals"]) else 0,
+                key=f"entry_away_{selected_id}",
             )
         submitted = st.form_submit_button(
             "Valider le score final", type="primary", use_container_width=True
@@ -265,12 +274,9 @@ def render_prediction_performance():
         st.error(f"Impossible de charger les performances : {error}")
         return
 
-    finished_statuses = {"finished", "ft", "aet", "pen", "completed", "complete"}
     pending = predictions[
         predictions["recorded_at"].isna()
-        & predictions["status"].fillna("").str.strip().str.lower().isin(finished_statuses)
-        & predictions["home_goals"].notna()
-        & predictions["away_goals"].notna()
+        & (pd.to_datetime(predictions["match_date"]).dt.date < pd.Timestamp.now().date())
     ].copy()
 
     st.markdown("---")
