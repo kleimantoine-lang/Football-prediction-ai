@@ -22,16 +22,196 @@ def _load_settled_predictions(db_path):
         with connection.cursor() as cursor:
             cursor.execute(
                 """
-                SELECT id, created_at, settled_at, competition, home_team, away_team,
+                SELECT DISTINCT ON (match_id)
+                       id, match_id, created_at, settled_at, competition, home_team, away_team,
                        calibrated_probabilities_json, outcomes_json, profit_units_json
                 FROM public.prediction_history
                 WHERE settled_at IS NOT NULL
-                ORDER BY settled_at
+                ORDER BY match_id, created_at DESC, id DESC
                 """
             )
             rows = cursor.fetchall()
             columns = [column.name for column in cursor.description]
         return pd.DataFrame(rows, columns=columns)
+
+
+
+def _load_pending_matches():
+    """Load past fixtures with at least one saved prediction and no settled snapshot."""
+    with postgres_connection() as connection:
+        ensure_prediction_history_schema(connection)
+        with connection.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT DISTINCT ON (m.id)
+                       m.id AS match_id, m.match_date, m.competition,
+                       home.name AS home_team, away.name AS away_team,
+                       p.id AS prediction_id, p.created_at,
+                       p.calibrated_probabilities_json
+                FROM public.matches AS m
+                JOIN public.teams AS home ON home.id = m.home_team_id
+                JOIN public.teams AS away ON away.id = m.away_team_id
+                JOIN public.prediction_history AS p ON p.match_id = m.id
+                WHERE m.match_date < CURRENT_DATE
+                  AND p.settled_at IS NULL
+                  AND NOT EXISTS (
+                      SELECT 1
+                      FROM public.prediction_history AS settled
+                      WHERE settled.match_id = m.id
+                        AND settled.settled_at IS NOT NULL
+                  )
+                ORDER BY m.id, p.created_at DESC, p.id DESC
+                """
+            )
+            rows = cursor.fetchall()
+            columns = [column.name for column in cursor.description]
+    return pd.DataFrame(rows, columns=columns)
+
+
+def _calculate_manual_profit(odds_json, outcomes):
+    """Calculate unit profit for supported bookmaker odds formats."""
+    odds = json.loads(odds_json or "{}")
+    profits = {}
+    for bookmaker, markets in odds.items():
+        if isinstance(markets, dict):
+            bookmaker_profits = {}
+            for market, price in markets.items():
+                if market in outcomes and float(price) > 1.0:
+                    bookmaker_profits[market] = (
+                        round(float(price) - 1.0, 6) if outcomes[market] else -1.0
+                    )
+            if bookmaker_profits:
+                profits[bookmaker] = bookmaker_profits
+        elif bookmaker in outcomes and float(markets) > 1.0:
+            profits[bookmaker] = (
+                round(float(markets) - 1.0, 6) if outcomes[bookmaker] else -1.0
+            )
+    return profits
+
+
+def _save_manual_match_result(match_id, home_goals, away_goals):
+    """Settle every snapshot for one match; dashboard later counts one latest snapshot."""
+    total_goals = int(home_goals) + int(away_goals)
+    outcomes = {
+        "over_1.5": int(total_goals >= 2),
+        "over_2.5": int(total_goals >= 3),
+        "over_3.5": int(total_goals >= 4),
+        "btts": int(int(home_goals) > 0 and int(away_goals) > 0),
+    }
+    settled_at = pd.Timestamp.now(tz="UTC").to_pydatetime()
+    with postgres_connection() as connection:
+        ensure_prediction_history_schema(connection)
+        with connection.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT id, bookmaker_odds_json
+                FROM public.prediction_history
+                WHERE match_id = %s
+                """,
+                (int(match_id),),
+            )
+            snapshots = cursor.fetchall()
+            if not snapshots:
+                raise ValueError("Aucune prédiction enregistrée pour ce match.")
+            for prediction_id, odds_json in snapshots:
+                profits = _calculate_manual_profit(odds_json, outcomes)
+                cursor.execute(
+                    """
+                    UPDATE public.prediction_history
+                    SET actual_home_goals = %s,
+                        actual_away_goals = %s,
+                        outcomes_json = %s,
+                        profit_units_json = %s,
+                        settled_at = %s
+                    WHERE id = %s
+                    """,
+                    (
+                        int(home_goals),
+                        int(away_goals),
+                        json.dumps(outcomes, sort_keys=True),
+                        json.dumps(profits, sort_keys=True),
+                        settled_at,
+                        prediction_id,
+                    ),
+                )
+        connection.commit()
+    return len(snapshots)
+
+
+def _render_manual_result_entry():
+    """Render the manual score-entry workflow for past analyzed fixtures."""
+    st.subheader("📝 Saisie des résultats des matchs terminés")
+    st.caption(
+        "Les matchs passés ayant au moins une analyse enregistrée apparaissent ici. "
+        "Saisis le score final pour calculer automatiquement les quatre marchés."
+    )
+    pending = _load_pending_matches()
+    if pending.empty:
+        st.success("Aucun match analysé en attente de résultat.")
+        return
+
+    display = pending.copy()
+    display["match_date"] = pd.to_datetime(display["match_date"]).dt.strftime("%d/%m/%Y")
+    display["Match"] = display["home_team"] + " – " + display["away_team"]
+    display = display.rename(columns={
+        "match_date": "Date",
+        "competition": "Championnat",
+    })
+    st.dataframe(
+        display[["Date", "Championnat", "Match"]],
+        use_container_width=True,
+        hide_index=True,
+    )
+
+    options = {
+        int(row["match_id"]): (
+            f"{pd.Timestamp(row['match_date']).strftime('%d/%m/%Y')} · "
+            f"{row['home_team']} – {row['away_team']} ({row['competition']})"
+        )
+        for _, row in pending.iterrows()
+    }
+    selected_match_id = st.selectbox(
+        "Match à compléter",
+        options=list(options),
+        format_func=lambda value: options[value],
+        key="performance_pending_match_id",
+    )
+    selected = pending[pending["match_id"] == selected_match_id].iloc[0]
+    with st.form(f"manual_score_form_{selected_match_id}"):
+        st.markdown(
+            f"**{selected['home_team']}** contre **{selected['away_team']}**"
+        )
+        left, right = st.columns(2)
+        home_goals = left.number_input(
+            f"Buts — {selected['home_team']}",
+            min_value=0, max_value=30, value=0, step=1,
+        )
+        away_goals = right.number_input(
+            f"Buts — {selected['away_team']}",
+            min_value=0, max_value=30, value=0, step=1,
+        )
+        confirmed = st.checkbox(
+            "Je confirme qu'il s'agit du score final officiel.",
+            key=f"confirm_manual_score_{selected_match_id}",
+        )
+        submitted = st.form_submit_button(
+            "Valider le résultat",
+            type="primary",
+            use_container_width=True,
+            disabled=not confirmed,
+        )
+    if submitted:
+        try:
+            count = _save_manual_match_result(
+                selected_match_id, int(home_goals), int(away_goals)
+            )
+            st.success(
+                f"Résultat enregistré : {home_goals}–{away_goals}. "
+                f"{count} analyse(s) associée(s) réglée(s)."
+            )
+            st.rerun()
+        except Exception as error:
+            st.error(f"Enregistrement impossible : {error}")
 
 
 def _expand_market_rows(predictions):
@@ -93,15 +273,18 @@ def render_prediction_performance(db_path):
     """Render observed hit rates, calibration, ROI and performance breakdowns."""
     st.header("📈 Performances réelles des pronostics")
     st.caption(
-        "Uniquement les pronostics enregistrés avant match et dont le score final "
-        "a été récupéré. Les analyses non réglées ne sont pas incluses."
+        "Saisis les scores finaux des matchs analysés. Une seule analyse de référence "
+        "par rencontre est comptabilisée dans les statistiques."
     )
 
+    _render_manual_result_entry()
+    st.markdown("---")
+    st.subheader("📊 Bilan des résultats validés")
     predictions = _load_settled_predictions(db_path)
     if predictions.empty:
         st.info(
-            "Aucun pronostic réglé pour le moment. Les indicateurs apparaîtront "
-            "après récupération des premiers scores finaux."
+            "Aucun résultat validé pour le moment. Les matchs passés analysés "
+            "sont listés dans la section de saisie ci-dessus."
         )
         return
 
