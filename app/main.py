@@ -1,6 +1,7 @@
 import sys
 from pathlib import Path
 import json
+
 import streamlit as st
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -13,219 +14,254 @@ from src.statistics import prediction_engine as engine
 from src.statistics.calibration import CalibrationRegistry
 from src.ui.upcoming_matches import render_upcoming_matches
 from src.ui.performance_dashboard import render_prediction_performance
-from src.ui.audacious_bets import render_audacious_bets
+
 
 st.set_page_config(
-    page_title="Football Prediction AI",
+    page_title="GoalScope — Football AI",
     page_icon="⚽",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
 engine.RECENT_MATCHES = 20
 engine.VENUE_WEIGHT = 0.60
 engine.GENERAL_WEIGHT = 0.40
 
-# Dark premium interface: visual hierarchy first, technical detail on demand.
 st.markdown("""
 <style>
 :root {
-    --bg: #080F1D;
-    --panel: #111C2E;
-    --panel-2: #16243A;
-    --border: #263B58;
-    --blue: #60A5FA;
-    --text: #F1F5F9;
-    --muted: #9FB0C7;
+    --bg: #080D18;
+    --surface: #101827;
+    --surface-2: #151F30;
+    --line: #253247;
+    --text: #F4F7FB;
+    --muted: #91A0B5;
+    --accent: #35D6C3;
+    --accent-dark: #0B3434;
 }
-.stApp { background: radial-gradient(ellipse at 15% 0%, #142744 0%, var(--bg) 48%); color: var(--text); }
-.block-container { max-width: 1480px; padding-top: 1.8rem; padding-bottom: 3rem; }
-h1,h2,h3,h4 { color: var(--text) !important; letter-spacing: -0.02em; }
-p, label, .stMarkdown { color: #CBD5E1; }
+.stApp {
+    background:
+      radial-gradient(ellipse at 12% 0%, rgba(37, 68, 87, .34), transparent 34%),
+      var(--bg);
+    color: var(--text);
+}
+.block-container { max-width: 1380px; padding-top: 2rem; padding-bottom: 4rem; }
+h1, h2, h3, h4 { color: var(--text) !important; letter-spacing: -.035em; }
+p, label, .stMarkdown { color: #C4CDDA; }
+[data-testid="stSidebar"] { background: #0B1220; border-right: 1px solid var(--line); }
 [data-testid="stMetric"] {
-    background: linear-gradient(145deg, #15243A, #101A2B);
-    border: 1px solid var(--border); padding: 18px; border-radius: 16px;
+    background: linear-gradient(145deg, #151F30, #101827);
+    border: 1px solid var(--line);
+    padding: 18px 20px;
+    border-radius: 16px;
 }
-[data-testid="stMetricValue"] { color: var(--blue) !important; font-weight: 750; }
-.stButton > button {
-    border-radius: 12px; min-height: 2.8rem; font-weight: 700;
-    border: 1px solid #3B82F6; background: linear-gradient(120deg,#2563EB,#1D4ED8);
+[data-testid="stMetricLabel"] { color: var(--muted) !important; }
+[data-testid="stMetricValue"] { color: var(--accent) !important; font-weight: 750; }
+.stButton > button,
+.stButton > button[kind="primary"],
+.stButton > button[kind="secondary"] {
+    border: 1px solid #35D6C3 !important;
+    border-radius: 11px !important;
+    min-height: 2.85rem;
+    color: #062522 !important;
+    -webkit-text-fill-color: #062522 !important;
+    background: #35D6C3 !important;
+    font-weight: 800 !important;
+    opacity: 1 !important;
+    box-shadow: 0 5px 18px rgba(53,214,195,.16);
+    transition: all .15s ease;
 }
-.stButton > button:hover { border-color: #93C5FD; background: #1E40AF; }
+.stButton > button p,
+.stButton > button span,
+.stButton > button div {
+    color: #062522 !important;
+    -webkit-text-fill-color: #062522 !important;
+    opacity: 1 !important;
+}
+.stButton > button:hover {
+    background: #65E8D8 !important;
+    border-color: #65E8D8 !important;
+    color: #062522 !important;
+    transform: translateY(-1px);
+}
+.stButton > button:disabled {
+    background: #293444 !important;
+    color: #AAB7C8 !important;
+    -webkit-text-fill-color: #AAB7C8 !important;
+    border-color: #3B4A60 !important;
+    box-shadow: none;
+}
+.stButton > button:disabled p,
+.stButton > button:disabled span { color: #AAB7C8 !important; -webkit-text-fill-color: #AAB7C8 !important; }
 div[data-baseweb="select"] > div, div[data-baseweb="input"] > div {
-    background: var(--panel); border-color: var(--border); border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
 }
-[data-testid="stSidebar"] { background: #0B1525; border-right: 1px solid var(--border); min-width: 300px; max-width: 300px; }
-[data-testid="stSidebar"] > div:first-child { padding: 1.8rem 1.1rem; }
-[data-testid="stSidebar"] .stRadio label {
-    background: #132139; border: 1px solid #263B58; border-radius: 12px;
-    padding: 12px; margin-bottom: 8px; width: 100%;
+[data-testid="stExpander"] {
+    background: rgba(16, 24, 39, .75);
+    border: 1px solid var(--line);
+    border-radius: 14px;
 }
-[data-testid="stSidebar"] .stRadio label:hover { background: #1B3151; border-color: #3B82F6; }
-[data-testid="stSidebar"] .stRadio p { font-size: 15px !important; font-weight: 650; color: #E2E8F0 !important; }
-[data-testid="stExpander"] { background: rgba(17,28,46,.7); border: 1px solid var(--border); border-radius: 12px; }
-[data-testid="stDataFrame"] { border: 1px solid var(--border); border-radius: 12px; }
-hr { border-color: var(--border); }
+[data-testid="stDataFrame"] { border: 1px solid var(--line); border-radius: 12px; }
+hr { border-color: var(--line); }
 footer, [data-testid="stDeployButton"] { visibility: hidden; }
-.eyebrow { color: #60A5FA; letter-spacing: .18em; font-size: .72rem; font-weight: 800; }
-.hero {
-    background: linear-gradient(115deg, rgba(30,64,115,.55), rgba(17,28,46,.92));
-    border: 1px solid #2B4B73; border-radius: 20px; padding: 1.4rem 1.6rem;
+.eyebrow {
+    color: var(--accent);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .19em;
+    text-transform: uppercase;
 }
-.small-muted { color: #9FB0C7; font-size: .88rem; }
+.hero {
+    background: linear-gradient(120deg, rgba(30, 48, 65, .95), rgba(16, 24, 39, .96));
+    border: 1px solid #2B3C50;
+    border-radius: 22px;
+    padding: 2rem 2.1rem;
+}
+.hero p { color: #AAB7C8; max-width: 680px; }
+.brand-mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 42px; height: 42px; border-radius: 13px;
+    background: var(--accent); color: #062522; font-size: 1.35rem;
+    margin-right: 12px;
+}
+.muted { color: var(--muted); font-size: .9rem; }
+.pill {
+    display: inline-block; padding: 5px 10px; border-radius: 999px;
+    background: rgba(53,214,195,.12); border: 1px solid rgba(53,214,195,.30);
+    color: var(--accent); font-size: .75rem; font-weight: 700;
+}
+.market-card {
+    background: linear-gradient(155deg, #172235, #101827);
+    border: 1px solid #2A3A50; border-radius: 16px; padding: 16px;
+}
 </style>
 """, unsafe_allow_html=True)
 
 
-@st.cache_data
-def get_database_information(database_target):
+@st.cache_data(ttl=300)
+def get_database_information():
     with postgres_connection() as connection:
-        cursor = connection.cursor()
-        cursor.execute("SELECT COUNT(*) FROM matches")
-        match_count = cursor.fetchone()[0]
-        cursor.execute("SELECT COUNT(*) FROM teams")
-        team_count = cursor.fetchone()[0]
-        cursor.execute("""
-            SELECT MAX(match_date) FROM matches
-            WHERE home_goals IS NOT NULL AND away_goals IS NOT NULL
-        """)
-        latest = cursor.fetchone()[0]
-        cursor.execute("SELECT DISTINCT competition FROM matches ORDER BY competition")
-        competitions = [row[0] for row in cursor.fetchall()]
-        return {
-            "match_count": match_count,
-            "team_count": team_count,
-            "latest_date": latest.isoformat() if latest else None,
-            "competitions": competitions,
-        }
-
-
-@st.cache_data
-def get_teams(competition):
-    with postgres_connection() as connection:
-        cursor = connection.cursor()
-        cursor.execute("""
-            SELECT DISTINCT t.id, t.name
-            FROM teams t
-            JOIN (
-                SELECT home_team_id AS team_id FROM matches WHERE competition = %s
-                UNION
-                SELECT away_team_id AS team_id FROM matches WHERE competition = %s
-            ) m ON m.team_id = t.id
-            ORDER BY t.name
-        """, (competition, competition))
-        return cursor.fetchall()
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT COUNT(*) FROM matches")
+            match_count = cursor.fetchone()[0]
+            cursor.execute("SELECT COUNT(*) FROM teams")
+            team_count = cursor.fetchone()[0]
+            cursor.execute("""
+                SELECT MAX(match_date) FROM matches
+                WHERE home_goals IS NOT NULL AND away_goals IS NOT NULL
+            """)
+            latest = cursor.fetchone()[0]
+            cursor.execute("SELECT COUNT(*) FROM matches WHERE match_date >= CURRENT_DATE AND home_goals IS NULL AND away_goals IS NULL")
+            upcoming_count = cursor.fetchone()[0]
+            cursor.execute("SELECT COUNT(DISTINCT competition) FROM matches")
+            competition_count = cursor.fetchone()[0]
+    return {
+        "match_count": match_count,
+        "team_count": team_count,
+        "latest_date": latest.isoformat() if latest else None,
+        "upcoming_count": upcoming_count,
+        "competition_count": competition_count,
+    }
 
 
 @st.cache_resource
 def load_calibrators():
-    """Load only calibrators trained with the current prediction-engine policy."""
     registry = CalibrationRegistry()
     artifact_path = CALIBRATOR_DIR / "registry.joblib"
     manifest_path = CALIBRATOR_DIR / "provenance.json"
-
     if not artifact_path.exists() or not manifest_path.exists():
         return registry
-
-    with manifest_path.open("r", encoding="utf-8") as manifest_file:
-        manifest = json.load(manifest_file)
-
+    with manifest_path.open("r", encoding="utf-8") as file:
+        manifest = json.load(file)
     training = manifest.get("training", {})
     if training.get("venue_fallback_policy") != engine.VENUE_FALLBACK_POLICY:
         return registry
-
     registry.load_all(CALIBRATOR_DIR)
     return registry
 
 
+def render_home(database):
+    st.markdown('<div class="eyebrow">FOOTBALL ANALYTICS · GOAL MARKETS</div>', unsafe_allow_html=True)
+    st.markdown("""
+    <div class="hero">
+      <div class="pill">FOOTBALL PREDICTION AI</div>
+      <h1 style="margin:.9rem 0 .45rem;font-size:2.55rem">Les matchs, sous un autre angle.</h1>
+      <p>Des estimations de buts construites à partir des résultats historiques. Choisis une rencontre, lance l'analyse et compare les quatre marchés essentiels.</p>
+    </div>
+    """, unsafe_allow_html=True)
+    st.write("")
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("Matchs en base", f"{database['match_count']:,}".replace(",", " "))
+    c2.metric("Équipes", f"{database['team_count']:,}".replace(",", " "))
+    c3.metric("Championnats", database["competition_count"])
+    c4.metric("Matchs à venir", database["upcoming_count"])
+    st.write("")
+    st.markdown("### Commencer")
+    left, right = st.columns([1.3, 1])
+    with left:
+        st.markdown("""
+        <div class="market-card">
+          <div class="eyebrow">ANALYSE PRINCIPALE</div>
+          <h3 style="margin:.5rem 0">Trouve ton prochain match</h3>
+          <p class="muted">Sélectionne un championnat et une rencontre. Le moteur estime les buts attendus et les probabilités des marchés.</p>
+        </div>
+        """, unsafe_allow_html=True)
+        st.button(
+            "Ouvrir les matchs à analyser  →",
+            type="primary",
+            use_container_width=True,
+            on_click=lambda: st.session_state.update(current_page="Matchs"),
+        )
+    with right:
+        st.markdown("""
+        <div class="market-card">
+          <div class="eyebrow">4 MARCHÉS · RIEN DE PLUS</div>
+          <h3 style="margin:.5rem 0">Une lecture claire</h3>
+          <p class="muted">Over 1.5 · Over 2.5 · Over 3.5 · BTTS. Pas de marchés joueurs, cartons ou tirs.</p>
+        </div>
+        """, unsafe_allow_html=True)
+    st.write("")
+    st.caption(
+        f"Dernier score historique enregistré : {database['latest_date'] or 'indisponible'}. "
+        "Les probabilités sont des estimations statistiques, jamais des garanties."
+    )
+
+
 with st.sidebar:
-    st.markdown("## ⚽ FOOTBALL AI")
-    st.caption("PREDICTION & MATCH INSIGHTS")
+    st.markdown("## ⚽ GoalScope")
+    st.caption("FOOTBALL PREDICTION AI")
     st.markdown("---")
-    st.markdown("### Navigation")
     page = st.radio(
-        "Menu",
-        ["Accueil", "Analyse de match", "Paris Audacieux", "Performances"],
+        "Navigation",
+        ["Accueil", "Matchs", "Performances"],
+        key="current_page",
         label_visibility="collapsed",
     )
     st.markdown("---")
-    st.caption("VERSION 1.1 · DARK EDITION")
-    st.caption("Modèle statistique expérimental")
+    st.caption("VERSION EXPÉRIMENTALE")
 
-st.markdown('<div class="eyebrow">FOOTBALL ANALYTICS PLATFORM</div>', unsafe_allow_html=True)
-st.title("Football Prediction AI")
-st.caption("Des statistiques expliquées simplement. Les détails techniques restent accessibles au clic.")
 
 try:
     database_target = get_database_target()
-    database = get_database_information(database_target)
+    database = get_database_information()
 except Exception as error:
-    st.error(f"Connexion à PostgreSQL local impossible : {error}")
-    st.stop()
-
-if not database or not database["competitions"]:
-    st.error("Aucune donnée de championnat disponible.")
-    st.stop()
-if not database["latest_date"]:
-    st.error("Aucun match terminé disponible pour alimenter les analyses.")
+    st.error(f"Connexion à PostgreSQL impossible : {error}")
     st.stop()
 
 try:
     registry = load_calibrators()
-    calibrator_count = len(registry.calibrators)
-    if calibrator_count == 0:
-        st.warning(
-            "Calibrateurs désactivés ou indisponibles : le registre actif doit "
-            "être réentraîné avec le moteur actuel puis validé avant activation."
-        )
 except Exception as error:
-    registry = None
-    calibrator_count = 0
-    st.error(f"Chargement des calibrateurs impossible : {error}")
-
+    registry = CalibrationRegistry()
+    st.warning(f"Calibration indisponible : les probabilités brutes seront affichées. Détail : {error}")
 
 if page == "Accueil":
-    st.markdown("""
-    <div class="hero">
-      <div class="eyebrow">VOTRE CENTRE DE PILOTAGE</div>
-      <h2 style="margin:.35rem 0">Comprendre les matchs, sans être expert.</h2>
-      <div class="small-muted">L'IA étudie les résultats passés et estime plusieurs scénarios de buts.</div>
-    </div>
-    """, unsafe_allow_html=True)
-    st.write("")
-    c1, c2, c3 = st.columns(3)
-    c1.metric("Matchs dans la base", f"{database['match_count']:,}".replace(",", " "))
-    c2.metric("Équipes suivies", database["team_count"])
-    c3.metric("Championnats", len(database["competitions"]))
-    st.markdown("### 🧠 Comment fonctionne le site ?")
-    steps = st.columns(3)
-    steps[0].markdown("**1 · Choisir un match**\n\nSélectionne une rencontre dans le calendrier ou compare deux équipes.")
-    steps[1].markdown("**2 · Lire les estimations**\n\nLes barres montrent les chances estimées pour chaque type de pari.")
-    steps[2].markdown("**3 · Vérifier la cote**\n\nSi tu saisis une cote, le site compare son prix à l'estimation de l'IA.")
-    st.markdown("---")
-    st.markdown("### 🗃️ Données disponibles")
-    comp_cols = st.columns(min(3, len(database["competitions"])))
-    for index, competition in enumerate(database["competitions"]):
-        comp_cols[index % len(comp_cols)].markdown(
-            f'<div style="background:#111C2E;border:1px solid #263B58;border-radius:12px;padding:14px;margin-bottom:8px;color:#DBEAFE;font-weight:650">{competition}</div>',
-            unsafe_allow_html=True,
-        )
-    st.caption(f"Dernier résultat historique enregistré : {database['latest_date']}.")
-    with st.expander("État technique du moteur"):
-        st.write(f"Calibrateurs chargés : {calibrator_count}")
-        st.write("Base de données : PostgreSQL local")
-        st.write("Source calendrier et scores : API-Football")
-        st.caption("Une bonne couverture historique mesure le volume de données, pas la certitude d'un pronostic.")
-
-elif page == "Analyse de match":
+    render_home(database)
+elif page == "Matchs":
     render_upcoming_matches(registry)
-
-
-elif page == "Paris Audacieux":
-    render_audacious_bets(registry)
-
-elif page == "Performances":
+else:
     render_prediction_performance()
 
 st.markdown("---")
-st.caption("FOOTBALL PREDICTION AI · Outil statistique expérimental · Pas de garantie de gain")
+st.caption("GOALSCOPE · Analyse statistique expérimentale · Aucun résultat ni gain garanti")

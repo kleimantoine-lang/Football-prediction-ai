@@ -1,3 +1,12 @@
+param(
+    [switch]$DryRun,
+    [switch]$Apply
+)
+
+if ($DryRun -and $Apply) {
+    throw "Choisis -DryRun ou -Apply, pas les deux."
+}
+
 $ErrorActionPreference = "Stop"
 
 $projectRoot = Split-Path -Parent $PSScriptRoot
@@ -29,7 +38,18 @@ try {
     "Début : $(Get-Date -Format o)" | Set-Content -LiteralPath $logFile
     "Projet : $projectRoot" | Add-Content -LiteralPath $logFile
     "Interpréteur : $pythonExe" | Add-Content -LiteralPath $logFile
-    & $pythonExe $syncScript *>> $logFile
+    "Source : Open-Matchday" | Add-Content -LiteralPath $logFile
+
+    $arguments = @($syncScript)
+    if ($Apply) {
+        $arguments += "--apply"
+        "Mode : synchronisation réelle Open-Matchday." | Add-Content -LiteralPath $logFile
+    }
+    else {
+        "Mode : simulation par défaut, aucune écriture PostgreSQL." | Add-Content -LiteralPath $logFile
+    }
+
+    & $pythonExe @arguments *>> $logFile
     $exitCode = $LASTEXITCODE
     "Code de sortie : $exitCode" | Add-Content -LiteralPath $logFile
     "Fin : $(Get-Date -Format o)" | Add-Content -LiteralPath $logFile

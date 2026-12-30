@@ -1,14 +1,14 @@
 # Football Prediction AI
 
-Application Streamlit d'analyse statistique du football et de probabilités Over/Under et BTTS.
+Application Streamlit d'analyse statistique du football et de probabilités sur les marchés de buts Over/Under et BTTS.
 
 ## Architecture
 
 - PostgreSQL local est l'unique base de données de l'application.
 - Connexions via psycopg 3.
-- Historique des pronostics et règlement automatique stockés dans PostgreSQL local.
-- Synchronisation des calendriers et scores à partir des fichiers JSON OpenFootball.
-- Les statistiques joueurs sont stockées dans les tables dédiées du même PostgreSQL local.
+- Historique des pronostics et règlement des résultats stockés dans PostgreSQL local.
+- Calendriers et scores de la saison 2026/27 synchronisés depuis Open-Matchday pour cinq championnats.
+- Les statistiques joueurs sont stockées dans des tables dédiées du même PostgreSQL local.
 
 Aucune base distante n'est utilisée par l'application.
 
@@ -45,15 +45,11 @@ Aucune base distante n'est utilisée par l'application.
    python scripts/audit_postgres_database.py
    ```
 
-   Ce diagnostic inventorie toutes les tables publiques, leurs colonnes, contraintes, index et volumes exacts. Il démarre une transaction PostgreSQL en lecture seule.
-
 5. Auditer la couverture des calendriers et la cohérence des statuts/scores en lecture seule :
 
    ```powershell
    python scripts/audit_fixture_coverage.py
    ```
-
-   Ce diagnostic ne modifie aucune donnée et n'effectue aucun appel API.
 
 6. Lancer l'application :
 
@@ -65,46 +61,46 @@ La connexion utilise toujours le PostgreSQL local défini dans `.streamlit/secre
 
 ## Synchronisation des calendriers et résultats
 
-Le script `scripts/sync_fixtures.py` télécharge les fichiers OpenFootball et écrit les rencontres et scores dans PostgreSQL local.
+La source actuelle pour la saison 2026/27 est Open-Matchday, pour Premier League, Liga, Serie A, Bundesliga et Ligue 1.
 
-Lancer manuellement depuis le PC qui héberge PostgreSQL :
+Le point d'entrée `scripts/sync_fixtures.py` délègue à `scripts/open_matchday_sync.py`.
+
+**Par sécurité, une exécution sans argument effectue uniquement une simulation (dry-run).** Elle télécharge et valide les dix CSV, compare les rencontres avec PostgreSQL et affiche les insertions, mises à jour et conflits éventuels, sans écrire dans la base.
+
+Depuis PowerShell, à la racine du dépôt :
 
 ```powershell
-python scripts/sync_fixtures.py
+.\.venv\Scripts\python.exe .\scripts\sync_fixtures.py
 ```
 
-Ce script écrit dans la base locale. Ne le lancer que lorsque PostgreSQL est démarré et que la configuration locale est correcte.
+Après examen du résultat et sauvegarde de PostgreSQL, l'application réelle se fait explicitement avec :
 
-La synchronisation planifiée depuis un runner GitHub hébergé a été retirée : un runner distant ne peut pas accéder au serveur PostgreSQL installé sur ce PC. Une automatisation future devra s'exécuter sur cette machine.
+```powershell
+.\.venv\Scripts\python.exe .\scripts\sync_fixtures.py --apply
+```
+
+Le mode `--apply` écrit les calendriers et scores dans PostgreSQL, puis génère les prédictions manquantes éligibles. Les matchs du jour ne sont pas inclus dans la génération automatique, car l'heure de coup d'envoi n'est pas stockée dans PostgreSQL.
+
+La tâche Windows quotidienne est configurée pour s'exécuter à 06:15, heure locale. Le PC doit être allumé et connecté à Internet. Détails : `docs/LOCAL_DAILY_SYNC.md`.
+
+L'audit préalable est strictement en lecture seule :
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\audit_open_matchday.py
+```
+
+Aucun compte, clé ou quota API-Football n'est nécessaire pour cette synchronisation Open-Matchday.
 
 ## API-Football et protection du quota
 
-Les appels API-Football passent par un client commun et un compteur PostgreSQL local partagé. Le budget interne est limité à 90 requêtes par jour UTC et 8 requêtes sur toute fenêtre glissante de 60 secondes, afin de garder une marge sur le forfait gratuit.
+API-Football reste distinct de la synchronisation des calendriers Open-Matchday. Les appels qui l'utilisent passent par un client commun et un compteur PostgreSQL local partagé. Le budget interne est limité à 90 requêtes par jour UTC et 8 requêtes sur toute fenêtre glissante de 60 secondes.
 
-Avant le premier appel :
-1. Appliquer `scripts/migrations/001_api_request_usage.sql` sur PostgreSQL local.
-2. Ajouter la clé dans le fichier privé `.streamlit/secrets.toml` :
-
-   ```toml
-   [api]
-   API_FOOTBALL_KEY = "CLE_API_PRIVEE"
-   ```
-
-3. Initialiser le compteur avec le quota réellement consommé aujourd'hui :
-
-   ```powershell
-   python scripts/init_api_quota.py --used-today 12
-   python scripts/show_api_quota.py
-   ```
-
-   Remplacer `12` par le nombre réel de requêtes déjà utilisées pendant la journée UTC.
-
-Les scripts d'audit joueurs et le test API partagent ces compteurs. Les appels échoués sont également comptés. Ils refusent de fonctionner si la base PostgreSQL locale ou le compteur ne sont pas correctement configurés.
+Avant tout appel, appliquer `scripts/migrations/001_api_request_usage.sql` sur PostgreSQL local, configurer la clé privée dans `.streamlit/secrets.toml` sous `[api]`, puis initialiser le compteur avec le quota réellement consommé.
 
 Détails : `docs/API_FOOTBALL_QUOTA.md`. Ne jamais lancer des appels API-Football directs en dehors de `src.api.football.api_get()`.
 
-## Limites de la source gratuite
+## Limites de la source de calendrier
 
-OpenFootball fournit principalement des calendriers et des scores. Il ne fournit pas de flux live ni de statistiques avancées telles que tirs, possession, xG, blessures ou compositions officielles. La couverture et la fraîcheur des calendriers dépendent de la publication des fichiers de saison OpenFootball.
+Open-Matchday fournit des calendriers et des scores pour les compétitions couvertes. La source ne fournit pas de flux live ni de statistiques avancées telles que tirs, possession, xG, blessures ou compositions officielles. La synchronisation actuelle est limitée à la saison 2026/27 et aux cinq championnats indiqués.
 
-Les probabilités sont des estimations statistiques et ne garantissent pas la réussite d'un pari.
+Les probabilités sont des estimations statistiques et ne garantissent ni le résultat ni la rentabilité d'un pari.
