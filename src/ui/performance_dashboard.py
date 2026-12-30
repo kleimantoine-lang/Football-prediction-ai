@@ -56,9 +56,16 @@ def _load_predictions():
     if data.empty:
         return data
     # Keep one reference snapshot per match: the latest analysis wins.
+    # Prefer an already-recorded result when legacy duplicate snapshots exist;
+    # otherwise use the latest analysis. This avoids hiding scores entered earlier.
+    data["_has_recorded_result"] = data["recorded_at"].notna()
     return (
-        data.sort_values(["created_at", "id"], ascending=[False, False])
+        data.sort_values(
+            ["_has_recorded_result", "created_at", "id"],
+            ascending=[False, False, False],
+        )
         .drop_duplicates(subset=["match_id"], keep="first")
+        .drop(columns=["_has_recorded_result"])
         .reset_index(drop=True)
     )
 
