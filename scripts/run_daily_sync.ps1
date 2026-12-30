@@ -1,8 +1,16 @@
+param(
+    [switch]$DryRun,
+    [switch]$Apply
+)
+
+if ($DryRun -and $Apply) {
+    throw "Choisis -DryRun ou -Apply, pas les deux."
+}
+
 $ErrorActionPreference = "Stop"
 
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $syncScript = Join-Path $projectRoot "scripts\sync_fixtures.py"
-$secretsFile = Join-Path $projectRoot ".streamlit\secrets.toml"
 $logRoot = Join-Path $env:LOCALAPPDATA "FootballPredictionAI\logs"
 $timestamp = Get-Date -Format "yyyyMMdd_HHmmss"
 $logFile = Join-Path $logRoot "fixture_sync_$timestamp.log"
@@ -30,22 +38,18 @@ try {
     "Début : $(Get-Date -Format o)" | Set-Content -LiteralPath $logFile
     "Projet : $projectRoot" | Add-Content -LiteralPath $logFile
     "Interpréteur : $pythonExe" | Add-Content -LiteralPath $logFile
+    "Source : Open-Matchday" | Add-Content -LiteralPath $logFile
 
-    # Load the API key from Streamlit secrets when it is not already in the environment.
-    if ([string]::IsNullOrWhiteSpace($env:API_FOOTBALL_KEY)) {
-        if (-not (Test-Path -LiteralPath $secretsFile)) {
-            throw "Clé API absente : variable API_FOOTBALL_KEY non définie et fichier .streamlit\secrets.toml introuvable."
-        }
-
-        $apiKey = & $pythonExe -c "import sys, tomllib; from pathlib import Path; data = tomllib.loads(Path(sys.argv[1]).read_text(encoding='utf-8')); print(data.get('api', {}).get('API_FOOTBALL_KEY', data.get('API_FOOTBALL_KEY', '')))" $secretsFile
-        if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace(($apiKey -join '').Trim())) {
-            throw "Impossible de lire API_FOOTBALL_KEY depuis .streamlit\secrets.toml. Vérifie le format TOML et la version Python (3.11+)."
-        }
-        $env:API_FOOTBALL_KEY = ($apiKey -join '').Trim()
+    $arguments = @($syncScript)
+    if ($Apply) {
+        $arguments += "--apply"
+        "Mode : synchronisation réelle Open-Matchday." | Add-Content -LiteralPath $logFile
+    }
+    else {
+        "Mode : simulation par défaut, aucune écriture PostgreSQL." | Add-Content -LiteralPath $logFile
     }
 
-    "Clé API chargée depuis l'environnement ou secrets.toml." | Add-Content -LiteralPath $logFile
-    & $pythonExe $syncScript *>> $logFile
+    & $pythonExe @arguments *>> $logFile
     $exitCode = $LASTEXITCODE
     "Code de sortie : $exitCode" | Add-Content -LiteralPath $logFile
     "Fin : $(Get-Date -Format o)" | Add-Content -LiteralPath $logFile
