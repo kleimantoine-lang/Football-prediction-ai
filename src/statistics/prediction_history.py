@@ -54,7 +54,7 @@ def save_prediction(
         existing = cursor.fetchone()
         if existing is not None:
             connection.commit()  # release the advisory transaction lock
-            return None
+            return int(existing[0])
 
     # New format: bookmaker -> market -> decimal odds. Keep legacy flat
     # dictionaries readable so older prediction snapshots remain compatible.
