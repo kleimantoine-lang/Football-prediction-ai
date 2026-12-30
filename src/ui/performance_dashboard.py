@@ -269,8 +269,6 @@ def render_prediction_performance():
     pending = predictions[
         predictions["recorded_at"].isna()
         & predictions["status"].fillna("").str.strip().str.lower().isin(finished_statuses)
-        & predictions["home_goals"].notna()
-        & predictions["away_goals"].notna()
     ].copy()
 
     st.markdown("---")
