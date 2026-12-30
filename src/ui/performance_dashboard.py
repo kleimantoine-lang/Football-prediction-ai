@@ -34,8 +34,9 @@ def _load_predictions():
             cursor.execute(
                 """
                 SELECT
-                    p.id, p.created_at, p.as_of_date, p.competition,
-                    p.home_team, p.away_team, p.calibrated_probabilities_json,
+                    p.id, p.match_id, p.created_at, p.as_of_date, p.competition,
+                    p.home_team, p.away_team, p.lambda_home, p.lambda_away,
+                    p.raw_probabilities_json, p.calibrated_probabilities_json,
                     m.match_date, m.status, m.home_goals, m.away_goals,
                     r.actual_home_goals, r.actual_away_goals,
                     r.outcomes_json, r.thresholds_json, r.recorded_at,
@@ -51,7 +52,15 @@ def _load_predictions():
             )
             rows = cursor.fetchall()
             columns = [item.name for item in cursor.description]
-    return pd.DataFrame(rows, columns=columns)
+    data = pd.DataFrame(rows, columns=columns)
+    if data.empty:
+        return data
+    # Keep one reference snapshot per match: the latest analysis wins.
+    return (
+        data.sort_values(["created_at", "id"], ascending=[False, False])
+        .drop_duplicates(subset=["match_id"], keep="first")
+        .reset_index(drop=True)
+    )
 
 
 def _prepare_recorded_data(predictions):
@@ -121,9 +130,8 @@ def _filter_recorded(records, period, competition, market):
 def _render_score_entry(pending):
     st.markdown("### Saisir les scores des matchs terminés")
     st.caption(
-        "Les matchs dont la date est passée et qui ont été analysés depuis "
-        "le 21/12/2026 sont proposés. Tu peux saisir le score même s'il manque "
-        "dans la base de données."
+        "Une seule analyse de référence (la plus récente) est conservée par match. "
+        "Les anciennes analyses restent en base mais ne sont pas recomptées."
     )
     if pending.empty:
         st.info("Aucun match terminé ne reste à compléter.")
@@ -310,35 +318,44 @@ def render_prediction_performance():
     st.markdown("---")
     st.subheader("Vue d'ensemble")
     matches_count = int(filtered["prediction_id"].nunique()) if not filtered.empty else 0
+    global_count = len(filtered)
+    global_wins = int(filtered["outcome"].sum()) if global_count else 0
+    global_rate = global_wins / global_count if global_count else None
     selections_count = len(selected)
-    wins = int(selected["outcome"].sum()) if selections_count else 0
-    hit_rate = wins / selections_count if selections_count else None
-    average_probability = selected["probability"].mean() if selections_count else None
-    k1, k2, k3, k4 = st.columns(4)
-    k1.metric("Matchs enregistrés", matches_count)
-    k2.metric("Sélections retenues", selections_count)
-    k3.metric("Réussite des sélections", f"{hit_rate:.1%}" if hit_rate is not None else "—")
-    k4.metric(
-        "Probabilité moyenne",
-        f"{average_probability:.1%}" if average_probability is not None else "—",
+    selected_wins = int(selected["outcome"].sum()) if selections_count else 0
+    selected_rate = selected_wins / selections_count if selections_count else None
+    metrics = st.columns(4)
+    metrics[0].metric("Matchs enregistrés", matches_count)
+    metrics[1].metric(
+        "Réussite globale du modèle",
+        f"{global_rate:.1%}" if global_rate is not None else "—",
+        help="Tous les marchés des analyses de référence, y compris ceux sous les seuils.",
+    )
+    metrics[2].metric("Sélections retenues", selections_count)
+    metrics[3].metric(
+        "Réussite des sélections",
+        f"{selected_rate:.1%}" if selected_rate is not None else "—",
+        help="Uniquement les marchés dont la probabilité atteint leur seuil.",
     )
     st.caption(
-        "Une sélection est comptée uniquement si sa probabilité IA est supérieure "
-        "ou égale au seuil propre à son marché. Aucun calcul de cote, de ROI ou de profit."
+        "Performance globale = tous les marchés évalués. Performance des sélections = "
+        "uniquement les marchés dépassant leur seuil. Une seule analyse par match."
     )
 
     st.markdown("---")
     st.subheader("Résultats par marché")
     market_rows = []
     for market_key, label in MARKET_LABELS.items():
+        all_market = filtered[filtered["market"] == market_key] if not filtered.empty else filtered
         subset = selected[selected["market"] == market_key] if not selected.empty else selected
         count = len(subset)
         market_rows.append({
             "Marché": label,
             "Seuil": f"{MARKET_THRESHOLDS[market_key]:.0%}",
+            "Matchs évalués": len(all_market),
+            "Réussite globale": f"{all_market['outcome'].mean():.1%}" if len(all_market) else "—",
             "Sélections": count,
-            "Réussite": f"{subset['outcome'].mean():.1%}" if count else "—",
-            "Probabilité moyenne": f"{subset['probability'].mean():.1%}" if count else "—",
+            "Réussite des sélections": f"{subset['outcome'].mean():.1%}" if count else "—",
         })
     st.dataframe(pd.DataFrame(market_rows), use_container_width=True, hide_index=True)
 
@@ -346,26 +363,36 @@ def render_prediction_performance():
     st.markdown("---")
     st.subheader("Taux de réussite par marché")
     st.caption(
-        "Chaque barre représente la part de matchs gagnés parmi les sélections "
-        "retenues pour ce marché. Le ratio gagné / total est affiché explicitement."
+        "Comparaison du taux de réussite global et du taux de réussite des seules "
+        "sélections retenues, avec les volumes gagnés / évalués."
     )
 
     market_order = list(MARKET_LABELS.keys())
     chart_columns = st.columns(2)
     for index, market_key in enumerate(market_order):
         label = MARKET_LABELS[market_key]
+        all_market = filtered[filtered["market"] == market_key] if not filtered.empty else filtered
         subset = selected[selected["market"] == market_key] if not selected.empty else selected
-        total = len(subset)
-        wins_market = int(subset["outcome"].sum()) if total else 0
-        rate = wins_market / total if total else 0.0
+        total = len(all_market)
+        wins_market = int(all_market["outcome"].sum()) if total else 0
+        selected_total = len(subset)
+        selected_wins_market = int(subset["outcome"].sum()) if selected_total else 0
         with chart_columns[index % 2]:
             st.markdown(f"**{label}**")
             if total:
-                st.progress(rate, text=f"{rate:.1%} · {wins_market}/{total} matchs gagnés")
-                st.caption(f"{total - wins_market} match(s) perdu(s) sur {total}")
+                st.progress(
+                    wins_market / total,
+                    text=f"Global : {wins_market}/{total} · {wins_market / total:.1%}",
+                )
             else:
-                st.progress(0.0, text="Aucune sélection pour ce marché")
-                st.caption("Pas encore de match comptabilisé")
+                st.progress(0.0, text="Global : aucune donnée")
+            if selected_total:
+                st.caption(
+                    f"Sélections : {selected_wins_market}/{selected_total} · "
+                    f"{selected_wins_market / selected_total:.1%}"
+                )
+            else:
+                st.caption("Sélections : aucune prédiction au-dessus du seuil")
 
     if not selected.empty:
         monthly = (
@@ -381,6 +408,10 @@ def render_prediction_performance():
 
     st.markdown("---")
     st.subheader("Historique des matchs enregistrés")
+    st.caption(
+        "Les probabilités affichées sont celles sauvegardées au moment de l'analyse, "
+        "pas des probabilités recalculées après le match."
+    )
     if recorded_predictions.empty:
         st.info("Les matchs apparaîtront ici après la première saisie de score.")
         return
@@ -421,6 +452,7 @@ def render_prediction_performance():
         match_label = f"#{prediction_id} · {row['home_team']} — {row['away_team']} · {score}"
         with st.expander(match_label):
             probabilities = _json_object(row["calibrated_probabilities_json"])
+            raw_probabilities = _json_object(row["raw_probabilities_json"])
             outcomes = calculate_market_outcomes(
                 row["actual_home_goals"], row["actual_away_goals"]
             )
@@ -440,8 +472,29 @@ def render_prediction_performance():
                     "Résultat réel": "Gagné" if outcomes[market_key] else "Perdu",
                 })
             st.write(
-                f"Prédiction créée le : {row['created_at']} · "
-                f"Score saisi : {score}"
+                f"Analyse créée le : {row['created_at']} · "
+                f"Score final : {score}"
             )
+            st.write(
+                f"Buts attendus à l'analyse : {float(row['lambda_home']):.2f} "
+                f"pour {row['home_team']} · {float(row['lambda_away']):.2f} "
+                f"pour {row['away_team']}"
+            )
+            if raw_probabilities:
+                raw_rows = [
+                    {
+                        "Marché": MARKET_LABELS.get(key, key),
+                        "Probabilité brute du modèle": f"{float(value):.1%}",
+                        "Probabilité calibrée enregistrée": (
+                            f"{float(probabilities[key]):.1%}" if key in probabilities else "—"
+                        ),
+                    }
+                    for key, value in raw_probabilities.items()
+                ]
+                st.dataframe(
+                    pd.DataFrame(raw_rows),
+                    use_container_width=True,
+                    hide_index=True,
+                )
             st.dataframe(pd.DataFrame(detail_rows), use_container_width=True, hide_index=True)
             _render_correction(row)
