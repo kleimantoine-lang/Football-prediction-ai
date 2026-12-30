@@ -30,12 +30,9 @@ MARKETS = {
 }
 
 
-def load_upcoming_matches(competition=None, limit=200):
-    """Return future fixtures that do not yet have a final score."""
+def _upcoming_where_clause(competition=None):
+    """Build the shared filter for future fixtures."""
     query = """
-        SELECT m.id, m.match_date, m.competition,
-               home.name AS home_team, away.name AS away_team,
-               m.home_team_id, m.away_team_id
         FROM public.matches AS m
         JOIN public.teams AS home ON home.id = m.home_team_id
         JOIN public.teams AS away ON away.id = m.away_team_id
@@ -49,9 +46,42 @@ def load_upcoming_matches(competition=None, limit=200):
     if competition and competition != "Tous":
         query += " AND m.competition = %s"
         params.append(competition)
-    query += " ORDER BY m.match_date, m.competition, home.name LIMIT %s"
-    params.append(int(limit))
+    return query, params
 
+
+def load_upcoming_competitions():
+    """Return every competition that currently has upcoming fixtures."""
+    query, params = _upcoming_where_clause()
+    with postgres_connection() as connection:
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "SELECT DISTINCT m.competition " + query
+                + " ORDER BY m.competition",
+                params,
+            )
+            return [row[0] for row in cursor.fetchall() if row[0]]
+
+
+def count_upcoming_matches(competition=None):
+    """Count all upcoming fixtures matching the selected competition."""
+    query, params = _upcoming_where_clause(competition)
+    with postgres_connection() as connection:
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT COUNT(*) " + query, params)
+            return int(cursor.fetchone()[0])
+
+
+def load_upcoming_matches(competition=None, limit=100, offset=0):
+    """Return one page of future fixtures that do not yet have a final score."""
+    query, params = _upcoming_where_clause(competition)
+    query = (
+        "SELECT m.id, m.match_date, m.competition, "
+        "home.name AS home_team, away.name AS away_team, "
+        "m.home_team_id, m.away_team_id " + query
+        + " ORDER BY m.match_date, m.competition, home.name "
+        + " LIMIT %s OFFSET %s"
+    )
+    params.extend([int(limit), int(offset)])
     with postgres_connection() as connection:
         with connection.cursor() as cursor:
             cursor.execute(query, params)
@@ -173,31 +203,45 @@ def render_upcoming_matches(registry):
     )
 
     try:
-        matches = load_upcoming_matches()
+        competitions = ["Tous"] + load_upcoming_competitions()
     except Exception as error:
-        st.error(f"Impossible de charger le calendrier : {error}")
+        st.error(f"Impossible de charger les championnats : {error}")
         return
 
-    if matches.empty:
-        st.info("Aucun match à venir n'est disponible dans la base pour le moment.")
-        st.caption("Le calendrier se met à jour lors de la synchronisation des rencontres.")
-        return
-
-    competitions = ["Tous"] + sorted(matches["competition"].dropna().unique().tolist())
     filter_col, count_col = st.columns([2, 1])
     selected_competition = filter_col.selectbox(
         "Championnat",
         competitions,
         key="match_competition_filter",
     )
-    filtered = (
-        matches if selected_competition == "Tous"
-        else matches[matches["competition"] == selected_competition]
-    )
-    count_col.metric("Rencontres disponibles", len(filtered))
+    try:
+        total_matches = count_upcoming_matches(selected_competition)
+    except Exception as error:
+        st.error(f"Impossible de compter les rencontres : {error}")
+        return
 
-    if filtered.empty:
+    count_col.metric("Rencontres disponibles", total_matches)
+    if total_matches == 0:
         st.info("Aucun match à venir pour ce championnat.")
+        return
+
+    page_size = 100
+    page_count = (total_matches + page_size - 1) // page_size
+    page_key = f"match_page_{selected_competition}"
+    page = st.selectbox(
+        "Page de rencontres",
+        options=list(range(1, page_count + 1)),
+        format_func=lambda value: f"Page {value} / {page_count}",
+        key=page_key,
+    )
+    try:
+        filtered = load_upcoming_matches(
+            competition=selected_competition,
+            limit=page_size,
+            offset=(page - 1) * page_size,
+        )
+    except Exception as error:
+        st.error(f"Impossible de charger les rencontres : {error}")
         return
 
     labels = {
