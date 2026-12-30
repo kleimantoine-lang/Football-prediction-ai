@@ -106,11 +106,12 @@ def record_manual_score(connection, prediction_id, home_goals, away_goals):
     with connection.cursor() as cursor:
         cursor.execute(
             """
-            SELECT p.calibrated_probabilities_json, m.status,
-                   m.home_goals, m.away_goals
+            SELECT p.calibrated_probabilities_json, m.match_date
             FROM public.prediction_history AS p
             JOIN public.matches AS m ON m.id = p.match_id
-            WHERE p.id = %s AND p.created_at >= %s::date
+            WHERE p.id = %s
+              AND p.created_at >= %s::date
+              AND m.match_date < CURRENT_DATE
             FOR SHARE OF p, m
             """,
             (int(prediction_id), TRACKING_START_DATE),
@@ -119,14 +120,7 @@ def record_manual_score(connection, prediction_id, home_goals, away_goals):
         if row is None:
             raise ValueError(
                 "Cette prédiction n'appartient pas au nouveau suivi "
-                "débuté le 21/12/2026."
-            )
-        finished_statuses = {"finished", "ft", "aet", "pen", "completed", "complete"}
-        status = str(row[1] or "").strip().lower()
-        if status not in finished_statuses or row[2] is None or row[3] is None:
-            raise ValueError(
-                "Le match doit être terminé et son score final doit être "
-                "disponible dans la base avant toute saisie."
+                "ou le match n'est pas encore passé."
             )
         probabilities = _json_object(row[0])
         thresholds = {
