@@ -1,0 +1,1849 @@
+{
+  "metadata": {
+    "test_start_inclusive": "2025-07-01",
+    "test_end_exclusive": "2026-07-01",
+    "training_end_exclusive": "2025-07-01",
+    "recent_matches": 20,
+    "venue_weight": 0.6,
+    "general_weight": 0.4,
+    "markets": [
+      "over_1.5",
+      "over_2.5",
+      "over_3.5",
+      "btts"
+    ],
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20261220,
+    "reliability_bins": 10,
+    "database_transaction": "READ ONLY",
+    "models_modified": false,
+    "api_calls": 0
+  },
+  "counts": {
+    "source_matches": 1751,
+    "evaluated_matches": 1733,
+    "skipped_matches": 18,
+    "coverage": 0.9897201599086236,
+    "calibrators_loaded": 20,
+    "missing_competition_market_calibrators": []
+  },
+  "metrics_and_bootstrap": {
+    "TOUS": {
+      "n_matches": 1733,
+      "markets": {
+        "over_1.5": {
+          "Brut": {
+            "n": 1733,
+            "brier": 0.19159264708258553,
+            "log_loss": 0.5762286807633324
+          },
+          "Actif": {
+            "n": 1733,
+            "brier": 0.17860161709341935,
+            "log_loss": 0.5427332974501143
+          },
+          "bootstrap_brier_gain": {
+            "n": 1733,
+            "mean": 0.012991029989166132,
+            "ci_low": 0.008475961454161088,
+            "ci_high": 0.017402506109260172,
+            "replicates_positive": 1.0,
+            "identical": false,
+            "insufficient": false
+          },
+          "bootstrap_log_loss_gain": {
+            "n": 1733,
+            "mean": 0.033495383313218045,
+            "ci_low": 0.02230145826554574,
+            "ci_high": 0.04472957201640024,
+            "replicates_positive": 1.0,
+            "identical": false,
+            "insufficient": false
+          }
+        },
+        "over_2.5": {
+          "Brut": {
+            "n": 1733,
+            "brier": 0.2640807446389395,
+            "log_loss": 0.7280362077213763
+          },
+          "Actif": {
+            "n": 1733,
+            "brier": 0.24611980842056533,
+            "log_loss": 0.685299194148863
+          },
+          "bootstrap_brier_gain": {
+            "n": 1733,
+            "mean": 0.01796093621837418,
+            "ci_low": 0.012389870717292277,
+            "ci_high": 0.02354794526901632,
+            "replicates_positive": 1.0,
+            "identical": false,
+            "insufficient": false
+          },
+          "bootstrap_log_loss_gain": {
+            "n": 1733,
+            "mean": 0.0427370135725134,
+            "ci_low": 0.02994050057420433,
+            "ci_high": 0.05538114400890908,
+            "replicates_positive": 1.0,
+            "identical": false,
+            "insufficient": false
+          }
+        },
+        "over_3.5": {
+          "Brut": {
+            "n": 1733,
+            "brier": 0.2173946951277107,
+            "log_loss": 0.6355571372336325
+          },
+          "Actif": {
+            "n": 1733,
+            "brier": 0.20468155925979542,
+            "log_loss": 0.5988070729599919
+          },
+          "bootstrap_brier_gain": {
+            "n": 1733,
+            "mean": 0.012713135867915299,
+            "ci_low": 0.007910914652985788,
+            "ci_high": 0.017437020706505317,
+            "replicates_positive": 1.0,
+            "identical": false,
+            "insufficient": false
+          },
+          "bootstrap_log_loss_gain": {
+            "n": 1733,
+            "mean": 0.036750064273640574,
+            "ci_low": 0.023754223344541164,
+            "ci_high": 0.04996642467277418,
+            "replicates_positive": 1.0,
+            "identical": false,
+            "insufficient": false
+          }
+        },
+        "btts": {
+          "Brut": {
+            "n": 1733,
+            "brier": 0.26426491456379025,
+            "log_loss": 0.725252279574535
+          },
+          "Actif": {
+            "n": 1733,
+            "brier": 0.24849917136354602,
+            "log_loss": 0.690131371857754
+          },
+          "bootstrap_brier_gain": {
+            "n": 1733,
+            "mean": 0.01576574320024426,
+            "ci_low": 0.01034184902082711,
+            "ci_high": 0.02117414889547718,
+            "replicates_positive": 1.0,
+            "identical": false,
+            "insufficient": false
+          },
+          "bootstrap_log_loss_gain": {
+            "n": 1733,
+            "mean": 0.03512090771678114,
+            "ci_low": 0.023509968344911144,
+            "ci_high": 0.046876209974296874,
+            "replicates_positive": 1.0,
+            "identical": false,
+            "insufficient": false
+          }
+        }
+      }
+    },
+    "Bundesliga": {
+      "n_matches": 306,
+      "markets": {
+        "over_1.5": {
+          "Brut": {
+            "n": 306,
+            "brier": 0.145052211878098,
+            "log_loss": 0.4695787044912809
+          },
+          "Actif": {
+            "n": 306,
+            "brier": 0.13695088896680144,
+            "log_loss": 0.44576588418202306
+          },
+          "bootstrap_brier_gain": {
+            "n": 306,
+            "mean": 0.008101322911296583,
+            "ci_low": 0.0023748965949154264,
+            "ci_high": 0.013874979351881677,
+            "replicates_positive": 0.9967,
+            "identical": false,
+            "insufficient": false
+          },
+          "bootstrap_log_loss_gain": {
+            "n": 306,
+            "mean": 0.023812820309257816,
+            "ci_low": 0.00445191928000269,
+            "ci_high": 0.04376570461925586,
+            "replicates_positive": 0.9927,
+            "identical": false,
+            "insufficient": false
+          }
+        },
+        "over_2.5": {
+          "Brut": {
+            "n": 306,
+            "brier": 0.24400843295109687,
+            "log_loss": 0.6829011940403689
+          },
+          "Actif": {
+            "n": 306,
+            "brier": 0.23172105815339372,
+            "log_loss": 0.655949347245396
+          },
+          "bootstrap_brier_gain": {
+            "n": 306,
+            "mean": 0.012287374797703176,
+            "ci_low": 0.0011315573104347062,
+            "ci_high": 0.023687360243483235,
+            "replicates_positive": 0.9834,
+            "identical": false,
+            "insufficient": false
+          },
+          "bootstrap_log_loss_gain": {
+            "n": 306,
+            "mean": 0.02695184679497282,
+            "ci_low": 0.0010934106805859814,
+            "ci_high": 0.0536005341161256,
+            "replicates_positive": 0.9798,
+            "identical": false,
+            "insufficient": false
+          }
+        },
+        "over_3.5": {
+          "Brut": {
+            "n": 306,
+            "brier": 0.25523663302259564,
+            "log_loss": 0.7072782795224409
+          },
+          "Actif": {
+            "n": 306,
+            "brier": 0.2449556844166297,
+            "log_loss": 0.6830953584738056
+          },
+          "bootstrap_brier_gain": {
+            "n": 306,
+            "mean": 0.010280948605965899,
+            "ci_low": -0.0026955978380301467,
+            "ci_high": 0.02331871685488966,
+            "replicates_positive": 0.9377,
+            "identical": false,
+            "insufficient": false
+          },
+          "bootstrap_log_loss_gain": {
+            "n": 306,
+            "mean": 0.02418292104863532,
+            "ci_low": -0.00417414202427007,
+            "ci_high": 0.05298008002842685,
+            "replicates_positive": 0.9514,
+            "identical": false,
+            "insufficient": false
+          }
+        },
+        "btts": {
+          "Brut": {
+            "n": 306,
+            "brier": 0.2555451708180415,
+            "log_loss": 0.7050594836905055
+          },
+          "Actif": {
+            "n": 306,
+            "brier": 0.24010220033252672,
+            "log_loss": 0.6731788858880243
+          },
+          "bootstrap_brier_gain": {
+            "n": 306,
+            "mean": 0.015442970485514835,
+            "ci_low": 0.007359024920534239,
+            "ci_high": 0.02376630623203822,
+            "replicates_positive": 1.0,
+            "identical": false,
+            "insufficient": false
+          },
+          "bootstrap_log_loss_gain": {
+            "n": 306,
+            "mean": 0.03188059780248122,
+            "ci_low": 0.0147319884247278,
+            "ci_high": 0.049491105316717555,
+            "replicates_positive": 1.0,
+            "identical": false,
+            "insufficient": false
+          }
+        }
+      }
+    },
+    "Liga": {
+      "n_matches": 374,
+      "markets": {
+        "over_1.5": {
+          "Brut": {
+            "n": 374,
+            "brier": 0.17227307903437944,
+            "log_loss": 0.5250880627241445
+          },
+          "Actif": {
+            "n": 374,
+            "brier": 0.1687254871311713,
+            "log_loss": 0.5200874919202159
+          },
+          "bootstrap_brier_gain": {
+            "n": 374,
+            "mean": 0.003547591903208138,
+            "ci_low": -0.005939750145633138,
+            "ci_high": 0.012981455550541556,
+            "replicates_positive": 0.7652,
+            "identical": false,
+            "insufficient": false
+          },
+          "bootstrap_log_loss_gain": {
+            "n": 374,
+            "mean": 0.005000570803928624,
+            "ci_low": -0.01815776994660588,
+            "ci_high": 0.028115833693137006,
+            "replicates_positive": 0.6628,
+            "identical": false,
+            "insufficient": false
+          }
+        },
+        "over_2.5": {
+          "Brut": {
+            "n": 374,
+            "brier": 0.2523877750866525,
+            "log_loss": 0.7013181143970112
+          },
+          "Actif": {
+            "n": 374,
+            "brier": 0.24443193675490602,
+            "log_loss": 0.6819066996613175
+          },
+          "bootstrap_brier_gain": {
+            "n": 374,
+            "mean": 0.00795583833174649,
+            "ci_low": -0.0025344709585914276,
+            "ci_high": 0.0185079775514352,
+            "replicates_positive": 0.9303,
+            "identical": false,
+            "insufficient": false
+          },
+          "bootstrap_log_loss_gain": {
+            "n": 374,
+            "mean": 0.019411414735693796,
+            "ci_low": -0.004894574890722768,
+            "ci_high": 0.04370499750770541,
+            "replicates_positive": 0.9433,
+            "identical": false,
+            "insufficient": false
+          }
+        },
+        "over_3.5": {
+          "Brut": {
+            "n": 374,
+            "brier": 0.19910786916453407,
+            "log_loss": 0.5934017500678361
+          },
+          "Actif": {
+            "n": 374,
+            "brier": 0.188674639678051,
+            "log_loss": 0.5642742679682254
+          },
+          "bootstrap_brier_gain": {
+            "n": 374,
+            "mean": 0.010433229486483054,
+            "ci_low": 0.00016318674984903018,
+            "ci_high": 0.020550758763884343,
+            "replicates_positive": 0.9766,
+            "identical": false,
+            "insufficient": false
+          },
+          "bootstrap_log_loss_gain": {
+            "n": 374,
+            "mean": 0.029127482099610726,
+            "ci_low": 0.0032016270592316915,
+            "ci_high": 0.055973841044397815,
+            "replicates_positive": 0.9885,
+            "identical": false,
+            "insufficient": false
+          }
+        },
+        "btts": {
+          "Brut": {
+            "n": 374,
+            "brier": 0.26305419961317555,
+            "log_loss": 0.7237355201762142
+          },
+          "Actif": {
+            "n": 374,
+            "brier": 0.24682311389098996,
+            "log_loss": 0.6867793371584953
+          },
+          "bootstrap_brier_gain": {
+            "n": 374,
+            "mean": 0.016231085722185613,
+            "ci_low": 0.0052746116438413815,
+            "ci_high": 0.027255770665314875,
+            "replicates_positive": 0.9986,
+            "identical": false,
+            "insufficient": false
+          },
+          "bootstrap_log_loss_gain": {
+            "n": 374,
+            "mean": 0.03695618301771885,
+            "ci_low": 0.012889250720833674,
+            "ci_high": 0.062200504451943,
+            "replicates_positive": 0.9985,
+            "identical": false,
+            "insufficient": false
+          }
+        }
+      }
+    },
+    "Ligue 1": {
+      "n_matches": 299,
+      "markets": {
+        "over_1.5": {
+          "Brut": {
+            "n": 299,
+            "brier": 0.22441130143213667,
+            "log_loss": 0.6736652783185804
+          },
+          "Actif": {
+            "n": 299,
+            "brier": 0.20716316252562292,
+            "log_loss": 0.6116202249590392
+          },
+          "bootstrap_brier_gain": {
+            "n": 299,
+            "mean": 0.017248138906513735,
+            "ci_low": 0.010178772254557019,
+            "ci_high": 0.024511233093638413,
+            "replicates_positive": 1.0,
+            "identical": false,
+            "insufficient": false
+          },
+          "bootstrap_log_loss_gain": {
+            "n": 299,
+            "mean": 0.06204505335954102,
+            "ci_low": 0.036300145176666,
+            "ci_high": 0.08978389236898748,
+            "replicates_positive": 1.0,
+            "identical": false,
+            "insufficient": false
+          }
+        },
+        "over_2.5": {
+          "Brut": {
+            "n": 299,
+            "brier": 0.27565405097089213,
+            "log_loss": 0.7564211388562241
+          },
+          "Actif": {
+            "n": 299,
+            "brier": 0.25295169568861176,
+            "log_loss": 0.6993107981372109
+          },
+          "bootstrap_brier_gain": {
+            "n": 299,
+            "mean": 0.02270235528228036,
+            "ci_low": 0.01069234315245282,
+            "ci_high": 0.03497094976501187,
+            "replicates_positive": 0.9999,
+            "identical": false,
+            "insufficient": false
+          },
+          "bootstrap_log_loss_gain": {
+            "n": 299,
+            "mean": 0.0571103407190132,
+            "ci_low": 0.026962952606073103,
+            "ci_high": 0.08777579762603592,
+            "replicates_positive": 0.9999,
+            "identical": false,
+            "insufficient": false
+          }
+        },
+        "over_3.5": {
+          "Brut": {
+            "n": 299,
+            "brier": 0.2381249036825379,
+            "log_loss": 0.6790454204904204
+          },
+          "Actif": {
+            "n": 299,
+            "brier": 0.21975261949892738,
+            "log_loss": 0.6319452982742828
+          },
+          "bootstrap_brier_gain": {
+            "n": 299,
+            "mean": 0.01837228418361048,
+            "ci_low": 0.00517550844336611,
+            "ci_high": 0.031763926271966565,
+            "replicates_positive": 0.9965,
+            "identical": false,
+            "insufficient": false
+          },
+          "bootstrap_log_loss_gain": {
+            "n": 299,
+            "mean": 0.04710012221613758,
+            "ci_low": 0.015932038697995247,
+            "ci_high": 0.07847226871946936,
+            "replicates_positive": 0.9981,
+            "identical": false,
+            "insufficient": false
+          }
+        },
+        "btts": {
+          "Brut": {
+            "n": 299,
+            "brier": 0.2762144930349169,
+            "log_loss": 0.7508663619657785
+          },
+          "Actif": {
+            "n": 299,
+            "brier": 0.25407856754679803,
+            "log_loss": 0.7013889542922361
+          },
+          "bootstrap_brier_gain": {
+            "n": 299,
+            "mean": 0.022135925488118935,
+            "ci_low": 0.01055455769273535,
+            "ci_high": 0.03409419585988616,
+            "replicates_positive": 0.9999,
+            "identical": false,
+            "insufficient": false
+          },
+          "bootstrap_log_loss_gain": {
+            "n": 299,
+            "mean": 0.04947740767354234,
+            "ci_low": 0.023805690731772407,
+            "ci_high": 0.07467499973540445,
+            "replicates_positive": 0.9999,
+            "identical": false,
+            "insufficient": false
+          }
+        }
+      }
+    },
+    "Premier League": {
+      "n_matches": 380,
+      "markets": {
+        "over_1.5": {
+          "Brut": {
+            "n": 380,
+            "brier": 0.18183011183650213,
+            "log_loss": 0.5540508966730573
+          },
+          "Actif": {
+            "n": 380,
+            "brier": 0.16790120519389704,
+            "log_loss": 0.519427359802545
+          },
+          "bootstrap_brier_gain": {
+            "n": 380,
+            "mean": 0.013928906642605123,
+            "ci_low": 0.006801791553912611,
+            "ci_high": 0.020957646754711297,
+            "replicates_positive": 1.0,
+            "identical": false,
+            "insufficient": false
+          },
+          "bootstrap_log_loss_gain": {
+            "n": 380,
+            "mean": 0.034623536870512256,
+            "ci_low": 0.017197071231356508,
+            "ci_high": 0.05209116225631326,
+            "replicates_positive": 1.0,
+            "identical": false,
+            "insufficient": false
+          }
+        },
+        "over_2.5": {
+          "Brut": {
+            "n": 380,
+            "brier": 0.2741323344307135,
+            "log_loss": 0.7453471844477622
+          },
+          "Actif": {
+            "n": 380,
+            "brier": 0.2504014734368269,
+            "log_loss": 0.694029677503515
+          },
+          "bootstrap_brier_gain": {
+            "n": 380,
+            "mean": 0.023730860993886615,
+            "ci_low": 0.013023634786328822,
+            "ci_high": 0.034798047134118694,
+            "replicates_positive": 1.0,
+            "identical": false,
+            "insufficient": false
+          },
+          "bootstrap_log_loss_gain": {
+            "n": 380,
+            "mean": 0.05131750694424729,
+            "ci_low": 0.02827491839935818,
+            "ci_high": 0.07459502813790847,
+            "replicates_positive": 1.0,
+            "identical": false,
+            "insufficient": false
+          }
+        },
+        "over_3.5": {
+          "Brut": {
+            "n": 380,
+            "brier": 0.22006500155275627,
+            "log_loss": 0.6385914755606146
+          },
+          "Actif": {
+            "n": 380,
+            "brier": 0.20582279396518913,
+            "log_loss": 0.6022730793990875
+          },
+          "bootstrap_brier_gain": {
+            "n": 380,
+            "mean": 0.014242207587567168,
+            "ci_low": 0.005823489408353548,
+            "ci_high": 0.022581007062043273,
+            "replicates_positive": 0.9995,
+            "identical": false,
+            "insufficient": false
+          },
+          "bootstrap_log_loss_gain": {
+            "n": 380,
+            "mean": 0.036318396161527114,
+            "ci_low": 0.014234781322330744,
+            "ci_high": 0.0595791793722365,
+            "replicates_positive": 0.9998,
+            "identical": false,
+            "insufficient": false
+          }
+        },
+        "btts": {
+          "Brut": {
+            "n": 380,
+            "brier": 0.26184606909820274,
+            "log_loss": 0.7184660134932243
+          },
+          "Actif": {
+            "n": 380,
+            "brier": 0.24825059941849978,
+            "log_loss": 0.689636586290225
+          },
+          "bootstrap_brier_gain": {
+            "n": 380,
+            "mean": 0.013595469679702916,
+            "ci_low": 0.004784437261606264,
+            "ci_high": 0.022104618515236978,
+            "replicates_positive": 0.9991,
+            "identical": false,
+            "insufficient": false
+          },
+          "bootstrap_log_loss_gain": {
+            "n": 380,
+            "mean": 0.028829427202999254,
+            "ci_low": 0.01082103918583579,
+            "ci_high": 0.0473195150335323,
+            "replicates_positive": 0.9988,
+            "identical": false,
+            "insufficient": false
+          }
+        }
+      }
+    },
+    "Serie A": {
+      "n_matches": 374,
+      "markets": {
+        "over_1.5": {
+          "Brut": {
+            "n": 374,
+            "brier": 0.23267253308685854,
+            "log_loss": 0.659264774803946
+          },
+          "Actif": {
+            "n": 374,
+            "brier": 0.21059372899239126,
+            "log_loss": 0.6133232030894882
+          },
+          "bootstrap_brier_gain": {
+            "n": 374,
+            "mean": 0.02207880409446729,
+            "ci_low": 0.007274353430262836,
+            "ci_high": 0.03695841325745018,
+            "replicates_positive": 0.9982,
+            "identical": false,
+            "insufficient": false
+          },
+          "bootstrap_log_loss_gain": {
+            "n": 374,
+            "mean": 0.04594157171445783,
+            "ci_low": 0.012999482516583519,
+            "ci_high": 0.07864578786635917,
+            "replicates_positive": 0.9966,
+            "identical": false,
+            "insufficient": false
+          }
+        },
+        "over_2.5": {
+          "Brut": {
+            "n": 374,
+            "brier": 0.2727312132884241,
+            "log_loss": 0.7514014898720575
+          },
+          "Actif": {
+            "n": 374,
+            "brier": 0.2497762645312226,
+            "log_loss": 0.6926328647999832
+          },
+          "bootstrap_brier_gain": {
+            "n": 374,
+            "mean": 0.02295494875720149,
+            "ci_low": 0.007681652244938691,
+            "ci_high": 0.038423516090049924,
+            "replicates_positive": 0.998,
+            "identical": false,
+            "insufficient": false
+          },
+          "bootstrap_log_loss_gain": {
+            "n": 374,
+            "mean": 0.05876862507207392,
+            "ci_low": 0.022671016147271825,
+            "ci_high": 0.0970090218447701,
+            "replicates_positive": 0.9992,
+            "identical": false,
+            "insufficient": false
+          }
+        },
+        "over_3.5": {
+          "Brut": {
+            "n": 374,
+            "brier": 0.1854337088041349,
+            "log_loss": 0.5811812014090326
+          },
+          "Actif": {
+            "n": 374,
+            "brier": 0.1745285898106805,
+            "log_loss": 0.5343622651628376
+          },
+          "bootstrap_brier_gain": {
+            "n": 374,
+            "mean": 0.010905118993454373,
+            "ci_low": 0.001958982988006802,
+            "ci_high": 0.02041801302780795,
+            "replicates_positive": 0.9926,
+            "identical": false,
+            "insufficient": false
+          },
+          "bootstrap_log_loss_gain": {
+            "n": 374,
+            "mean": 0.04681893624619506,
+            "ci_low": 0.01253891471232603,
+            "ci_high": 0.08494804348085465,
+            "replicates_positive": 0.9966,
+            "identical": false,
+            "insufficient": false
+          }
+        },
+        "btts": {
+          "Brut": {
+            "n": 374,
+            "brier": 0.26551434315145167,
+            "log_loss": 0.7297079855408488
+          },
+          "Actif": {
+            "n": 374,
+            "brier": 0.2528375042794634,
+            "log_loss": 0.6988562998043069
+          },
+          "bootstrap_brier_gain": {
+            "n": 374,
+            "mean": 0.012676838871988312,
+            "ci_low": -0.00424104978083177,
+            "ci_high": 0.0302527412005558,
+            "replicates_positive": 0.9283,
+            "identical": false,
+            "insufficient": false
+          },
+          "bootstrap_log_loss_gain": {
+            "n": 374,
+            "mean": 0.030851685736541935,
+            "ci_low": -0.006007058261355366,
+            "ci_high": 0.06921794977956253,
+            "replicates_positive": 0.9487,
+            "identical": false,
+            "insufficient": false
+          }
+        }
+      }
+    }
+  },
+  "reliability_curves_all_competitions": {
+    "over_1.5": {
+      "Brut": {
+        "n": 1733,
+        "ece": 0.09050818682738025,
+        "mce": 0.41655419272822236,
+        "bins": [
+          {
+            "bin": 1,
+            "lower": 0.1,
+            "upper": 0.2,
+            "n": 1,
+            "mean_predicted": 0.13678760842783674,
+            "observed_rate": 0.0,
+            "absolute_gap": 0.13678760842783674
+          },
+          {
+            "bin": 2,
+            "lower": 0.2,
+            "upper": 0.3,
+            "n": 3,
+            "mean_predicted": 0.26302160094972077,
+            "observed_rate": 0.0,
+            "absolute_gap": 0.26302160094972077
+          },
+          {
+            "bin": 3,
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 22,
+            "mean_predicted": 0.35617307999905035,
+            "observed_rate": 0.7727272727272727,
+            "absolute_gap": 0.41655419272822236
+          },
+          {
+            "bin": 4,
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 84,
+            "mean_predicted": 0.4569586021957939,
+            "observed_rate": 0.75,
+            "absolute_gap": 0.2930413978042061
+          },
+          {
+            "bin": 5,
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 193,
+            "mean_predicted": 0.5586104493241812,
+            "observed_rate": 0.7461139896373057,
+            "absolute_gap": 0.18750354031312444
+          },
+          {
+            "bin": 6,
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 333,
+            "mean_predicted": 0.6540168261836805,
+            "observed_rate": 0.7507507507507507,
+            "absolute_gap": 0.0967339245670702
+          },
+          {
+            "bin": 7,
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 512,
+            "mean_predicted": 0.7498093315196781,
+            "observed_rate": 0.767578125,
+            "absolute_gap": 0.0177687934803219
+          },
+          {
+            "bin": 8,
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 447,
+            "mean_predicted": 0.846853237078884,
+            "observed_rate": 0.7897091722595079,
+            "absolute_gap": 0.05714406481937617
+          },
+          {
+            "bin": 9,
+            "lower": 0.9,
+            "upper": 1.0,
+            "n": 138,
+            "mean_predicted": 0.9282867123735175,
+            "observed_rate": 0.7898550724637681,
+            "absolute_gap": 0.13843163990974938
+          }
+        ]
+      },
+      "Actif": {
+        "n": 1733,
+        "ece": 0.01696517791861508,
+        "mce": 0.09037448125023229,
+        "bins": [
+          {
+            "bin": 6,
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 93,
+            "mean_predicted": 0.6851066027073143,
+            "observed_rate": 0.6774193548387096,
+            "absolute_gap": 0.007687247868604641
+          },
+          {
+            "bin": 7,
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 1185,
+            "mean_predicted": 0.7531065697730192,
+            "observed_rate": 0.7637130801687764,
+            "absolute_gap": 0.010606510395757218
+          },
+          {
+            "bin": 8,
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 454,
+            "mean_predicted": 0.828252532997703,
+            "observed_rate": 0.7929515418502202,
+            "absolute_gap": 0.03530099114748275
+          },
+          {
+            "bin": 9,
+            "lower": 0.9,
+            "upper": 1.0,
+            "n": 1,
+            "mean_predicted": 0.9096255187497677,
+            "observed_rate": 1.0,
+            "absolute_gap": 0.09037448125023229
+          }
+        ]
+      }
+    },
+    "over_2.5": {
+      "Brut": {
+        "n": 1733,
+        "ece": 0.10330046271156781,
+        "mce": 0.3269308674574004,
+        "bins": [
+          {
+            "bin": 0,
+            "lower": 0.0,
+            "upper": 0.1,
+            "n": 4,
+            "mean_predicted": 0.06691300600793232,
+            "observed_rate": 0.0,
+            "absolute_gap": 0.06691300600793232
+          },
+          {
+            "bin": 1,
+            "lower": 0.1,
+            "upper": 0.2,
+            "n": 59,
+            "mean_predicted": 0.1645945562714132,
+            "observed_rate": 0.4915254237288136,
+            "absolute_gap": 0.3269308674574004
+          },
+          {
+            "bin": 2,
+            "lower": 0.2,
+            "upper": 0.3,
+            "n": 162,
+            "mean_predicted": 0.2560785567049677,
+            "observed_rate": 0.47530864197530864,
+            "absolute_gap": 0.21923008527034094
+          },
+          {
+            "bin": 3,
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 272,
+            "mean_predicted": 0.3507751944020297,
+            "observed_rate": 0.5073529411764706,
+            "absolute_gap": 0.15657774677444086
+          },
+          {
+            "bin": 4,
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 390,
+            "mean_predicted": 0.45269583671438757,
+            "observed_rate": 0.5025641025641026,
+            "absolute_gap": 0.04986826584971499
+          },
+          {
+            "bin": 5,
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 335,
+            "mean_predicted": 0.5497660049896635,
+            "observed_rate": 0.5283582089552239,
+            "absolute_gap": 0.021407796034439652
+          },
+          {
+            "bin": 6,
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 284,
+            "mean_predicted": 0.6450520993594553,
+            "observed_rate": 0.5915492957746479,
+            "absolute_gap": 0.05350280358480741
+          },
+          {
+            "bin": 7,
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 169,
+            "mean_predicted": 0.7470451244042655,
+            "observed_rate": 0.5857988165680473,
+            "absolute_gap": 0.16124630783621818
+          },
+          {
+            "bin": 8,
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 48,
+            "mean_predicted": 0.8364492888014076,
+            "observed_rate": 0.6041666666666666,
+            "absolute_gap": 0.23228262213474093
+          },
+          {
+            "bin": 9,
+            "lower": 0.9,
+            "upper": 1.0,
+            "n": 10,
+            "mean_predicted": 0.9143484280885638,
+            "observed_rate": 0.8,
+            "absolute_gap": 0.11434842808856371
+          }
+        ]
+      },
+      "Actif": {
+        "n": 1733,
+        "ece": 0.006433479261629556,
+        "mce": 0.28312574466779233,
+        "bins": [
+          {
+            "bin": 2,
+            "lower": 0.2,
+            "upper": 0.3,
+            "n": 1,
+            "mean_predicted": 0.28312574466779233,
+            "observed_rate": 0.0,
+            "absolute_gap": 0.28312574466779233
+          },
+          {
+            "bin": 3,
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 40,
+            "mean_predicted": 0.37882473295567426,
+            "observed_rate": 0.45,
+            "absolute_gap": 0.07117526704432575
+          },
+          {
+            "bin": 4,
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 521,
+            "mean_predicted": 0.4648787410818387,
+            "observed_rate": 0.4740882917466411,
+            "absolute_gap": 0.00920955066480239
+          },
+          {
+            "bin": 5,
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 951,
+            "mean_predicted": 0.5460319576451992,
+            "observed_rate": 0.5436382754994742,
+            "absolute_gap": 0.0023936821457249957
+          },
+          {
+            "bin": 6,
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 218,
+            "mean_predicted": 0.626674521572859,
+            "observed_rate": 0.6284403669724771,
+            "absolute_gap": 0.0017658453996181045
+          },
+          {
+            "bin": 7,
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 2,
+            "mean_predicted": 0.7202193900500322,
+            "observed_rate": 1.0,
+            "absolute_gap": 0.2797806099499678
+          }
+        ]
+      }
+    },
+    "over_3.5": {
+      "Brut": {
+        "n": 1733,
+        "ece": 0.08995103091364104,
+        "mce": 0.30306185041991973,
+        "bins": [
+          {
+            "bin": 0,
+            "lower": 0.0,
+            "upper": 0.1,
+            "n": 137,
+            "mean_predicted": 0.06958530067630203,
+            "observed_rate": 0.23357664233576642,
+            "absolute_gap": 0.16399134165946438
+          },
+          {
+            "bin": 1,
+            "lower": 0.1,
+            "upper": 0.2,
+            "n": 373,
+            "mean_predicted": 0.15222950430842278,
+            "observed_rate": 0.2680965147453083,
+            "absolute_gap": 0.11586701043688555
+          },
+          {
+            "bin": 2,
+            "lower": 0.2,
+            "upper": 0.3,
+            "n": 446,
+            "mean_predicted": 0.24897687199957955,
+            "observed_rate": 0.26905829596412556,
+            "absolute_gap": 0.020081423964546014
+          },
+          {
+            "bin": 3,
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 331,
+            "mean_predicted": 0.34612106648373464,
+            "observed_rate": 0.27492447129909364,
+            "absolute_gap": 0.071196595184641
+          },
+          {
+            "bin": 4,
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 233,
+            "mean_predicted": 0.4403581167250435,
+            "observed_rate": 0.38197424892703863,
+            "absolute_gap": 0.05838386779800486
+          },
+          {
+            "bin": 5,
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 133,
+            "mean_predicted": 0.5433740466458803,
+            "observed_rate": 0.3684210526315789,
+            "absolute_gap": 0.17495299401430137
+          },
+          {
+            "bin": 6,
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 57,
+            "mean_predicted": 0.6354355164694082,
+            "observed_rate": 0.38596491228070173,
+            "absolute_gap": 0.24947060418870648
+          },
+          {
+            "bin": 7,
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 18,
+            "mean_predicted": 0.7475062948643642,
+            "observed_rate": 0.4444444444444444,
+            "absolute_gap": 0.30306185041991973
+          },
+          {
+            "bin": 8,
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 5,
+            "mean_predicted": 0.8260825263158484,
+            "observed_rate": 0.6,
+            "absolute_gap": 0.22608252631584846
+          }
+        ]
+      },
+      "Actif": {
+        "n": 1733,
+        "ece": 0.01652226682933278,
+        "mce": 0.47966598761590584,
+        "bins": [
+          {
+            "bin": 1,
+            "lower": 0.1,
+            "upper": 0.2,
+            "n": 41,
+            "mean_predicted": 0.1848814452495915,
+            "observed_rate": 0.21951219512195122,
+            "absolute_gap": 0.03463074987235973
+          },
+          {
+            "bin": 2,
+            "lower": 0.2,
+            "upper": 0.3,
+            "n": 807,
+            "mean_predicted": 0.2619798006028899,
+            "observed_rate": 0.24535315985130113,
+            "absolute_gap": 0.01662664075158876
+          },
+          {
+            "bin": 3,
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 782,
+            "mean_predicted": 0.34094384199263045,
+            "observed_rate": 0.329923273657289,
+            "absolute_gap": 0.01102056833534143
+          },
+          {
+            "bin": 4,
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 102,
+            "mean_predicted": 0.4245315866854713,
+            "observed_rate": 0.47058823529411764,
+            "absolute_gap": 0.04605664860864633
+          },
+          {
+            "bin": 5,
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 1,
+            "mean_predicted": 0.5203340123840942,
+            "observed_rate": 1.0,
+            "absolute_gap": 0.47966598761590584
+          }
+        ]
+      }
+    },
+    "btts": {
+      "Brut": {
+        "n": 1733,
+        "ece": 0.10446854567959121,
+        "mce": 0.28774560641457214,
+        "bins": [
+          {
+            "bin": 0,
+            "lower": 0.0,
+            "upper": 0.1,
+            "n": 3,
+            "mean_predicted": 0.07839228090743734,
+            "observed_rate": 0.3333333333333333,
+            "absolute_gap": 0.254941052425896
+          },
+          {
+            "bin": 1,
+            "lower": 0.1,
+            "upper": 0.2,
+            "n": 24,
+            "mean_predicted": 0.17058772691876115,
+            "observed_rate": 0.4583333333333333,
+            "absolute_gap": 0.28774560641457214
+          },
+          {
+            "bin": 2,
+            "lower": 0.2,
+            "upper": 0.3,
+            "n": 129,
+            "mean_predicted": 0.26389596200530285,
+            "observed_rate": 0.49612403100775193,
+            "absolute_gap": 0.23222806900244908
+          },
+          {
+            "bin": 3,
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 308,
+            "mean_predicted": 0.35618750355942963,
+            "observed_rate": 0.5324675324675324,
+            "absolute_gap": 0.1762800289081028
+          },
+          {
+            "bin": 4,
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 493,
+            "mean_predicted": 0.45218127456660473,
+            "observed_rate": 0.5415821501014199,
+            "absolute_gap": 0.08940087553481513
+          },
+          {
+            "bin": 5,
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 436,
+            "mean_predicted": 0.547778475150497,
+            "observed_rate": 0.5573394495412844,
+            "absolute_gap": 0.009560974390787402
+          },
+          {
+            "bin": 6,
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 250,
+            "mean_predicted": 0.6450179209237699,
+            "observed_rate": 0.544,
+            "absolute_gap": 0.10101792092376982
+          },
+          {
+            "bin": 7,
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 83,
+            "mean_predicted": 0.7327774511752315,
+            "observed_rate": 0.5542168674698795,
+            "absolute_gap": 0.178560583705352
+          },
+          {
+            "bin": 8,
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 7,
+            "mean_predicted": 0.8290538564226694,
+            "observed_rate": 0.7142857142857143,
+            "absolute_gap": 0.11476814213695508
+          }
+        ]
+      },
+      "Actif": {
+        "n": 1733,
+        "ece": 0.006707914729523024,
+        "mce": 0.6009886230715549,
+        "bins": [
+          {
+            "bin": 3,
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 1,
+            "mean_predicted": 0.3990113769284452,
+            "observed_rate": 1.0,
+            "absolute_gap": 0.6009886230715549
+          },
+          {
+            "bin": 4,
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 244,
+            "mean_predicted": 0.4833214455513431,
+            "observed_rate": 0.5081967213114754,
+            "absolute_gap": 0.02487527576013232
+          },
+          {
+            "bin": 5,
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 1366,
+            "mean_predicted": 0.540298221466034,
+            "observed_rate": 0.54099560761347,
+            "absolute_gap": 0.0006973861474359744
+          },
+          {
+            "bin": 6,
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 121,
+            "mean_predicted": 0.6256591953743849,
+            "observed_rate": 0.5950413223140496,
+            "absolute_gap": 0.030617873060335254
+          },
+          {
+            "bin": 7,
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 1,
+            "mean_predicted": 0.7031317999785472,
+            "observed_rate": 1.0,
+            "absolute_gap": 0.29686820002145275
+          }
+        ]
+      }
+    }
+  },
+  "ece_by_competition": {
+    "over_1.5": {
+      "Bundesliga": {
+        "Brut": {
+          "n": 306,
+          "ece": 0.06625660665514305,
+          "mce": 0.29632566197075394
+        },
+        "Actif": {
+          "n": 306,
+          "ece": 0.010584790681523806,
+          "mce": 0.10011950056002261
+        }
+      },
+      "Liga": {
+        "Brut": {
+          "n": 374,
+          "ece": 0.06877340280496946,
+          "mce": 0.3868404352461196
+        },
+        "Actif": {
+          "n": 374,
+          "ece": 0.05423728652380391,
+          "mce": 0.1962385656228014
+        }
+      },
+      "Ligue 1": {
+        "Brut": {
+          "n": 299,
+          "ece": 0.14290717794401522,
+          "mce": 0.39463383840506344
+        },
+        "Actif": {
+          "n": 299,
+          "ece": 0.06697311169528294,
+          "mce": 0.16304471948918886
+        }
+      },
+      "Premier League": {
+        "Brut": {
+          "n": 380,
+          "ece": 0.11007966046730575,
+          "mce": 0.4035741946729463
+        },
+        "Actif": {
+          "n": 380,
+          "ece": 0.0454973396214438,
+          "mce": 0.6984693712182368
+        }
+      },
+      "Serie A": {
+        "Brut": {
+          "n": 374,
+          "ece": 0.1584222931598004,
+          "mce": 0.4231572499464675
+        },
+        "Actif": {
+          "n": 374,
+          "ece": 0.03683714004617209,
+          "mce": 0.09409053933517608
+        }
+      }
+    },
+    "over_2.5": {
+      "Bundesliga": {
+        "Brut": {
+          "n": 306,
+          "ece": 0.09963788334244897,
+          "mce": 0.7316079901636163
+        },
+        "Actif": {
+          "n": 306,
+          "ece": 0.03877967437160313,
+          "mce": 0.2797806099499678
+        }
+      },
+      "Liga": {
+        "Brut": {
+          "n": 374,
+          "ece": 0.09092164974568567,
+          "mce": 0.3636140822057383
+        },
+        "Actif": {
+          "n": 374,
+          "ece": 0.011524356397241095,
+          "mce": 0.13336444635251943
+        }
+      },
+      "Ligue 1": {
+        "Brut": {
+          "n": 299,
+          "ece": 0.12357646862332605,
+          "mce": 0.5733649468744091
+        },
+        "Actif": {
+          "n": 299,
+          "ece": 0.04107189985186198,
+          "mce": 0.1184420454622298
+        }
+      },
+      "Premier League": {
+        "Brut": {
+          "n": 380,
+          "ece": 0.1443693568008588,
+          "mce": 0.38604134333483264
+        },
+        "Actif": {
+          "n": 380,
+          "ece": 0.03367397473267096,
+          "mce": 0.23713095200192058
+        }
+      },
+      "Serie A": {
+        "Brut": {
+          "n": 374,
+          "ece": 0.11700695073778021,
+          "mce": 0.34133620553597055
+        },
+        "Actif": {
+          "n": 374,
+          "ece": 0.034029865983386844,
+          "mce": 0.3849095560051763
+        }
+      }
+    },
+    "over_3.5": {
+      "Bundesliga": {
+        "Brut": {
+          "n": 306,
+          "ece": 0.0833391103850221,
+          "mce": 0.33160673310930033
+        },
+        "Actif": {
+          "n": 306,
+          "ece": 0.051722004389549735,
+          "mce": 0.47966598761590584
+        }
+      },
+      "Liga": {
+        "Brut": {
+          "n": 374,
+          "ece": 0.08522513449030443,
+          "mce": 0.7062636051859102
+        },
+        "Actif": {
+          "n": 374,
+          "ece": 0.02122502928000982,
+          "mce": 0.03379587307694748
+        }
+      },
+      "Ligue 1": {
+        "Brut": {
+          "n": 299,
+          "ece": 0.11900416079731185,
+          "mce": 0.60591091059254
+        },
+        "Actif": {
+          "n": 299,
+          "ece": 0.02345916262334287,
+          "mce": 0.30697299614456497
+        }
+      },
+      "Premier League": {
+        "Brut": {
+          "n": 380,
+          "ece": 0.10255182238287994,
+          "mce": 0.3960659338496057
+        },
+        "Actif": {
+          "n": 380,
+          "ece": 0.03734534267538403,
+          "mce": 0.25900833480288316
+        }
+      },
+      "Serie A": {
+        "Brut": {
+          "n": 374,
+          "ece": 0.09981454127024002,
+          "mce": 0.5416638331624308
+        },
+        "Actif": {
+          "n": 374,
+          "ece": 0.041686465196313846,
+          "mce": 0.12351719139663278
+        }
+      }
+    },
+    "btts": {
+      "Bundesliga": {
+        "Brut": {
+          "n": 306,
+          "ece": 0.11073746526001366,
+          "mce": 0.7321481088596888
+        },
+        "Actif": {
+          "n": 306,
+          "ece": 0.04832992984448387,
+          "mce": 0.5187713692650037
+        }
+      },
+      "Liga": {
+        "Brut": {
+          "n": 374,
+          "ece": 0.10971048172322964,
+          "mce": 0.9165974975096245
+        },
+        "Actif": {
+          "n": 374,
+          "ece": 0.050279405759917954,
+          "mce": 0.6009886230715549
+        }
+      },
+      "Ligue 1": {
+        "Brut": {
+          "n": 299,
+          "ece": 0.12027526248308,
+          "mce": 0.5079455151483154
+        },
+        "Actif": {
+          "n": 299,
+          "ece": 0.05481983898094963,
+          "mce": 0.2817256956114576
+        }
+      },
+      "Premier League": {
+        "Brut": {
+          "n": 380,
+          "ece": 0.09763086789651906,
+          "mce": 0.8225666973213753
+        },
+        "Actif": {
+          "n": 380,
+          "ece": 0.034302845341851476,
+          "mce": 0.39690585373982756
+        }
+      },
+      "Serie A": {
+        "Brut": {
+          "n": 374,
+          "ece": 0.12101741710903971,
+          "mce": 0.7062075169504136
+        },
+        "Actif": {
+          "n": 374,
+          "ece": 0.0675249771437907,
+          "mce": 0.6037302683676263
+        }
+      }
+    }
+  },
+  "skipped_reason_counts": [
+    {
+      "competition": "Liga",
+      "error_type": "ValueError",
+      "reason": "Historique insuffisant pour l'équipe à domicile.",
+      "count": 3
+    },
+    {
+      "competition": "Liga",
+      "error_type": "ValueError",
+      "reason": "Historique insuffisant pour l'équipe à l'extérieur.",
+      "count": 3
+    },
+    {
+      "competition": "Ligue 1",
+      "error_type": "ValueError",
+      "reason": "Historique insuffisant pour l'équipe à domicile.",
+      "count": 3
+    },
+    {
+      "competition": "Ligue 1",
+      "error_type": "ValueError",
+      "reason": "Historique insuffisant pour l'équipe à l'extérieur.",
+      "count": 3
+    },
+    {
+      "competition": "Serie A",
+      "error_type": "ValueError",
+      "reason": "Historique insuffisant pour l'équipe à domicile.",
+      "count": 3
+    },
+    {
+      "competition": "Serie A",
+      "error_type": "ValueError",
+      "reason": "Historique insuffisant pour l'équipe à l'extérieur.",
+      "count": 3
+    }
+  ],
+  "skipped_matches": [
+    {
+      "match_id": 14822,
+      "competition": "Liga",
+      "match_date": "2025-08-15",
+      "home_team_id": 778,
+      "away_team_id": 58524,
+      "home_team_name": "Villarreal CF",
+      "away_team_name": "Real Oviedo",
+      "error_type": "ValueError",
+      "reason": "Historique insuffisant pour l'équipe à l'extérieur."
+    },
+    {
+      "match_id": 17360,
+      "competition": "Ligue 1",
+      "match_date": "2025-08-17",
+      "home_team_id": 66451,
+      "away_team_id": 66452,
+      "home_team_name": "Angers SCO",
+      "away_team_name": "Paris FC",
+      "error_type": "ValueError",
+      "reason": "Historique insuffisant pour l'équipe à l'extérieur."
+    },
+    {
+      "match_id": 17363,
+      "competition": "Ligue 1",
+      "match_date": "2025-08-23",
+      "home_team_id": 66438,
+      "away_team_id": 66452,
+      "home_team_name": "Olympique de Marseille",
+      "away_team_name": "Paris FC",
+      "error_type": "ValueError",
+      "reason": "Historique insuffisant pour l'équipe à l'extérieur."
+    },
+    {
+      "match_id": 14838,
+      "competition": "Liga",
+      "match_date": "2025-08-24",
+      "home_team_id": 58524,
+      "away_team_id": 15248,
+      "home_team_name": "Real Oviedo",
+      "away_team_name": "Real Madrid CF",
+      "error_type": "ValueError",
+      "reason": "Historique insuffisant pour l'équipe à domicile."
+    },
+    {
+      "match_id": 15207,
+      "competition": "Serie A",
+      "match_date": "2025-08-24",
+      "home_team_id": 15996,
+      "away_team_id": 59294,
+      "home_team_name": "Atalanta BC",
+      "away_team_name": "AC Pisa 1909",
+      "error_type": "ValueError",
+      "reason": "Historique insuffisant pour l'équipe à l'extérieur."
+    },
+    {
+      "match_id": 14845,
+      "competition": "Liga",
+      "match_date": "2025-08-30",
+      "home_team_id": 58524,
+      "away_team_id": 15230,
+      "home_team_name": "Real Oviedo",
+      "away_team_name": "Real Sociedad de Fútbol",
+      "error_type": "ValueError",
+      "reason": "Historique insuffisant pour l'équipe à domicile."
+    },
+    {
+      "match_id": 15216,
+      "competition": "Serie A",
+      "match_date": "2025-08-30",
+      "home_team_id": 59294,
+      "away_team_id": 1522,
+      "home_team_name": "AC Pisa 1909",
+      "away_team_name": "AS Roma",
+      "error_type": "ValueError",
+      "reason": "Historique insuffisant pour l'équipe à domicile."
+    },
+    {
+      "match_id": 17378,
+      "competition": "Ligue 1",
+      "match_date": "2025-08-31",
+      "home_team_id": 66452,
+      "away_team_id": 66449,
+      "home_team_name": "Paris FC",
+      "away_team_name": "FC Metz",
+      "error_type": "ValueError",
+      "reason": "Historique insuffisant pour l'équipe à domicile."
+    },
+    {
+      "match_id": 14853,
+      "competition": "Liga",
+      "match_date": "2025-09-13",
+      "home_team_id": 764,
+      "away_team_id": 58524,
+      "home_team_name": "Getafe CF",
+      "away_team_name": "Real Oviedo",
+      "error_type": "ValueError",
+      "reason": "Historique insuffisant pour l'équipe à l'extérieur."
+    },
+    {
+      "match_id": 15226,
+      "competition": "Serie A",
+      "match_date": "2025-09-14",
+      "home_team_id": 59294,
+      "away_team_id": 1526,
+      "home_team_name": "AC Pisa 1909",
+      "away_team_name": "Udinese Calcio",
+      "error_type": "ValueError",
+      "reason": "Historique insuffisant pour l'équipe à domicile."
+    },
+    {
+      "match_id": 17387,
+      "competition": "Ligue 1",
+      "match_date": "2025-09-14",
+      "home_team_id": 66445,
+      "away_team_id": 66452,
+      "home_team_name": "Stade Brestois 29",
+      "away_team_name": "Paris FC",
+      "error_type": "ValueError",
+      "reason": "Historique insuffisant pour l'équipe à l'extérieur."
+    },
+    {
+      "match_id": 14870,
+      "competition": "Liga",
+      "match_date": "2025-09-21",
+      "home_team_id": 15253,
+      "away_team_id": 58524,
+      "home_team_name": "Elche CF",
+      "away_team_name": "Real Oviedo",
+      "error_type": "ValueError",
+      "reason": "Historique insuffisant pour l'équipe à l'extérieur."
+    },
+    {
+      "match_id": 17393,
+      "competition": "Ligue 1",
+      "match_date": "2025-09-21",
+      "home_team_id": 66452,
+      "away_team_id": 66450,
+      "home_team_name": "Paris FC",
+      "away_team_name": "RC Strasbourg Alsace",
+      "error_type": "ValueError",
+      "reason": "Historique insuffisant pour l'équipe à domicile."
+    },
+    {
+      "match_id": 15240,
+      "competition": "Serie A",
+      "match_date": "2025-09-22",
+      "home_team_id": 1540,
+      "away_team_id": 59294,
+      "home_team_name": "SSC Napoli",
+      "away_team_name": "AC Pisa 1909",
+      "error_type": "ValueError",
+      "reason": "Historique insuffisant pour l'équipe à l'extérieur."
+    },
+    {
+      "match_id": 14880,
+      "competition": "Liga",
+      "match_date": "2025-09-25",
+      "home_team_id": 58524,
+      "away_team_id": 772,
+      "home_team_name": "Real Oviedo",
+      "away_team_name": "FC Barcelona",
+      "error_type": "ValueError",
+      "reason": "Historique insuffisant pour l'équipe à domicile."
+    },
+    {
+      "match_id": 15246,
+      "competition": "Serie A",
+      "match_date": "2025-09-28",
+      "home_team_id": 59294,
+      "away_team_id": 1529,
+      "home_team_name": "AC Pisa 1909",
+      "away_team_name": "ACF Fiorentina",
+      "error_type": "ValueError",
+      "reason": "Historique insuffisant pour l'équipe à domicile."
+    },
+    {
+      "match_id": 17407,
+      "competition": "Ligue 1",
+      "match_date": "2025-10-03",
+      "home_team_id": 66452,
+      "away_team_id": 66448,
+      "home_team_name": "Paris FC",
+      "away_team_name": "FC Lorient",
+      "error_type": "ValueError",
+      "reason": "Historique insuffisant pour l'équipe à domicile."
+    },
+    {
+      "match_id": 15258,
+      "competition": "Serie A",
+      "match_date": "2025-10-05",
+      "home_team_id": 15994,
+      "away_team_id": 59294,
+      "home_team_name": "Bologna FC 1909",
+      "away_team_name": "AC Pisa 1909",
+      "error_type": "ValueError",
+      "reason": "Historique insuffisant pour l'équipe à l'extérieur."
+    }
+  ]
+}

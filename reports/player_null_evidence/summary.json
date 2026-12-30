@@ -1,0 +1,196 @@
+{
+  "mode": "READ ONLY",
+  "database_target": "local",
+  "api_calls": 0,
+  "writes": 0,
+  "warnings": [],
+  "fields": {
+    "minutes": {
+      "null_count": 2813,
+      "non_null_count": 7734,
+      "metadata_states": {
+        "value_consistent": 7734,
+        "null_unresolved": 2813
+      },
+      "null_by_minutes": {
+        "minutes_unknown": 2813
+      },
+      "null_by_position": {
+        "G": 676,
+        "F": 471,
+        "M": 718,
+        "D": 948
+      }
+    },
+    "goals": {
+      "null_count": 9925,
+      "non_null_count": 622,
+      "metadata_states": {
+        "null_unresolved": 9925,
+        "value_consistent": 622
+      },
+      "null_by_minutes": {
+        "played_minutes_gt_0": 7112,
+        "minutes_unknown": 2813
+      },
+      "null_by_position": {
+        "G": 1183,
+        "D": 3250,
+        "M": 3541,
+        "F": 1951
+      }
+    },
+    "assists": {
+      "null_count": 2841,
+      "non_null_count": 7706,
+      "metadata_states": {
+        "zero_consistent": 7251,
+        "value_consistent": 455,
+        "null_unresolved": 2841
+      },
+      "null_by_minutes": {
+        "minutes_unknown": 2813,
+        "played_minutes_gt_0": 28
+      },
+      "null_by_position": {
+        "G": 678,
+        "F": 479,
+        "M": 728,
+        "D": 956
+      }
+    },
+    "total_shots": {
+      "null_count": 7648,
+      "non_null_count": 2899,
+      "metadata_states": {
+        "null_unresolved": 7648,
+        "value_consistent": 2899
+      },
+      "null_by_minutes": {
+        "played_minutes_gt_0": 4835,
+        "minutes_unknown": 2813
+      },
+      "null_by_position": {
+        "G": 1183,
+        "D": 2702,
+        "M": 2474,
+        "F": 1289
+      }
+    },
+    "shots_on_target": {
+      "null_count": 8879,
+      "non_null_count": 1668,
+      "metadata_states": {
+        "null_unresolved": 8879,
+        "value_consistent": 1668
+      },
+      "null_by_minutes": {
+        "played_minutes_gt_0": 6066,
+        "minutes_unknown": 2813
+      },
+      "null_by_position": {
+        "G": 1183,
+        "D": 3055,
+        "M": 3068,
+        "F": 1573
+      }
+    },
+    "key_passes": {
+      "null_count": 7651,
+      "non_null_count": 2896,
+      "metadata_states": {
+        "null_unresolved": 7651,
+        "value_consistent": 2896
+      },
+      "null_by_minutes": {
+        "played_minutes_gt_0": 4838,
+        "minutes_unknown": 2813
+      },
+      "null_by_position": {
+        "G": 1165,
+        "D": 2667,
+        "M": 2309,
+        "F": 1510
+      }
+    },
+    "total_passes": {
+      "null_count": 2926,
+      "non_null_count": 7621,
+      "metadata_states": {
+        "value_consistent": 7621,
+        "null_unresolved": 2926
+      },
+      "null_by_minutes": {
+        "minutes_unknown": 2813,
+        "played_minutes_gt_0": 113
+      },
+      "null_by_position": {
+        "G": 676,
+        "F": 517,
+        "M": 750,
+        "D": 983
+      }
+    },
+    "tackles": {
+      "null_count": 6335,
+      "non_null_count": 4212,
+      "metadata_states": {
+        "null_unresolved": 6335,
+        "value_consistent": 4212
+      },
+      "null_by_minutes": {
+        "played_minutes_gt_0": 3522,
+        "minutes_unknown": 2813
+      },
+      "null_by_position": {
+        "G": 1171,
+        "D": 1720,
+        "M": 1836,
+        "F": 1608
+      }
+    }
+  },
+  "evidence_limits": [
+    "Aucune table d'événements joueurs générique détectée. Un zéro ne peut donc pas être déduit de l'absence d'événement.",
+    "Un statut 'null' ou 'missing' n'est jamais converti en zéro par cet audit."
+  ],
+  "database": "football_prediction",
+  "database_user": "postgres",
+  "total_observations": 10547,
+  "event_tables_found": [],
+  "status": "OK_READ_ONLY",
+  "sample_limit_per_field": 20,
+  "sample_counts": {
+    "minutes": {
+      "minutes_unknown": 20
+    },
+    "goals": {
+      "played_minutes_gt_0": 10,
+      "minutes_unknown": 10
+    },
+    "assists": {
+      "played_minutes_gt_0": 10,
+      "minutes_unknown": 10
+    },
+    "total_shots": {
+      "played_minutes_gt_0": 10,
+      "minutes_unknown": 10
+    },
+    "shots_on_target": {
+      "played_minutes_gt_0": 10,
+      "minutes_unknown": 10
+    },
+    "key_passes": {
+      "played_minutes_gt_0": 10,
+      "minutes_unknown": 10
+    },
+    "total_passes": {
+      "played_minutes_gt_0": 10,
+      "minutes_unknown": 10
+    },
+    "tackles": {
+      "played_minutes_gt_0": 10,
+      "minutes_unknown": 10
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "mode": "READ ONLY",
+  "database": "football_prediction",
+  "server": "::1/128",
+  "port": 5432,
+  "provider": "api_football",
+  "api_calls": 0,
+  "writes": 0,
+  "source_observations": 10547,
+  "database_observations": 10547,
+  "source_only_observations": 0,
+  "database_only_observations": 0,
+  "field_or_metadata_mismatches": 4,
+  "duplicate_database_keys": 0,
+  "fixtures_with_count_difference": 0,
+  "fixture_count_differences": [],
+  "note": "Source-only rows are not automatically inserted. First determine whether they were deliberately excluded or omitted by an incomplete import."
+}

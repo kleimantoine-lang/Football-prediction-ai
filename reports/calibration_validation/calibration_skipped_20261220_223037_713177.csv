@@ -1,0 +1,19 @@
+﻿match_id,competition,match_date,home_team_id,away_team_id,home_team_name,away_team_name,error_type,reason
+14822,Liga,2025-08-15,778,58524,Villarreal CF,Real Oviedo,ValueError,Historique insuffisant pour l'équipe à l'extérieur.
+17360,Ligue 1,2025-08-17,66451,66452,Angers SCO,Paris FC,ValueError,Historique insuffisant pour l'équipe à l'extérieur.
+17363,Ligue 1,2025-08-23,66438,66452,Olympique de Marseille,Paris FC,ValueError,Historique insuffisant pour l'équipe à l'extérieur.
+14838,Liga,2025-08-24,58524,15248,Real Oviedo,Real Madrid CF,ValueError,Historique insuffisant pour l'équipe à domicile.
+15207,Serie A,2025-08-24,15996,59294,Atalanta BC,AC Pisa 1909,ValueError,Historique insuffisant pour l'équipe à l'extérieur.
+14845,Liga,2025-08-30,58524,15230,Real Oviedo,Real Sociedad de Fútbol,ValueError,Historique insuffisant pour l'équipe à domicile.
+15216,Serie A,2025-08-30,59294,1522,AC Pisa 1909,AS Roma,ValueError,Historique insuffisant pour l'équipe à domicile.
+17378,Ligue 1,2025-08-31,66452,66449,Paris FC,FC Metz,ValueError,Historique insuffisant pour l'équipe à domicile.
+14853,Liga,2025-09-13,764,58524,Getafe CF,Real Oviedo,ValueError,Historique insuffisant pour l'équipe à l'extérieur.
+15226,Serie A,2025-09-14,59294,1526,AC Pisa 1909,Udinese Calcio,ValueError,Historique insuffisant pour l'équipe à domicile.
+17387,Ligue 1,2025-09-14,66445,66452,Stade Brestois 29,Paris FC,ValueError,Historique insuffisant pour l'équipe à l'extérieur.
+14870,Liga,2025-09-21,15253,58524,Elche CF,Real Oviedo,ValueError,Historique insuffisant pour l'équipe à l'extérieur.
+17393,Ligue 1,2025-09-21,66452,66450,Paris FC,RC Strasbourg Alsace,ValueError,Historique insuffisant pour l'équipe à domicile.
+15240,Serie A,2025-09-22,1540,59294,SSC Napoli,AC Pisa 1909,ValueError,Historique insuffisant pour l'équipe à l'extérieur.
+14880,Liga,2025-09-25,58524,772,Real Oviedo,FC Barcelona,ValueError,Historique insuffisant pour l'équipe à domicile.
+15246,Serie A,2025-09-28,59294,1529,AC Pisa 1909,ACF Fiorentina,ValueError,Historique insuffisant pour l'équipe à domicile.
+17407,Ligue 1,2025-10-03,66452,66448,Paris FC,FC Lorient,ValueError,Historique insuffisant pour l'équipe à domicile.
+15258,Serie A,2025-10-05,15994,59294,Bologna FC 1909,AC Pisa 1909,ValueError,Historique insuffisant pour l'équipe à l'extérieur.

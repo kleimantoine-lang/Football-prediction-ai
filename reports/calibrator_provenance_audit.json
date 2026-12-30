@@ -1,0 +1,1002 @@
+{
+  "generated_at_utc": "2026-12-27T20:31:41.964912+00:00",
+  "read_only": true,
+  "registries": {
+    "Actif": {
+      "label": "Actif",
+      "directory": "C:\\Users\\kleim\\Desktop\\Football IA\\Football-prediction-ai\\models\\calibrators",
+      "artifact": {
+        "path": "C:\\Users\\kleim\\Desktop\\Football IA\\Football-prediction-ai\\models\\calibrators\\registry.joblib",
+        "exists": true,
+        "size_bytes": 8365,
+        "modified_at_utc": "2026-12-05T20:56:57.089973+00:00",
+        "sha256": "7f0dce4bfbeb21034cb9c5ce35c3df025a39ebb3c8d5a34a907fcd094df2fba7",
+        "method": "Platt Scaling",
+        "calibrator_count": 20
+      },
+      "manifest": {
+        "path": "C:\\Users\\kleim\\Desktop\\Football IA\\Football-prediction-ai\\models\\calibrators\\provenance.json",
+        "exists": false
+      },
+      "calibrators": {
+        "Bundesliga|btts": {
+          "competition": "Bundesliga",
+          "market": "btts",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 2657,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.34409028435936595
+            ]
+          ],
+          "intercept": [
+            0.27087873577112725
+          ]
+        },
+        "Bundesliga|over_1.5": {
+          "competition": "Bundesliga",
+          "market": "over_1.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 2657,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.25213017392771425
+            ]
+          ],
+          "intercept": [
+            1.181900887732715
+          ]
+        },
+        "Bundesliga|over_2.5": {
+          "competition": "Bundesliga",
+          "market": "over_2.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 2657,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.23317570393413675
+            ]
+          ],
+          "intercept": [
+            0.28400307644500716
+          ]
+        },
+        "Bundesliga|over_3.5": {
+          "competition": "Bundesliga",
+          "market": "over_3.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 2657,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.2298596433533322
+            ]
+          ],
+          "intercept": [
+            -0.3943020526158368
+          ]
+        },
+        "Liga|btts": {
+          "competition": "Liga",
+          "market": "btts",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3322,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.21669406130366192
+            ]
+          ],
+          "intercept": [
+            0.10982745127353905
+          ]
+        },
+        "Liga|over_1.5": {
+          "competition": "Liga",
+          "market": "over_1.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3322,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.212656302040422
+            ]
+          ],
+          "intercept": [
+            0.801118649906361
+          ]
+        },
+        "Liga|over_2.5": {
+          "competition": "Liga",
+          "market": "over_2.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3322,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.3292437227017488
+            ]
+          ],
+          "intercept": [
+            -0.005960468834022688
+          ]
+        },
+        "Liga|over_3.5": {
+          "competition": "Liga",
+          "market": "over_3.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3322,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.2928549217128857
+            ]
+          ],
+          "intercept": [
+            -0.6921603975509921
+          ]
+        },
+        "Ligue 1|btts": {
+          "competition": "Ligue 1",
+          "market": "btts",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3044,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.1955251489061421
+            ]
+          ],
+          "intercept": [
+            0.139982497144789
+          ]
+        },
+        "Ligue 1|over_1.5": {
+          "competition": "Ligue 1",
+          "market": "over_1.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3044,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.34920620810362596
+            ]
+          ],
+          "intercept": [
+            0.7841436956729544
+          ]
+        },
+        "Ligue 1|over_2.5": {
+          "competition": "Ligue 1",
+          "market": "over_2.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3044,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.31919227330294236
+            ]
+          ],
+          "intercept": [
+            0.07565518766797259
+          ]
+        },
+        "Ligue 1|over_3.5": {
+          "competition": "Ligue 1",
+          "market": "over_3.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3044,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.3013182093940213
+            ]
+          ],
+          "intercept": [
+            -0.5978412434424771
+          ]
+        },
+        "Premier League|btts": {
+          "competition": "Premier League",
+          "market": "btts",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3337,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.26284846406567786
+            ]
+          ],
+          "intercept": [
+            0.10934306857036713
+          ]
+        },
+        "Premier League|over_1.5": {
+          "competition": "Premier League",
+          "market": "over_1.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3337,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.30010393388405393
+            ]
+          ],
+          "intercept": [
+            0.914240128132233
+          ]
+        },
+        "Premier League|over_2.5": {
+          "competition": "Premier League",
+          "market": "over_2.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3337,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.2441509879184841
+            ]
+          ],
+          "intercept": [
+            0.14270140823615418
+          ]
+        },
+        "Premier League|over_3.5": {
+          "competition": "Premier League",
+          "market": "over_3.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3337,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.2621760026313257
+            ]
+          ],
+          "intercept": [
+            -0.5380863341394871
+          ]
+        },
+        "Serie A|btts": {
+          "competition": "Serie A",
+          "market": "btts",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3305,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.23100061902244384
+            ]
+          ],
+          "intercept": [
+            0.2184366710287291
+          ]
+        },
+        "Serie A|over_1.5": {
+          "competition": "Serie A",
+          "market": "over_1.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3305,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.2497495566236677
+            ]
+          ],
+          "intercept": [
+            0.9261853323306389
+          ]
+        },
+        "Serie A|over_2.5": {
+          "competition": "Serie A",
+          "market": "over_2.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3305,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.29361201142671034
+            ]
+          ],
+          "intercept": [
+            0.11520958945191462
+          ]
+        },
+        "Serie A|over_3.5": {
+          "competition": "Serie A",
+          "market": "over_3.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3305,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.22669167047275082
+            ]
+          ],
+          "intercept": [
+            -0.6669841064121856
+          ]
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "Aucun provenance.json : la période et la source d'entraînement de cet artefact historique ne peuvent pas être prouvées."
+      ],
+      "provenance_status": "UNKNOWN_LEGACY_ARTIFACT"
+    },
+    "Candidat": {
+      "label": "Candidat",
+      "directory": "C:\\Users\\kleim\\Desktop\\Football IA\\Football-prediction-ai\\models\\calibrators_candidate",
+      "artifact": {
+        "path": "C:\\Users\\kleim\\Desktop\\Football IA\\Football-prediction-ai\\models\\calibrators_candidate\\registry.joblib",
+        "exists": true,
+        "size_bytes": 8365,
+        "modified_at_utc": "2026-12-05T20:56:57.089973+00:00",
+        "sha256": "7f0dce4bfbeb21034cb9c5ce35c3df025a39ebb3c8d5a34a907fcd094df2fba7",
+        "method": "Platt Scaling",
+        "calibrator_count": 20
+      },
+      "manifest": {
+        "path": "C:\\Users\\kleim\\Desktop\\Football IA\\Football-prediction-ai\\models\\calibrators_candidate\\provenance.json",
+        "exists": false
+      },
+      "calibrators": {
+        "Bundesliga|btts": {
+          "competition": "Bundesliga",
+          "market": "btts",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 2657,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.34409028435936595
+            ]
+          ],
+          "intercept": [
+            0.27087873577112725
+          ]
+        },
+        "Bundesliga|over_1.5": {
+          "competition": "Bundesliga",
+          "market": "over_1.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 2657,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.25213017392771425
+            ]
+          ],
+          "intercept": [
+            1.181900887732715
+          ]
+        },
+        "Bundesliga|over_2.5": {
+          "competition": "Bundesliga",
+          "market": "over_2.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 2657,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.23317570393413675
+            ]
+          ],
+          "intercept": [
+            0.28400307644500716
+          ]
+        },
+        "Bundesliga|over_3.5": {
+          "competition": "Bundesliga",
+          "market": "over_3.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 2657,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.2298596433533322
+            ]
+          ],
+          "intercept": [
+            -0.3943020526158368
+          ]
+        },
+        "Liga|btts": {
+          "competition": "Liga",
+          "market": "btts",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3322,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.21669406130366192
+            ]
+          ],
+          "intercept": [
+            0.10982745127353905
+          ]
+        },
+        "Liga|over_1.5": {
+          "competition": "Liga",
+          "market": "over_1.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3322,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.212656302040422
+            ]
+          ],
+          "intercept": [
+            0.801118649906361
+          ]
+        },
+        "Liga|over_2.5": {
+          "competition": "Liga",
+          "market": "over_2.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3322,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.3292437227017488
+            ]
+          ],
+          "intercept": [
+            -0.005960468834022688
+          ]
+        },
+        "Liga|over_3.5": {
+          "competition": "Liga",
+          "market": "over_3.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3322,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.2928549217128857
+            ]
+          ],
+          "intercept": [
+            -0.6921603975509921
+          ]
+        },
+        "Ligue 1|btts": {
+          "competition": "Ligue 1",
+          "market": "btts",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3044,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.1955251489061421
+            ]
+          ],
+          "intercept": [
+            0.139982497144789
+          ]
+        },
+        "Ligue 1|over_1.5": {
+          "competition": "Ligue 1",
+          "market": "over_1.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3044,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.34920620810362596
+            ]
+          ],
+          "intercept": [
+            0.7841436956729544
+          ]
+        },
+        "Ligue 1|over_2.5": {
+          "competition": "Ligue 1",
+          "market": "over_2.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3044,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.31919227330294236
+            ]
+          ],
+          "intercept": [
+            0.07565518766797259
+          ]
+        },
+        "Ligue 1|over_3.5": {
+          "competition": "Ligue 1",
+          "market": "over_3.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3044,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.3013182093940213
+            ]
+          ],
+          "intercept": [
+            -0.5978412434424771
+          ]
+        },
+        "Premier League|btts": {
+          "competition": "Premier League",
+          "market": "btts",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3337,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.26284846406567786
+            ]
+          ],
+          "intercept": [
+            0.10934306857036713
+          ]
+        },
+        "Premier League|over_1.5": {
+          "competition": "Premier League",
+          "market": "over_1.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3337,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.30010393388405393
+            ]
+          ],
+          "intercept": [
+            0.914240128132233
+          ]
+        },
+        "Premier League|over_2.5": {
+          "competition": "Premier League",
+          "market": "over_2.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3337,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.2441509879184841
+            ]
+          ],
+          "intercept": [
+            0.14270140823615418
+          ]
+        },
+        "Premier League|over_3.5": {
+          "competition": "Premier League",
+          "market": "over_3.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3337,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.2621760026313257
+            ]
+          ],
+          "intercept": [
+            -0.5380863341394871
+          ]
+        },
+        "Serie A|btts": {
+          "competition": "Serie A",
+          "market": "btts",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3305,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.23100061902244384
+            ]
+          ],
+          "intercept": [
+            0.2184366710287291
+          ]
+        },
+        "Serie A|over_1.5": {
+          "competition": "Serie A",
+          "market": "over_1.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3305,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.2497495566236677
+            ]
+          ],
+          "intercept": [
+            0.9261853323306389
+          ]
+        },
+        "Serie A|over_2.5": {
+          "competition": "Serie A",
+          "market": "over_2.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3305,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.29361201142671034
+            ]
+          ],
+          "intercept": [
+            0.11520958945191462
+          ]
+        },
+        "Serie A|over_3.5": {
+          "competition": "Serie A",
+          "market": "over_3.5",
+          "class": "PlattCalibrator",
+          "is_fitted": true,
+          "training_samples": 3305,
+          "min_samples": 100,
+          "estimator_class": "LogisticRegression",
+          "classes": [
+            0,
+            1
+          ],
+          "coef": [
+            [
+              0.22669167047275082
+            ]
+          ],
+          "intercept": [
+            -0.6669841064121856
+          ]
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "Aucun provenance.json : la période et la source d'entraînement de cet artefact historique ne peuvent pas être prouvées."
+      ],
+      "provenance_status": "UNKNOWN_LEGACY_ARTIFACT"
+    }
+  },
+  "comparison": {
+    "same_artifact_sha256": true,
+    "active_only": [],
+    "candidate_only": [],
+    "shared_count": 20,
+    "shared": {
+      "Bundesliga|btts": {
+        "same_training_samples": true,
+        "same_min_samples": true,
+        "same_coefficients": true
+      },
+      "Bundesliga|over_1.5": {
+        "same_training_samples": true,
+        "same_min_samples": true,
+        "same_coefficients": true
+      },
+      "Bundesliga|over_2.5": {
+        "same_training_samples": true,
+        "same_min_samples": true,
+        "same_coefficients": true
+      },
+      "Bundesliga|over_3.5": {
+        "same_training_samples": true,
+        "same_min_samples": true,
+        "same_coefficients": true
+      },
+      "Liga|btts": {
+        "same_training_samples": true,
+        "same_min_samples": true,
+        "same_coefficients": true
+      },
+      "Liga|over_1.5": {
+        "same_training_samples": true,
+        "same_min_samples": true,
+        "same_coefficients": true
+      },
+      "Liga|over_2.5": {
+        "same_training_samples": true,
+        "same_min_samples": true,
+        "same_coefficients": true
+      },
+      "Liga|over_3.5": {
+        "same_training_samples": true,
+        "same_min_samples": true,
+        "same_coefficients": true
+      },
+      "Ligue 1|btts": {
+        "same_training_samples": true,
+        "same_min_samples": true,
+        "same_coefficients": true
+      },
+      "Ligue 1|over_1.5": {
+        "same_training_samples": true,
+        "same_min_samples": true,
+        "same_coefficients": true
+      },
+      "Ligue 1|over_2.5": {
+        "same_training_samples": true,
+        "same_min_samples": true,
+        "same_coefficients": true
+      },
+      "Ligue 1|over_3.5": {
+        "same_training_samples": true,
+        "same_min_samples": true,
+        "same_coefficients": true
+      },
+      "Premier League|btts": {
+        "same_training_samples": true,
+        "same_min_samples": true,
+        "same_coefficients": true
+      },
+      "Premier League|over_1.5": {
+        "same_training_samples": true,
+        "same_min_samples": true,
+        "same_coefficients": true
+      },
+      "Premier League|over_2.5": {
+        "same_training_samples": true,
+        "same_min_samples": true,
+        "same_coefficients": true
+      },
+      "Premier League|over_3.5": {
+        "same_training_samples": true,
+        "same_min_samples": true,
+        "same_coefficients": true
+      },
+      "Serie A|btts": {
+        "same_training_samples": true,
+        "same_min_samples": true,
+        "same_coefficients": true
+      },
+      "Serie A|over_1.5": {
+        "same_training_samples": true,
+        "same_min_samples": true,
+        "same_coefficients": true
+      },
+      "Serie A|over_2.5": {
+        "same_training_samples": true,
+        "same_min_samples": true,
+        "same_coefficients": true
+      },
+      "Serie A|over_3.5": {
+        "same_training_samples": true,
+        "same_min_samples": true,
+        "same_coefficients": true
+      }
+    }
+  }
+}
